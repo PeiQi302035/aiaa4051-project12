@@ -1,0 +1,252 @@
+{
+  "created_at": "2026-11-16T13:30:58.276696+08:00",
+  "split": "dev",
+  "question_count": 128,
+  "methods": {
+    "bm25": {
+      "correct": 41,
+      "total": 128,
+      "accuracy": 0.3203125,
+      "wilson_95_interval_descriptive": [
+        0.24573020610600924,
+        0.40536588755478287
+      ],
+      "by_domain": {
+        "Finance": [
+          22,
+          65
+        ],
+        "Technology": [
+          19,
+          63
+        ]
+      },
+      "by_question_type": {
+        "abstention": [
+          10,
+          17
+        ],
+        "knowledge_update": [
+          7,
+          21
+        ],
+        "multi_hop": [
+          11,
+          26
+        ],
+        "temporal": [
+          5,
+          25
+        ],
+        "term_ambiguity": [
+          0,
+          27
+        ],
+        "user_implicit": [
+          8,
+          12
+        ]
+      },
+      "by_domain_and_type": {
+        "Finance/abstention": {
+          "correct": 5,
+          "total": 9
+        },
+        "Finance/knowledge_update": {
+          "correct": 4,
+          "total": 10
+        },
+        "Finance/multi_hop": {
+          "correct": 8,
+          "total": 14
+        },
+        "Finance/temporal": {
+          "correct": 3,
+          "total": 14
+        },
+        "Finance/term_ambiguity": {
+          "correct": 0,
+          "total": 14
+        },
+        "Finance/user_implicit": {
+          "correct": 2,
+          "total": 4
+        },
+        "Technology/abstention": {
+          "correct": 5,
+          "total": 8
+        },
+        "Technology/knowledge_update": {
+          "correct": 3,
+          "total": 11
+        },
+        "Technology/multi_hop": {
+          "correct": 3,
+          "total": 12
+        },
+        "Technology/temporal": {
+          "correct": 2,
+          "total": 11
+        },
+        "Technology/term_ambiguity": {
+          "correct": 0,
+          "total": 13
+        },
+        "Technology/user_implicit": {
+          "correct": 6,
+          "total": 8
+        }
+      },
+      "api_failures": 0,
+      "judge_unclear": 0,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "retrieval_wall_seconds": 8.844568833010271,
+      "qa_judge_wall_seconds": 1287.3268487090245,
+      "end_to_end_seconds": 1296.1714175420348,
+      "mlx_peak_bytes": 3024920280,
+      "retrieval_kernel_max_rss_bytes": 1311948800,
+      "qa_client_sampled_max_rss_bytes": 92127232,
+      "input_tokens": 255481,
+      "output_tokens": 36149,
+      "api_calls_completed": 256
+    },
+    "dense": {
+      "correct": 44,
+      "total": 128,
+      "accuracy": 0.34375,
+      "wilson_95_interval_descriptive": [
+        0.2671015766811227,
+        0.4295037221543487
+      ],
+      "by_domain": {
+        "Finance": [
+          26,
+          65
+        ],
+        "Technology": [
+          18,
+          63
+        ]
+      },
+      "by_question_type": {
+        "abstention": [
+          9,
+          17
+        ],
+        "knowledge_update": [
+          9,
+          21
+        ],
+        "multi_hop": [
+          14,
+          26
+        ],
+        "temporal": [
+          3,
+          25
+        ],
+        "term_ambiguity": [
+          2,
+          27
+        ],
+        "user_implicit": [
+          7,
+          12
+        ]
+      },
+      "by_domain_and_type": {
+        "Finance/abstention": {
+          "correct": 5,
+          "total": 9
+        },
+        "Finance/knowledge_update": {
+          "correct": 4,
+          "total": 10
+        },
+        "Finance/multi_hop": {
+          "correct": 11,
+          "total": 14
+        },
+        "Finance/temporal": {
+          "correct": 2,
+          "total": 14
+        },
+        "Finance/term_ambiguity": {
+          "correct": 2,
+          "total": 14
+        },
+        "Finance/user_implicit": {
+          "correct": 2,
+          "total": 4
+        },
+        "Technology/abstention": {
+          "correct": 4,
+          "total": 8
+        },
+        "Technology/knowledge_update": {
+          "correct": 5,
+          "total": 11
+        },
+        "Technology/multi_hop": {
+          "correct": 3,
+          "total": 12
+        },
+        "Technology/temporal": {
+          "correct": 1,
+          "total": 11
+        },
+        "Technology/term_ambiguity": {
+          "correct": 0,
+          "total": 13
+        },
+        "Technology/user_implicit": {
+          "correct": 5,
+          "total": 8
+        }
+      },
+      "api_failures": 0,
+      "judge_unclear": 0,
+      "agent_truncated": 1,
+      "judge_truncated": 0,
+      "retrieval_wall_seconds": 5.695948667009361,
+      "qa_judge_wall_seconds": 1562.6175879579969,
+      "end_to_end_seconds": 1568.3135366250062,
+      "mlx_peak_bytes": 3034390588,
+      "retrieval_kernel_max_rss_bytes": 1435287552,
+      "qa_client_sampled_max_rss_bytes": 93306880,
+      "input_tokens": 266751,
+      "output_tokens": 37194,
+      "api_calls_completed": 256
+    }
+  },
+  "paired_outcomes": {
+    "both_correct": 29,
+    "both_wrong": 72,
+    "bm25_only": 12,
+    "dense_only": 15
+  },
+  "mcnemar_exact_two_sided_p_descriptive": 0.7011080384254456,
+  "mean_top10_overlap_count": 1.625,
+  "surface_error_counts": {
+    "bm25": {
+      "unanswerable_question_judged_wrong": 7,
+      "other_answer_mismatch": 39,
+      "apparent_false_abstention": 13,
+      "date_answer_mismatch": 28
+    },
+    "dense": {
+      "unanswerable_question_judged_wrong": 8,
+      "other_answer_mismatch": 39,
+      "date_answer_mismatch": 34,
+      "answer_truncated": 1,
+      "apparent_false_abstention": 2
+    }
+  },
+  "limitations": [
+    "Development only; correlated synthetic questions and a single model run.",
+    "Same quantized Qwen3-4B supplies answers and automated verdicts; no adjudicated accuracy claim.",
+    "Output-pattern categories are not causal failure labels; consult reviewed audit evidence.",
+    "MLX allocator memory and OS RSS overlap on unified memory and must not be summed."
+  ]
+}

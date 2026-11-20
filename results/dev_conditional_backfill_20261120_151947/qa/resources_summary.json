@@ -1,0 +1,13 @@
+{
+  "complete_at": "2026-11-20T15:26:47.546074+08:00",
+  "command": "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_conditional_backfill_qa.py run --run-dir results/dev_conditional_backfill_20261120_151947",
+  "wall_seconds": 30.05213379196357,
+  "questions": 8,
+  "new_answers": 4,
+  "new_judges": 4,
+  "logical_requests_replayed": 24,
+  "actual_input_tokens": 8272,
+  "actual_output_tokens": 983,
+  "model_mlx_peak_bytes": 2981927828,
+  "held_out_questions_run": 0
+}

@@ -1,0 +1,155 @@
+{
+  "dense": {
+    "original_correct": 1,
+    "annotated_correct": 1,
+    "gained": 1,
+    "lost": 1,
+    "new_api_calls": 8,
+    "qa_wall_seconds": 33.768387541989796,
+    "executed_peak_mlx_bytes": 3000949824,
+    "paired_cases": {
+      "Finance/temporal/temporal_13": {
+        "original_answer": "2025-07-28",
+        "annotated_answer": "<answer is not supported by the retrieved passages>",
+        "original_judgment": "Correct",
+        "annotated_judgment": "Incorrect",
+        "original_correct": true,
+        "annotated_correct": false,
+        "gold_answer": "2025-07-28",
+        "annotations": 5
+      },
+      "Finance/term_ambiguity/term_ambiguity_30": {
+        "original_answer": "<by EOD today>",
+        "annotated_answer": "<2025-07-17>",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Correct",
+        "original_correct": false,
+        "annotated_correct": true,
+        "gold_answer": "2025-07-17",
+        "annotations": 7
+      },
+      "Technology/multi_hop/multi_hop_17": {
+        "original_answer": "<July 28>",
+        "annotated_answer": "<July 28>",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Incorrect",
+        "original_correct": false,
+        "annotated_correct": false,
+        "gold_answer": "2025-08-01",
+        "annotations": 11
+      },
+      "Technology/temporal/temporal_2": {
+        "original_answer": "<2025-07-27>",
+        "annotated_answer": "2025-07-27",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Incorrect",
+        "original_correct": false,
+        "annotated_correct": false,
+        "gold_answer": "2025-07-25",
+        "annotations": 9
+      }
+    }
+  },
+  "reply_dependent_tail": {
+    "original_correct": 0,
+    "annotated_correct": 0,
+    "gained": 0,
+    "lost": 0,
+    "new_api_calls": 8,
+    "qa_wall_seconds": 32.408604457974434,
+    "executed_peak_mlx_bytes": 2981927724,
+    "paired_cases": {
+      "Finance/temporal/temporal_13": {
+        "original_answer": "<The date when the frozen snapshot was instructed to be posted is not explicitly mentioned in the retrieved passages.>",
+        "annotated_answer": "<2025-07-17>",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Incorrect",
+        "original_correct": false,
+        "annotated_correct": false,
+        "gold_answer": "2025-07-28",
+        "annotations": 3
+      },
+      "Finance/term_ambiguity/term_ambiguity_30": {
+        "original_answer": "<EOD today>",
+        "annotated_answer": "<2025-07-16>",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Incorrect",
+        "original_correct": false,
+        "annotated_correct": false,
+        "gold_answer": "2025-07-17",
+        "annotations": 6
+      },
+      "Technology/multi_hop/multi_hop_17": {
+        "original_answer": "<July 28>",
+        "annotated_answer": "<July 28>",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Incorrect",
+        "original_correct": false,
+        "annotated_correct": false,
+        "gold_answer": "2025-08-01",
+        "annotations": 9
+      },
+      "Technology/temporal/temporal_2": {
+        "original_answer": "<2025-07-27>",
+        "annotated_answer": "2025-07-27",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Incorrect",
+        "original_correct": false,
+        "annotated_correct": false,
+        "gold_answer": "2025-07-25",
+        "annotations": 9
+      }
+    }
+  },
+  "reply_phase_action_date": {
+    "original_correct": 1,
+    "annotated_correct": 2,
+    "gained": 1,
+    "lost": 0,
+    "new_api_calls": 8,
+    "qa_wall_seconds": 42.577288625063375,
+    "executed_peak_mlx_bytes": 2987416504,
+    "paired_cases": {
+      "Finance/temporal/temporal_13": {
+        "original_answer": "2025-07-28",
+        "annotated_answer": "<2025-07-28>",
+        "original_judgment": "Correct",
+        "annotated_judgment": "Correct",
+        "original_correct": true,
+        "annotated_correct": true,
+        "gold_answer": "2025-07-28",
+        "annotations": 5
+      },
+      "Finance/term_ambiguity/term_ambiguity_30": {
+        "original_answer": "<EOD today>",
+        "annotated_answer": "<2025-07-17>",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Correct",
+        "original_correct": false,
+        "annotated_correct": true,
+        "gold_answer": "2025-07-17",
+        "annotations": 8
+      },
+      "Technology/multi_hop/multi_hop_17": {
+        "original_answer": "<2025-07-28>",
+        "annotated_answer": "<2025-07-28>",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Incorrect",
+        "original_correct": false,
+        "annotated_correct": false,
+        "gold_answer": "2025-08-01",
+        "annotations": 10
+      },
+      "Technology/temporal/temporal_2": {
+        "original_answer": "<2025-07-27>",
+        "annotated_answer": "2025-07-27",
+        "original_judgment": "Incorrect",
+        "annotated_judgment": "Incorrect",
+        "original_correct": false,
+        "annotated_correct": false,
+        "gold_answer": "2025-07-25",
+        "annotations": 9
+      }
+    }
+  }
+}

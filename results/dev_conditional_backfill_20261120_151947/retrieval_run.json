@@ -1,0 +1,15 @@
+{
+  "finished_at": "2026-11-20T15:23:47.094742+08:00",
+  "command": "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_conditional_backfill.py apply --run-dir results/dev_conditional_backfill_20261120_151947",
+  "question_count": 29,
+  "triggered": 8,
+  "wall_seconds": 3.9280325829749927,
+  "new_model_calls": 0,
+  "held_out_evaluations": 0,
+  "output_sha256": {
+    "context_A.jsonl": "76a37e8b09cff13e13f88a4d2e5f32db59e7fed30a262aace5522631f40302cd",
+    "context_B.jsonl": "b7eb7b57faee1f52d1b5747a1f716cb8a26bfef512a24abbee892320a520d3df",
+    "context_C.jsonl": "8740c1d6e2b35b1dc2d96b596638ebd6a1d036efc7fd3ecacb43469e78fbfa61",
+    "decisions.jsonl": "f7ec3879e123c5f6a39d4e5e1829cf58cf3e2dbef2c140fb379d0a4c7cbc3b24"
+  }
+}

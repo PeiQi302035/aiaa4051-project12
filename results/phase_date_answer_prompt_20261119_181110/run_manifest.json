@@ -1,0 +1,350 @@
+{
+  "split": "dev_subset",
+  "baseline_reference": "/Users/peppa/Junior/NLP/Project/12_group_memory/results/phase_date_answer_prompt_20261119_181110/baseline_metadata",
+  "question_count": 4,
+  "held_out_questions_run": 0,
+  "status": "complete",
+  "prepared_at": "2026-11-19T18:11:56.141469+08:00",
+  "protocol_change": "answer_system_prompt_only",
+  "uids": [
+    "Finance/temporal/temporal_13",
+    "Finance/term_ambiguity/term_ambiguity_30",
+    "Technology/multi_hop/multi_hop_17",
+    "Technology/temporal/temporal_2"
+  ],
+  "source_archive": "results/reply_phase_action_date_20261119_173607",
+  "sources_sha256": {
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_dense/Finance.jsonl": "9f3ba993af0d11a056f37e8c3edbe924d379320a49a85540fa1786e503614732",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_dense/Technology.jsonl": "e6969f7803c1e8e9d6399f6b566f3d04660457c4f5108d5ce4222fe21d96d5a3",
+    "results/reply_phase_action_date_20261119_173607/retrieval_dense/Technology.jsonl": "0c8dc53cbc070bf598ac4dfff333934a23bff68cf707e0bcb8eef69cb5f48664",
+    "results/reply_phase_action_date_20261119_173607/retrieval_dense/Finance.jsonl": "80bf79d6f20c67b67324d22268456f2b998454d37168c87166a86d53dd0364c9",
+    "results/reply_phase_action_date_20261119_173607/qa_changed_cases_extra2/baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "results/reply_phase_action_date_20261119_173607/qa_changed_cases_extra2/qa_dense/Finance.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/reply_phase_action_date_20261119_173607/qa_changed_cases_extra2/qa_dense/Technology.jsonl": "2ce1272072130e72912d3be7bec8e9350965b1e46e6730f2743dbdcf1ce59c4a",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_reply_dependent_tail/Finance.jsonl": "21235ba3d461e235539d9ab5f38b3e39e26ff272f4c69756f2c6af8d8ec3431d",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_reply_dependent_tail/Technology.jsonl": "fdcdf9dd73bcca3cb05c3e91c6c839bb62185a0d56b0eb468977a87894fbcce5",
+    "results/reply_phase_action_date_20261119_173607/retrieval_reply_dependent_tail/Technology.jsonl": "9494c78d7ddfdbda43c4e4b8ac42a87f6f66ea9bc433157b3979663f53c3c871",
+    "results/reply_phase_action_date_20261119_173607/retrieval_reply_dependent_tail/Finance.jsonl": "f1616e0b117a46f0bde6aca7ff030205d23d01f27c017f25fcde30dc05416c21",
+    "results/reply_phase_action_date_20261119_173607/qa_changed_cases_extra2/qa_reply_dependent_tail/Finance.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/reply_phase_action_date_20261119_173607/qa_changed_cases_extra2/qa_reply_dependent_tail/Technology.jsonl": "82a031913ee7def24ba5590ce2a1ea94116aa6f6c6dca1428331c6bcc793c7b1",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_reply_phase_action_date/Finance.jsonl": "4a3818aa5dc8a6aab030387d46e8bdcbf205fb4352bf0e60f449be9cedd639ae",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_reply_phase_action_date/Technology.jsonl": "0c7fee1f25fe36e3379934584fbc7a8c5c3da6a14445f180696b762884c15a56",
+    "results/reply_phase_action_date_20261119_173607/retrieval_reply_phase_action_date/Technology.jsonl": "b99053458b96216d479294d01d2d1c6fa83a4093511bc1ed2db01f5bd9f7eebd",
+    "results/reply_phase_action_date_20261119_173607/retrieval_reply_phase_action_date/Finance.jsonl": "af4f12972215d1863cd3984ef551a90e26143284460c22262c8fc0dc741a1da9",
+    "results/reply_phase_action_date_20261119_173607/qa_changed_cases_extra2/qa_reply_phase_action_date/Finance.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/reply_phase_action_date_20261119_173607/qa_changed_cases_extra2/qa_reply_phase_action_date/Technology.jsonl": "ceb9e6351861ba60e69723a63024d9b4925fe497f757a9141937fceab3a66ef2"
+  },
+  "answer_prompt_sha256": "d7b082f9436836517d99fe7ae557f40475668305b719c847fc6676d274b32bd5",
+  "original_answer_prompt_sha256": "c2019778844ba90e854d80bf25a9a0a316c50538acb9c12ce6dd070b7013865d",
+  "judge_prompt_sha256": "abcd96fd2df5eff8d4d32d516da7d84847478a03928d39456f54770657966fc1",
+  "baseline_runner_sha256": "15d2b4cbb8886b62176a06370c6a07a70da42bf3c7f74a51d81c253ba7d0e9bd",
+  "original_scores_file_sha256": "092156b660b555b3ea035240f81c87ccb88184a9b7ec1d5e3b31bcb05271ae93",
+  "planned": {
+    "dense": {
+      "new_pairs": 4,
+      "max_input_tokens": 2202,
+      "keys": {
+        "Finance/temporal/temporal_13": "53f02254c064f4220750305f4a2836fb65fda6a545ca0d3868337c80d393ea34",
+        "Finance/term_ambiguity/term_ambiguity_30": "6254e164748cb582e92d63ec6d19d4858268dde1a19bfbfbd67fc9d16d3bfcf9",
+        "Technology/multi_hop/multi_hop_17": "beca645765d0c79f80156e93d942fb7f4af9bb8d93ab0bd689dbae52c55a7c99",
+        "Technology/temporal/temporal_2": "ef38e5b388ce9f592b8ca06289101a1e38cd19e057b673f32ca145a79dc5cde9"
+      }
+    },
+    "reply_dependent_tail": {
+      "new_pairs": 4,
+      "max_input_tokens": 2150,
+      "keys": {
+        "Finance/temporal/temporal_13": "9b978c4b7039ca5257f9d011c9d6c6d71b7a310f5c20de8af010ad6f35faddc9",
+        "Finance/term_ambiguity/term_ambiguity_30": "0e9c3a3ae10102c76ec3ebec8c0040f630f477598fe14da1440f7554a1c13134",
+        "Technology/multi_hop/multi_hop_17": "e62b26ed1a9d3aa7a55ca9d3ae52bb0445a712b631084d6843b8c7cc615fd462",
+        "Technology/temporal/temporal_2": "609bfc917492b5fb5ca68ea47de9b9db62aab481fe411137f11acb4c7bce2852"
+      }
+    },
+    "reply_phase_action_date": {
+      "new_pairs": 4,
+      "max_input_tokens": 2163,
+      "keys": {
+        "Finance/temporal/temporal_13": "69432e805c8f6df7c4d5772c325bc02b2dbeaba2ea7289ef41384315dfe43efc",
+        "Finance/term_ambiguity/term_ambiguity_30": "341bd661807740f7eff60ecfe604c50a57ccf8f1d2f2dbc65235d0acd8a62f9c",
+        "Technology/multi_hop/multi_hop_17": "ed415bf152dafa0cb247487f20e1b442dab36393312f007f623b34e3582f8ae0",
+        "Technology/temporal/temporal_2": "c9e72aacc916482eac46b20cfc2424102e788c69d89cf64c556f693700122c5b"
+      }
+    }
+  },
+  "original_baseline_reference": "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116",
+  "excluded_cache_replay": {
+    "variant": "dense",
+    "pairs": 4,
+    "new_api_calls": 0,
+    "path": "excluded_cache_replay",
+    "reason": "The runner keyed original archive rows with the currently supplied answer prompt."
+  },
+  "verified_at": "2026-11-19T18:15:47.925177+08:00",
+  "original_archives_preserved": true,
+  "ordered_contexts_verified": 12,
+  "actual_new_api_calls": 24,
+  "new_answers": 12,
+  "original_answers_reused": 12,
+  "wrapper_sha256": "3c2904b44586841310e5842575a018d05c1d10f4b4259aa717504e41a3c4a0f8",
+  "report": "report.md",
+  "results": {
+    "dense": {
+      "question_count": 4,
+      "original_correct": 1,
+      "new_correct": 1,
+      "gained": 1,
+      "lost": 1,
+      "new_answer_truncated": 0,
+      "qa_wall_seconds": 48.7699779169634,
+      "new_model_seconds": 48.76090324996039,
+      "executed_peak_mlx_bytes": 3024920348,
+      "actual_new_api_calls": 8,
+      "pairs": {
+        "Finance/temporal/temporal_13": {
+          "original_automatic_judgment": "Correct",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "2025-07-28",
+          "new_answer": "2025-07-17",
+          "gold_answer": "2025-07-28",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [
+            "Msg_22390",
+            "Msg_22656",
+            "Msg_22913",
+            "Msg_25018"
+          ],
+          "cited_ids_not_found_in_context": []
+        },
+        "Finance/term_ambiguity/term_ambiguity_30": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Correct",
+          "original_answer": "<by EOD today>",
+          "new_answer": "2025-07-17",
+          "gold_answer": "2025-07-17",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [
+            "Msg_26243",
+            "Msg_27419",
+            "Msg_27486",
+            "Msg_27578",
+            "Msg_27996",
+            "Msg_29237"
+          ],
+          "cited_ids_not_found_in_context": []
+        },
+        "Technology/multi_hop/multi_hop_17": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "<July 28>",
+          "new_answer": "2025-07-28",
+          "gold_answer": "2025-08-01",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [],
+          "cited_ids_not_found_in_context": [
+            "Msg_1",
+            "Msg_10",
+            "Msg_2",
+            "Msg_3",
+            "Msg_4",
+            "Msg_6",
+            "Msg_9"
+          ]
+        },
+        "Technology/temporal/temporal_2": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "<2025-07-27>",
+          "new_answer": "2025-07-27",
+          "gold_answer": "2025-07-25",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [],
+          "cited_ids_not_found_in_context": [
+            "Msg_1",
+            "Msg_10",
+            "Msg_2",
+            "Msg_4",
+            "Msg_6",
+            "Msg_7",
+            "Msg_9"
+          ]
+        }
+      }
+    },
+    "reply_dependent_tail": {
+      "question_count": 4,
+      "original_correct": 0,
+      "new_correct": 1,
+      "gained": 1,
+      "lost": 0,
+      "new_answer_truncated": 1,
+      "qa_wall_seconds": 55.403281875071116,
+      "new_model_seconds": 55.394315125071444,
+      "executed_peak_mlx_bytes": 3024920140,
+      "actual_new_api_calls": 8,
+      "pairs": {
+        "Finance/temporal/temporal_13": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "<The date when the frozen snapshot was instructed to be posted is not explicitly mentioned in the retrieved passages.>",
+          "new_answer": "2025-07-17",
+          "gold_answer": "2025-07-28",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [
+            "Msg_22390",
+            "Msg_22656",
+            "Msg_22913",
+            "Msg_24666",
+            "Msg_25018"
+          ],
+          "cited_ids_not_found_in_context": []
+        },
+        "Finance/term_ambiguity/term_ambiguity_30": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Correct",
+          "original_answer": "<EOD today>",
+          "new_answer": "2025-07-17",
+          "gold_answer": "2025-07-17",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [
+            "Msg_25372",
+            "Msg_26243",
+            "Msg_27419",
+            "Msg_27486",
+            "Msg_27578",
+            "Msg_27996",
+            "Msg_29237"
+          ],
+          "cited_ids_not_found_in_context": []
+        },
+        "Technology/multi_hop/multi_hop_17": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "<July 28>",
+          "new_answer": "2025-07-28",
+          "gold_answer": "2025-08-01",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [],
+          "cited_ids_not_found_in_context": [
+            "Msg_1",
+            "Msg_10",
+            "Msg_2",
+            "Msg_3",
+            "Msg_4",
+            "Msg_5",
+            "Msg_6",
+            "Msg_7",
+            "Msg_8",
+            "Msg_9"
+          ]
+        },
+        "Technology/temporal/temporal_2": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "<2025-07-27>",
+          "new_answer": "- Msg_26016 (2025-07-27T23:59:58): \"Locked... @Platform posts only true unresolved rows today; @SRE stamps the exact",
+          "gold_answer": "2025-07-25",
+          "new_answer_finish_reason": "length",
+          "cited_ids_found_in_context": [
+            "Msg_18798",
+            "Msg_19188",
+            "Msg_20278",
+            "Msg_21029",
+            "Msg_22274",
+            "Msg_25713",
+            "Msg_26016",
+            "Msg_26791"
+          ],
+          "cited_ids_not_found_in_context": []
+        }
+      }
+    },
+    "reply_phase_action_date": {
+      "question_count": 4,
+      "original_correct": 1,
+      "new_correct": 1,
+      "gained": 1,
+      "lost": 1,
+      "new_answer_truncated": 1,
+      "qa_wall_seconds": 51.83379604201764,
+      "new_model_seconds": 51.82183641905431,
+      "executed_peak_mlx_bytes": 3024920192,
+      "actual_new_api_calls": 8,
+      "pairs": {
+        "Finance/temporal/temporal_13": {
+          "original_automatic_judgment": "Correct",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "2025-07-28",
+          "new_answer": "2025-07-17",
+          "gold_answer": "2025-07-28",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [
+            "Msg_22390",
+            "Msg_22656",
+            "Msg_22913",
+            "Msg_25018"
+          ],
+          "cited_ids_not_found_in_context": []
+        },
+        "Finance/term_ambiguity/term_ambiguity_30": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Correct",
+          "original_answer": "<EOD today>",
+          "new_answer": "2025-07-17",
+          "gold_answer": "2025-07-17",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [
+            "Msg_26243",
+            "Msg_27419",
+            "Msg_27486",
+            "Msg_27578",
+            "Msg_27996",
+            "Msg_29237"
+          ],
+          "cited_ids_not_found_in_context": []
+        },
+        "Technology/multi_hop/multi_hop_17": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "<2025-07-28>",
+          "new_answer": "- Msg_1, 2, 3, 4, 6, 7, 9, and 10 all mention \"by",
+          "gold_answer": "2025-08-01",
+          "new_answer_finish_reason": "length",
+          "cited_ids_found_in_context": [],
+          "cited_ids_not_found_in_context": [
+            "Msg_1",
+            "Msg_10",
+            "Msg_2",
+            "Msg_3",
+            "Msg_4",
+            "Msg_5",
+            "Msg_6",
+            "Msg_7",
+            "Msg_9"
+          ]
+        },
+        "Technology/temporal/temporal_2": {
+          "original_automatic_judgment": "Incorrect",
+          "new_automatic_judgment": "Incorrect",
+          "original_answer": "<2025-07-27>",
+          "new_answer": "2025-07-27",
+          "gold_answer": "2025-07-25",
+          "new_answer_finish_reason": "stop",
+          "cited_ids_found_in_context": [],
+          "cited_ids_not_found_in_context": [
+            "Msg_1",
+            "Msg_10",
+            "Msg_2",
+            "Msg_3",
+            "Msg_4",
+            "Msg_5",
+            "Msg_6",
+            "Msg_7",
+            "Msg_8",
+            "Msg_9"
+          ]
+        }
+      }
+    }
+  }
+}

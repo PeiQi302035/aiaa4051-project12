@@ -1,0 +1,777 @@
+{
+  "split": "dev_subset",
+  "baseline_reference": "/Users/peppa/Junior/NLP/Project/12_group_memory/results/phase_date_inline_qa32_20261119_201750/baseline_metadata",
+  "question_count": 32,
+  "held_out_questions_run": 0,
+  "status": "complete",
+  "prepared_at": "2026-11-19T20:18:08.432531+08:00",
+  "protocol_change": "inline_date_annotations_only",
+  "pilot": "results/reply_phase_action_date_20261119_173607/qa_pilot32",
+  "four_case_archive": "results/phase_date_inline_20261119_191000",
+  "sources_sha256": {
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/run_manifest.json": "9b22e54ccebec30a007ff519f8cdfd7bd2ec7517cafb922fd2f59e745af04f8d",
+    "results/phase_date_inline_20261119_191000/run_manifest.json": "8a6d5678e3a4f93545a63fe3fd0852f8b49f25d38c3dd2e498561f30b94b1d90",
+    "results/reply_dependent_tail_20261119_164104/preflight.json": "6c9536bff89c2fe9c2d4d79670925b16def1a0ffe043fa86fdf69372b817eb71",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/split_ids.json": "dab5888995ef121714cbb64d7c074d500f657040e362af2e56ff3ad4395fb996",
+    "data/splits/split_ids.json": "70d8baa8848a0ce1ec9e7aedd5bddf98584304be563d6044abdf187537cabd46",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "results/phase_date_inline_20261119_191000/baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "results/dev128_20261116/baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "scripts/run_soft_qa.py": "15d2b4cbb8886b62176a06370c6a07a70da42bf3c7f74a51d81c253ba7d0e9bd",
+    "scripts/prepare_date_annotation_qa.py": "a282bdc48e42dbe4734c2751c5a5cd6de1dce0adf4cef2450fc5ff719f7b3e70",
+    "src/group_memory/phase_action_dates.py": "51102b50f17ce65b20037df132962bb9774449e18ea1045da231103ba79b0988",
+    "vendor/GroupMemBench/prompts/hipporag_agent_system.txt": "c2019778844ba90e854d80bf25a9a0a316c50538acb9c12ce6dd070b7013865d",
+    "vendor/GroupMemBench/prompts/hipporag_judge_system.txt": "abcd96fd2df5eff8d4d32d516da7d84847478a03928d39456f54770657966fc1",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/retrieval_dense/Finance.jsonl": "de592ae450b9b9d5d119d43ba0a4a5b28112f489e0f1a21dd66e770551fbe22f",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_dense/Finance.jsonl": "9f3ba993af0d11a056f37e8c3edbe924d379320a49a85540fa1786e503614732",
+    "results/phase_date_inline_20261119_191000/qa_dense/Finance.jsonl": "7996eb047f0fde88edb1bdfcde43f054b8d375d26801d29a686e7c1ddaa3cd29",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/retrieval_dense/Technology.jsonl": "b09843fdc2a8cdb1fced2862cb14af6dd0e543b3e1e47b833c002d7f081c032a",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_dense/Technology.jsonl": "e6969f7803c1e8e9d6399f6b566f3d04660457c4f5108d5ce4222fe21d96d5a3",
+    "results/phase_date_inline_20261119_191000/qa_dense/Technology.jsonl": "c7ff57efae38ae6097107eb350eca1801903f783e5df12adc93e9bb6e91a98a7",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/retrieval_reply_phase_action_date/Finance.jsonl": "b5958fed6be6627cc80d981827405bd595de984692bf6f3fce1e15c50cf282a5",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_reply_phase_action_date/Finance.jsonl": "4a3818aa5dc8a6aab030387d46e8bdcbf205fb4352bf0e60f449be9cedd639ae",
+    "results/phase_date_inline_20261119_191000/qa_reply_phase_action_date/Finance.jsonl": "bb2f4fcfbd1d11b504dc20ef0e20ce252404f331df17ad81b6f3cc11f5c42fb2",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/retrieval_reply_phase_action_date/Technology.jsonl": "64f8b94463dcd0d6727292c0b8a9609ac2f58b98819a610757b8fdeb95c38fec",
+    "results/reply_phase_action_date_20261119_173607/qa_pilot32/qa_reply_phase_action_date/Technology.jsonl": "0c7fee1f25fe36e3379934584fbc7a8c5c3da6a14445f180696b762884c15a56",
+    "results/phase_date_inline_20261119_191000/qa_reply_phase_action_date/Technology.jsonl": "033c288215e1852c28633664f455913b68d2a0737ec3f88ddd402b6e9c602b41",
+    "results/dev128_20261116/analysis/validation.json": "9811ca04d1892380f4b4b8db85a1e85d9beadd8fc660fbbd58b0f04c24882729"
+  },
+  "prep_script_sha256": "740e153ae05019460153e25ab042ef91309337932a07a1a7b14623a6da8087c8",
+  "condition_order": [
+    "dense",
+    "reply_phase_action_date",
+    "dense_inline",
+    "reply_phase_action_date_inline"
+  ],
+  "planned": {
+    "dense": {
+      "Finance/abstention/abstention_24": {
+        "key": "6d3331f0f7feb10a29c46e81e146ac142e5e4640984964af0363083a9e5690ce",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/abstention/abstention_2": {
+        "key": "b666344f1e39a3a9d3f59cb2b818a4db4d77639c4e1c436fa68f641e3caadf2f",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/knowledge_update/knowledge_update_22": {
+        "key": "b7b6a42c8ba14108a2eb98039fe9b5c6294649c1cd4e1afa3ceab37bd01f6fb8",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/knowledge_update/knowledge_update_2": {
+        "key": "efa3866cbbea86b990f89d2905c04a470ab617e8acaae90202117d6425ff5acf",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/multi_hop/multi_hop_23": {
+        "key": "c3be9beaf8b58a14f8f46adb823cd1a046956dbda03dda083c31935b65d47e43",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/multi_hop/multi_hop_18": {
+        "key": "2c496b5d4a56999ac97791eb39e8a4d2507ac26c879752fda2cefb9880fb352b",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/multi_hop/multi_hop_48": {
+        "key": "943266efc6acf30d2d71a2f4da256321f5021a00d7c94d7106e2dda9dd06e337",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_13": {
+        "key": "03d1fb3da806d9cb2256ce11d0b5f6814bc98f409f9887fcf3188c16a7853050",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_34": {
+        "key": "c6e62a53d91f7ccd3f8d2987359ff1340190c4f1c02318178292dc7942c9c5e4",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_43": {
+        "key": "70c0c94d777513026e6b7c0b98f189a07ab0bbada98abc51a1223fae48135cb2",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_32": {
+        "key": "519a092d7d0e36a3f74cedefe2939a8c9f29836b0c085695bacee7cef0c9d6aa",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_15": {
+        "key": "2667fd3a180cd5dc97d84b65fde80b7b5cf65113aa58508980611ed92cd853e1",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_44": {
+        "key": "8b87dda27ff62f2e1c1af4bbc8f6db701cf0cbc9427ab80f350b6fbf96c1d788",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_30": {
+        "key": "3aa9ff84b62af6ebca59a93b57a91dff04dd086ce0fdf35a6cada53093a7edca",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_12": {
+        "key": "9b87ea79fc48e7be86f1507f3493f6a46b258e5eb177c6e4f127e8970bacbd03",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/user_implicit/user_implicit_1": {
+        "key": "8d1190879f5683ea1e6d16d71ba7c8a31bdc70909236d35067cc79d66d3119e0",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/abstention/abstention_24": {
+        "key": "bd92823fe78d060f5fc0b7f24b7c983b5483166d7ecfd8b32c23efa3affbbb99",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/abstention/abstention_48": {
+        "key": "c7173522b01ed5d39a7a76c59e7c6a55ba35c7133a6a5a00b42b64cf4ea5698a",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/knowledge_update/knowledge_update_25": {
+        "key": "d91ea746bf39a0d94601ef7a37f89330f29483042d2d7c11ff091df39722deda",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/knowledge_update/knowledge_update_5": {
+        "key": "62225d52dcc1c77bed2269134e7b8b88b493ae64aca65e553cd0aed7b31368d6",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/knowledge_update/knowledge_update_10": {
+        "key": "4def1be92efbb445208d6d37b8573c75f3103680685110a300a4c7a26aa3e79a",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/multi_hop/multi_hop_29": {
+        "key": "9c33eb6a447ceff0ec576ae455583b38a46dabd3a38a487b0daed9cc1d1a4a24",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/multi_hop/multi_hop_19": {
+        "key": "91dfbce41c085a01464100a569a80b6b1772cc158facabd0439e53ef7a43102c",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/multi_hop/multi_hop_4": {
+        "key": "b1b51c1329e62be6ebe0f878b169613609e2b11879bdb4c8d91ef73ceef444f4",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/temporal/temporal_34": {
+        "key": "03be59d8a9b96b25085b211ce32d065e16b85ca7f58b395594e56da0dc5b1406",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/temporal/temporal_24": {
+        "key": "36938a3f5f30c450189199c2e84c7339ee025251fa8a9f2e26bdefcf25fafff4",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/temporal/temporal_35": {
+        "key": "bbf9a79923541a9be61bf21773ff550047434feb28b40a0416c1a86b82186eea",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/term_ambiguity/term_ambiguity_40": {
+        "key": "d4720f2b6ecd28fff6d38e644debf154e4c30780bcdadfbcdf9d4b03cdaab032",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/term_ambiguity/term_ambiguity_27": {
+        "key": "05b4704d76c85cc3bf7a166171665404011568b1ba5f8ce7bb93f00e8de1cc40",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/term_ambiguity/term_ambiguity_10": {
+        "key": "de20d82a22e9765bb1c2c87d45b21eae6bf367fe15d50bbb3b8a1942ca396734",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/user_implicit/user_implicit_16": {
+        "key": "1a1997a3b84a2aab2f74589c80dc0c89e53bf0d2d362f4225cae5266ad6f40ef",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/user_implicit/user_implicit_27": {
+        "key": "7c990b47b73f0652ef5fc8969f29d57dd065699e7ed06f8aefa1a193555fcba6",
+        "annotations": 0,
+        "needs_new_pair": false
+      }
+    },
+    "dense_inline": {
+      "Finance/abstention/abstention_24": {
+        "key": "4044d4e9db19760b640b257e80739e932ce78676ae3fd1076d1738fa45c4ba50",
+        "annotations": 4,
+        "input_tokens": 2119,
+        "needs_new_pair": true
+      },
+      "Finance/abstention/abstention_2": {
+        "key": "b666344f1e39a3a9d3f59cb2b818a4db4d77639c4e1c436fa68f641e3caadf2f",
+        "annotations": 0,
+        "input_tokens": 2290,
+        "needs_new_pair": false
+      },
+      "Finance/knowledge_update/knowledge_update_22": {
+        "key": "2c91dd9624a77fc5d821a24dfa834b79df9c08587e8ef8b54bbe38e29e3ed914",
+        "annotations": 3,
+        "input_tokens": 2012,
+        "needs_new_pair": true
+      },
+      "Finance/knowledge_update/knowledge_update_2": {
+        "key": "e97bb0827cb6bd8a21db45f3a9721f8785c205002eee38952d9b2ed1f688c550",
+        "annotations": 4,
+        "input_tokens": 2313,
+        "needs_new_pair": true
+      },
+      "Finance/multi_hop/multi_hop_23": {
+        "key": "77e69b2120e17540aa08b98cc105ec7def07a94df7c2a668c0f816c508a09317",
+        "annotations": 2,
+        "input_tokens": 2050,
+        "needs_new_pair": true
+      },
+      "Finance/multi_hop/multi_hop_18": {
+        "key": "8e25a55e01cafcab8e50679333d428eaf4d03464d30423f0e334c62d724912e9",
+        "annotations": 7,
+        "input_tokens": 1920,
+        "needs_new_pair": true
+      },
+      "Finance/multi_hop/multi_hop_48": {
+        "key": "d5b8e5672b2e5db69aa0ef9040019227be5c2aea2689e57d552f0a79ac5db253",
+        "annotations": 5,
+        "input_tokens": 1864,
+        "needs_new_pair": true
+      },
+      "Finance/temporal/temporal_13": {
+        "key": "bf2824a804d40659f9c5783381d83b6757d90c41f0bc45e09a8c27083d050e96",
+        "annotations": 5,
+        "input_tokens": 2019,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_34": {
+        "key": "239bb0a87af3937879ba8e346bc3c6295f0210fcd4a887892ecc5a1d82179f0a",
+        "annotations": 4,
+        "input_tokens": 1952,
+        "needs_new_pair": true
+      },
+      "Finance/temporal/temporal_43": {
+        "key": "1219c3c4dbed172f195b7c73b8d0e07333847bfb1ad70a3aa2c0df3ba8d5dc99",
+        "annotations": 7,
+        "input_tokens": 1922,
+        "needs_new_pair": true
+      },
+      "Finance/temporal/temporal_32": {
+        "key": "633609596e6ae32e5747e1d5aa2c0de6133ac5f3f1d776950e269a475f989f12",
+        "annotations": 10,
+        "input_tokens": 1822,
+        "needs_new_pair": true
+      },
+      "Finance/term_ambiguity/term_ambiguity_15": {
+        "key": "b39a5797d357c653455bedc5139c873cbb53f1230d9487ee0dcc5845355f3745",
+        "annotations": 1,
+        "input_tokens": 1890,
+        "needs_new_pair": true
+      },
+      "Finance/term_ambiguity/term_ambiguity_44": {
+        "key": "d22a6b6d14c5ae2f114ce0dca0c529882283ff1e34bbe023c42052a6dc077e2f",
+        "annotations": 3,
+        "input_tokens": 1789,
+        "needs_new_pair": true
+      },
+      "Finance/term_ambiguity/term_ambiguity_30": {
+        "key": "547797019c00fb9b2aa7403efc2a12a1c31333d486f43372cc8c91985f81711b",
+        "annotations": 7,
+        "input_tokens": 2011,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_12": {
+        "key": "44a6f3cf0c446844add2a3798923720be3de61fa77d430fd77fbd74ab8b2d279",
+        "annotations": 3,
+        "input_tokens": 1784,
+        "needs_new_pair": true
+      },
+      "Finance/user_implicit/user_implicit_1": {
+        "key": "b7894d023b63a8593204455c203ca1167de3db3358b6e48e3657c684beac4957",
+        "annotations": 2,
+        "input_tokens": 2157,
+        "needs_new_pair": true
+      },
+      "Technology/abstention/abstention_24": {
+        "key": "29532611a07a054b9bf1c282da6ecb3cbe99e37abdffeb567cadc40c6cab819a",
+        "annotations": 4,
+        "input_tokens": 2030,
+        "needs_new_pair": true
+      },
+      "Technology/abstention/abstention_48": {
+        "key": "6963b251d541bea90e8915eb97503344d8ac8b5bf69b48a4fca1b7847386ada0",
+        "annotations": 4,
+        "input_tokens": 1922,
+        "needs_new_pair": true
+      },
+      "Technology/knowledge_update/knowledge_update_25": {
+        "key": "04e71273ed40ecc8cf297e8bbebe5f69204e0ac56731b9296fffeefcbae1834c",
+        "annotations": 3,
+        "input_tokens": 2105,
+        "needs_new_pair": true
+      },
+      "Technology/knowledge_update/knowledge_update_5": {
+        "key": "4e97ac85d34068b13d600c678a4a01cda8f7f420da2c8d135b7b2f87f4283865",
+        "annotations": 6,
+        "input_tokens": 1855,
+        "needs_new_pair": true
+      },
+      "Technology/knowledge_update/knowledge_update_10": {
+        "key": "571865ff2f59e7579c6be67e1341e5aff2a19e3099b4c531802aa929dbf4c32e",
+        "annotations": 1,
+        "input_tokens": 2089,
+        "needs_new_pair": true
+      },
+      "Technology/multi_hop/multi_hop_29": {
+        "key": "3e2318b43780ad79e2b96e06c914e2a2e8cbcd4f18cd4734024086423aedee6a",
+        "annotations": 6,
+        "input_tokens": 1986,
+        "needs_new_pair": true
+      },
+      "Technology/multi_hop/multi_hop_19": {
+        "key": "39a48734efae3812b21b55e399e6e20e1d7b021f6e7c6c765ab9d10ab206dd01",
+        "annotations": 1,
+        "input_tokens": 1906,
+        "needs_new_pair": true
+      },
+      "Technology/multi_hop/multi_hop_4": {
+        "key": "ac73a568429340a199b5493e383eb21cef33d86bc257ada7554bac15fefe5cff",
+        "annotations": 2,
+        "input_tokens": 2078,
+        "needs_new_pair": true
+      },
+      "Technology/temporal/temporal_34": {
+        "key": "8695a2d082d98de637da1c7437628ec5bdb56d49e19232e180e7e52de7048e7a",
+        "annotations": 7,
+        "input_tokens": 1964,
+        "needs_new_pair": true
+      },
+      "Technology/temporal/temporal_24": {
+        "key": "cdaf653515b66fb8899e332a9c6f563b3063c8a231352a7489ef1f97f3a06088",
+        "annotations": 6,
+        "input_tokens": 1831,
+        "needs_new_pair": true
+      },
+      "Technology/temporal/temporal_35": {
+        "key": "d5a428e564dac9538eb896f4bef8a6e6ef31bf3b55ee7792fe22b4ba5b1572da",
+        "annotations": 10,
+        "input_tokens": 1968,
+        "needs_new_pair": true
+      },
+      "Technology/term_ambiguity/term_ambiguity_40": {
+        "key": "1309ba7b108da063803517817d3936d347cda32e4b1196552aa147fd96577074",
+        "annotations": 2,
+        "input_tokens": 2062,
+        "needs_new_pair": true
+      },
+      "Technology/term_ambiguity/term_ambiguity_27": {
+        "key": "f4ff05d640144485bbaf66c693cc86418c188a1fd05b6aa2f526bb46845063c3",
+        "annotations": 3,
+        "input_tokens": 1934,
+        "needs_new_pair": true
+      },
+      "Technology/term_ambiguity/term_ambiguity_10": {
+        "key": "359581531120ffc11b58bdea3ef385f3abd658157d6d2836f98660d5240d1e9b",
+        "annotations": 7,
+        "input_tokens": 1912,
+        "needs_new_pair": true
+      },
+      "Technology/user_implicit/user_implicit_16": {
+        "key": "35325068cf3468f86b8b25964d0a9c7bdf8b710591d0115242a387c8a3388350",
+        "annotations": 1,
+        "input_tokens": 2030,
+        "needs_new_pair": true
+      },
+      "Technology/user_implicit/user_implicit_27": {
+        "key": "7c990b47b73f0652ef5fc8969f29d57dd065699e7ed06f8aefa1a193555fcba6",
+        "annotations": 0,
+        "input_tokens": 1938,
+        "needs_new_pair": false
+      }
+    },
+    "reply_phase_action_date": {
+      "Finance/abstention/abstention_24": {
+        "key": "d4051eaf64e490e203f5d7280ce53ae154eab7cd262b286bdc2bfe256c388d00",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/abstention/abstention_2": {
+        "key": "b666344f1e39a3a9d3f59cb2b818a4db4d77639c4e1c436fa68f641e3caadf2f",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/knowledge_update/knowledge_update_22": {
+        "key": "82cba9b612f361270e2d1c2ac50b379f083ace9d0b1f830f6ffba7d956c81f05",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/knowledge_update/knowledge_update_2": {
+        "key": "efa3866cbbea86b990f89d2905c04a470ab617e8acaae90202117d6425ff5acf",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/multi_hop/multi_hop_23": {
+        "key": "d8e45cd18ec6ea62756e9ecb3a77f2faf46ed2a7f89760c74445f4fb20abae78",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/multi_hop/multi_hop_18": {
+        "key": "53a5ce2ff9516c06a1653dd303cb23cad61cdc8feb96e09a149b945e7fa066c0",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/multi_hop/multi_hop_48": {
+        "key": "672e51d7dacf4a4e9457ca98480909ea679bbc3c233bf91318f542ce54cb4a0c",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_13": {
+        "key": "242b4f4a64114e923e1669739d46e0acd42a120dba504d5386b48e62a6518dc3",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_34": {
+        "key": "7c79a297201955171687824a55f88daeb8509207f2d7d9224258183dad16d8b1",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_43": {
+        "key": "c42e748e3e92ff09e890cb307a283408c584fef73a6140bd7229cefa4b35be42",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_32": {
+        "key": "31f6f55072f23391f22ca8b27ac44b6da9f32b3d9515b67764bc18e61781253d",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_15": {
+        "key": "2667fd3a180cd5dc97d84b65fde80b7b5cf65113aa58508980611ed92cd853e1",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_44": {
+        "key": "7bf8139d7912f4a4bcbcb96cfadda6d6db3ad7283cc4b723fc9dc528e2538c1b",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_30": {
+        "key": "87d561c67654ae4e38baa6d46fa031e757f86914e5aa6b29aa98a220e4446245",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_12": {
+        "key": "9b87ea79fc48e7be86f1507f3493f6a46b258e5eb177c6e4f127e8970bacbd03",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Finance/user_implicit/user_implicit_1": {
+        "key": "8d1190879f5683ea1e6d16d71ba7c8a31bdc70909236d35067cc79d66d3119e0",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/abstention/abstention_24": {
+        "key": "bd92823fe78d060f5fc0b7f24b7c983b5483166d7ecfd8b32c23efa3affbbb99",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/abstention/abstention_48": {
+        "key": "f2c5eb0a09360e194fd0632ea489a5f67ef754cc33ed250c8150c89ec01aacc5",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/knowledge_update/knowledge_update_25": {
+        "key": "d91ea746bf39a0d94601ef7a37f89330f29483042d2d7c11ff091df39722deda",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/knowledge_update/knowledge_update_5": {
+        "key": "470b7515a4cc7e83fa993f8e7cb25adf57509d3e1b378cec6bbf3e5f8008c211",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/knowledge_update/knowledge_update_10": {
+        "key": "4def1be92efbb445208d6d37b8573c75f3103680685110a300a4c7a26aa3e79a",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/multi_hop/multi_hop_29": {
+        "key": "9b25bf86e624f97ae921482a25a7203f51baf3868dbc18861fbd2eca1e897aaf",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/multi_hop/multi_hop_19": {
+        "key": "91dfbce41c085a01464100a569a80b6b1772cc158facabd0439e53ef7a43102c",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/multi_hop/multi_hop_4": {
+        "key": "cd47068c446cc8571862d1f757811508aba10531a796a44a1df47e25a961d1e0",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/temporal/temporal_34": {
+        "key": "bd7db8260d5a092df2f48d6ae17d9996a38e1326a8fb14fa860b8347074bc54d",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/temporal/temporal_24": {
+        "key": "23b604bca4db4585b5c1090311006dd5e588a37aaeff2ab876ed8c282af8ca03",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/temporal/temporal_35": {
+        "key": "aef8182ed19ce4c371d6f78337fd136640c483c41466c93be47b9704a63a063f",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/term_ambiguity/term_ambiguity_40": {
+        "key": "d4720f2b6ecd28fff6d38e644debf154e4c30780bcdadfbcdf9d4b03cdaab032",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/term_ambiguity/term_ambiguity_27": {
+        "key": "05b4704d76c85cc3bf7a166171665404011568b1ba5f8ce7bb93f00e8de1cc40",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/term_ambiguity/term_ambiguity_10": {
+        "key": "ec67e95613b775b66538ef66252efe306cb02149bbe16353c831d89b750ad5c2",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/user_implicit/user_implicit_16": {
+        "key": "1a1997a3b84a2aab2f74589c80dc0c89e53bf0d2d362f4225cae5266ad6f40ef",
+        "annotations": 0,
+        "needs_new_pair": false
+      },
+      "Technology/user_implicit/user_implicit_27": {
+        "key": "09b7b1a927cd780d3b2638e22046f68201fc3623eaedc2864ed7b1610db34ceb",
+        "annotations": 0,
+        "needs_new_pair": false
+      }
+    },
+    "reply_phase_action_date_inline": {
+      "Finance/abstention/abstention_24": {
+        "key": "54dde9225c88f614d0c695bffac7aa1d7e958ab19d944f26d1cc9e66cbe80541",
+        "annotations": 4,
+        "input_tokens": 2080,
+        "needs_new_pair": true
+      },
+      "Finance/abstention/abstention_2": {
+        "key": "b666344f1e39a3a9d3f59cb2b818a4db4d77639c4e1c436fa68f641e3caadf2f",
+        "annotations": 0,
+        "input_tokens": 2290,
+        "needs_new_pair": false
+      },
+      "Finance/knowledge_update/knowledge_update_22": {
+        "key": "9170aefc750b2794102a286a7e02eae3476c48dff96677fa0b367b381ba7fbf9",
+        "annotations": 3,
+        "input_tokens": 2011,
+        "needs_new_pair": true
+      },
+      "Finance/knowledge_update/knowledge_update_2": {
+        "key": "e97bb0827cb6bd8a21db45f3a9721f8785c205002eee38952d9b2ed1f688c550",
+        "annotations": 4,
+        "input_tokens": 2313,
+        "needs_new_pair": false
+      },
+      "Finance/multi_hop/multi_hop_23": {
+        "key": "bc06715931abec658dc8898eaf437797d7a490ab8ef5d81f777134828233e350",
+        "annotations": 2,
+        "input_tokens": 1967,
+        "needs_new_pair": true
+      },
+      "Finance/multi_hop/multi_hop_18": {
+        "key": "bcab717d46647a3af92aa06efe1135b62483cab626898cfe08182672e723613e",
+        "annotations": 6,
+        "input_tokens": 1914,
+        "needs_new_pair": true
+      },
+      "Finance/multi_hop/multi_hop_48": {
+        "key": "e1f6789edb20894da62e33bb07df17d545f871715805cb7c1c70d39a559339b5",
+        "annotations": 6,
+        "input_tokens": 1872,
+        "needs_new_pair": true
+      },
+      "Finance/temporal/temporal_13": {
+        "key": "a70b6e351f5b5d56d4e144b4456df8451af5758d7822e29e37e6d5990aa66a65",
+        "annotations": 5,
+        "input_tokens": 1979,
+        "needs_new_pair": false
+      },
+      "Finance/temporal/temporal_34": {
+        "key": "9e6a304cb3d0ab2f59da8beb7040f90ad3b96df052bfaa84f27c2f8f94719c9c",
+        "annotations": 4,
+        "input_tokens": 1913,
+        "needs_new_pair": true
+      },
+      "Finance/temporal/temporal_43": {
+        "key": "f860dc9be19a1b4fb6d6e8d3c711d8135077c44473281b736c3518a0cbf93ada",
+        "annotations": 8,
+        "input_tokens": 1925,
+        "needs_new_pair": true
+      },
+      "Finance/temporal/temporal_32": {
+        "key": "91d2131f1e353566e251324e72181b2b34a84952e556963b97a155f04ab1957f",
+        "annotations": 9,
+        "input_tokens": 1814,
+        "needs_new_pair": true
+      },
+      "Finance/term_ambiguity/term_ambiguity_15": {
+        "key": "b39a5797d357c653455bedc5139c873cbb53f1230d9487ee0dcc5845355f3745",
+        "annotations": 1,
+        "input_tokens": 1890,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_44": {
+        "key": "ca222867f1d1f8c68842c00cffdf619bd9dbb9fd4c04e76245075f166ce1c8ed",
+        "annotations": 3,
+        "input_tokens": 1818,
+        "needs_new_pair": true
+      },
+      "Finance/term_ambiguity/term_ambiguity_30": {
+        "key": "4b219bd5ea43057a6f1cc45d141cdec6514ac5b8c2582cfb2049e7c497a96240",
+        "annotations": 8,
+        "input_tokens": 1967,
+        "needs_new_pair": false
+      },
+      "Finance/term_ambiguity/term_ambiguity_12": {
+        "key": "44a6f3cf0c446844add2a3798923720be3de61fa77d430fd77fbd74ab8b2d279",
+        "annotations": 3,
+        "input_tokens": 1784,
+        "needs_new_pair": false
+      },
+      "Finance/user_implicit/user_implicit_1": {
+        "key": "b7894d023b63a8593204455c203ca1167de3db3358b6e48e3657c684beac4957",
+        "annotations": 2,
+        "input_tokens": 2157,
+        "needs_new_pair": false
+      },
+      "Technology/abstention/abstention_24": {
+        "key": "29532611a07a054b9bf1c282da6ecb3cbe99e37abdffeb567cadc40c6cab819a",
+        "annotations": 4,
+        "input_tokens": 2030,
+        "needs_new_pair": false
+      },
+      "Technology/abstention/abstention_48": {
+        "key": "8771e53160d301582226c95ff8a0952b0be5b8d7069680e015f4b326a726dc93",
+        "annotations": 3,
+        "input_tokens": 1984,
+        "needs_new_pair": true
+      },
+      "Technology/knowledge_update/knowledge_update_25": {
+        "key": "04e71273ed40ecc8cf297e8bbebe5f69204e0ac56731b9296fffeefcbae1834c",
+        "annotations": 3,
+        "input_tokens": 2105,
+        "needs_new_pair": false
+      },
+      "Technology/knowledge_update/knowledge_update_5": {
+        "key": "16637c7fad48a59502ecc350fd96fce66c84d8b50dcdb5fb9c6efa53287c0e58",
+        "annotations": 5,
+        "input_tokens": 1820,
+        "needs_new_pair": true
+      },
+      "Technology/knowledge_update/knowledge_update_10": {
+        "key": "571865ff2f59e7579c6be67e1341e5aff2a19e3099b4c531802aa929dbf4c32e",
+        "annotations": 1,
+        "input_tokens": 2089,
+        "needs_new_pair": false
+      },
+      "Technology/multi_hop/multi_hop_29": {
+        "key": "251e33b50f2897aa26d1d074b8ee2dc44baa3e4e0e29b7c8fae4e0079c4b5f5d",
+        "annotations": 7,
+        "input_tokens": 2003,
+        "needs_new_pair": true
+      },
+      "Technology/multi_hop/multi_hop_19": {
+        "key": "39a48734efae3812b21b55e399e6e20e1d7b021f6e7c6c765ab9d10ab206dd01",
+        "annotations": 1,
+        "input_tokens": 1906,
+        "needs_new_pair": false
+      },
+      "Technology/multi_hop/multi_hop_4": {
+        "key": "723e7f0f2a8f0f27f3ffb1e36f69fcd38f1fcfebeeb1f923fc50a92a7246520a",
+        "annotations": 2,
+        "input_tokens": 1999,
+        "needs_new_pair": true
+      },
+      "Technology/temporal/temporal_34": {
+        "key": "5c4f118a2dde38e7d227d1c0d71cadb3507efe718ee3e74f81c89b41ff8c880d",
+        "annotations": 7,
+        "input_tokens": 1980,
+        "needs_new_pair": true
+      },
+      "Technology/temporal/temporal_24": {
+        "key": "8f246a94f048034ad790b27c0ad68e3effc4b4804d2aa0632ad090a942ea4e7b",
+        "annotations": 6,
+        "input_tokens": 1788,
+        "needs_new_pair": true
+      },
+      "Technology/temporal/temporal_35": {
+        "key": "13fd37a0aa15dc13310fdebcd69258b3426405e90fbb485b24c1643de7651890",
+        "annotations": 9,
+        "input_tokens": 1954,
+        "needs_new_pair": true
+      },
+      "Technology/term_ambiguity/term_ambiguity_40": {
+        "key": "1309ba7b108da063803517817d3936d347cda32e4b1196552aa147fd96577074",
+        "annotations": 2,
+        "input_tokens": 2062,
+        "needs_new_pair": false
+      },
+      "Technology/term_ambiguity/term_ambiguity_27": {
+        "key": "f4ff05d640144485bbaf66c693cc86418c188a1fd05b6aa2f526bb46845063c3",
+        "annotations": 3,
+        "input_tokens": 1934,
+        "needs_new_pair": false
+      },
+      "Technology/term_ambiguity/term_ambiguity_10": {
+        "key": "4bde61fffa8c3633c7f5157262dd43f671f8560ba19227e0dd08ca1454adda95",
+        "annotations": 8,
+        "input_tokens": 1888,
+        "needs_new_pair": true
+      },
+      "Technology/user_implicit/user_implicit_16": {
+        "key": "35325068cf3468f86b8b25964d0a9c7bdf8b710591d0115242a387c8a3388350",
+        "annotations": 1,
+        "input_tokens": 2030,
+        "needs_new_pair": false
+      },
+      "Technology/user_implicit/user_implicit_27": {
+        "key": "64ef5aae3d19d372d4cdb379c39236c866ea54695cfcb91bdca89996f6e7a012",
+        "annotations": 1,
+        "input_tokens": 1958,
+        "needs_new_pair": true
+      }
+    }
+  },
+  "seeded_unique_pairs": 56,
+  "expected_new_pairs": {
+    "dense": 0,
+    "reply_phase_action_date": 0,
+    "dense_inline": 28,
+    "reply_phase_action_date_inline": 18
+  },
+  "verified_at": "2026-11-19T20:25:16.237159+08:00",
+  "checked_message_instances": 1280,
+  "checked_inline_annotations": 261,
+  "comparison": "comparison.json",
+  "new_api_calls": 92,
+  "reused_pairs": 82,
+  "report": "report.md",
+  "evidence_audit": "evidence_audit.md",
+  "audit_distinct_verdict_flip_questions": 9,
+  "audit_paired_verdict_flips": 18
+}

@@ -1,0 +1,115 @@
+{
+  "conditions": {
+    "dense": {
+      "original_correct": 10,
+      "normalized_correct": 10,
+      "affected": 16,
+      "gained": 0,
+      "lost": 0,
+      "flips": {}
+    },
+    "reply_phase_action_date": {
+      "original_correct": 12,
+      "normalized_correct": 12,
+      "affected": 14,
+      "gained": 0,
+      "lost": 0,
+      "flips": {}
+    },
+    "dense_inline": {
+      "original_correct": 11,
+      "normalized_correct": 11,
+      "affected": 14,
+      "gained": 1,
+      "lost": 1,
+      "flips": {
+        "Finance/multi_hop/multi_hop_48": {
+          "before": false,
+          "after": true,
+          "answer": "2025-07-18"
+        },
+        "Technology/multi_hop/multi_hop_4": {
+          "before": true,
+          "after": false,
+          "answer": "Booking flow"
+        }
+      }
+    },
+    "reply_phase_action_date_inline": {
+      "original_correct": 13,
+      "normalized_correct": 13,
+      "affected": 13,
+      "gained": 1,
+      "lost": 1,
+      "flips": {
+        "Finance/multi_hop/multi_hop_48": {
+          "before": false,
+          "after": true,
+          "answer": "2025-07-18"
+        },
+        "Technology/multi_hop/multi_hop_4": {
+          "before": true,
+          "after": false,
+          "answer": "Booking flow"
+        }
+      }
+    }
+  },
+  "new_judge_calls": 37,
+  "answer_model_calls": 0,
+  "held_out_questions_run": 0,
+  "affected_rows": 57,
+  "duplicate_judge_inputs": 20,
+  "judge_unclear": 0,
+  "judge_truncated": 0,
+  "judge_model_seconds": 73.7462811677251,
+  "last_invocation_judge_wall_seconds": 73.75339479197282,
+  "executed_peak_mlx_bytes": 2663874584,
+  "normalized_verdict_contrasts": {
+    "dense_to_dense_inline": {
+      "gain_uids": [
+        "Finance/abstention/abstention_24",
+        "Finance/multi_hop/multi_hop_48",
+        "Finance/temporal/temporal_32",
+        "Finance/term_ambiguity/term_ambiguity_30",
+        "Technology/temporal/temporal_34"
+      ],
+      "loss_uids": [
+        "Finance/multi_hop/multi_hop_18",
+        "Finance/temporal/temporal_13",
+        "Technology/knowledge_update/knowledge_update_10",
+        "Technology/multi_hop/multi_hop_4"
+      ]
+    },
+    "reply_phase_action_date_to_reply_phase_action_date_inline": {
+      "gain_uids": [
+        "Finance/abstention/abstention_24",
+        "Finance/multi_hop/multi_hop_48",
+        "Finance/temporal/temporal_32",
+        "Finance/term_ambiguity/term_ambiguity_30"
+      ],
+      "loss_uids": [
+        "Technology/knowledge_update/knowledge_update_10",
+        "Technology/knowledge_update/knowledge_update_5",
+        "Technology/multi_hop/multi_hop_4"
+      ]
+    },
+    "dense_to_reply_phase_action_date": {
+      "gain_uids": [
+        "Technology/knowledge_update/knowledge_update_5",
+        "Technology/temporal/temporal_34",
+        "Technology/temporal/temporal_35"
+      ],
+      "loss_uids": [
+        "Finance/multi_hop/multi_hop_18"
+      ]
+    },
+    "dense_inline_to_reply_phase_action_date_inline": {
+      "gain_uids": [
+        "Finance/temporal/temporal_13",
+        "Technology/temporal/temporal_35"
+      ],
+      "loss_uids": []
+    }
+  }
+}

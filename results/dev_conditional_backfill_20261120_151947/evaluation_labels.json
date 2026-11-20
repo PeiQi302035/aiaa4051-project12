@@ -1,0 +1,241 @@
+{
+  "Finance/knowledge_update/knowledge_update_4": {
+    "cohort": "out_of_pool",
+    "supports": [
+      "Msg_4571"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "“pause the reporting-logic freeze” / “name an interim owner”"
+  },
+  "Finance/knowledge_update/knowledge_update_30": {
+    "cohort": "out_of_pool",
+    "supports": [
+      "Msg_3163"
+    ],
+    "A_sufficiency": "missing",
+    "support_description": "“conditional merge into the branch” / “require Finance to approve the rerun results before release”"
+  },
+  "Technology/knowledge_update/knowledge_update_27": {
+    "cohort": "out_of_pool",
+    "supports": [
+      "Msg_4703"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "“only lock the UX copy until the rollback point and dependency window are confirmed”"
+  },
+  "Finance/multi_hop/multi_hop_17": {
+    "cohort": "in_pool",
+    "supports": [
+      "Msg_19653"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "“I’d harden the feedback schema in the spec thread first”"
+  },
+  "Technology/multi_hop/multi_hop_29": {
+    "cohort": "in_pool",
+    "supports": [
+      "Msg_5831",
+      "Msg_8639"
+    ],
+    "A_sufficiency": "missing",
+    "support_description": "5831 “Keep platform scope separate, and have QA report the 5-state execution matrix on its own”; 8639 “Lock QA on the exact 5-state matrix, and keep DevOps separate”"
+  },
+  "Finance/temporal/temporal_12": {
+    "cohort": "out_of_pool",
+    "supports": [
+      "Msg_28757"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "“flag any final concerns on regulatory alignment, evidencing, or exception handling by EOD tomorrow” (7/27→7/28)"
+  },
+  "Finance/temporal/temporal_22": {
+    "cohort": "out_of_pool",
+    "supports": [
+      "Msg_28171"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "“run a bounded impact check: @Analytics to quantify volume shift, @Ops to confirm queue capacity, by Friday” (7/22→7/25)"
+  },
+  "Finance/temporal/temporal_25": {
+    "cohort": "in_pool",
+    "supports": [
+      "Msg_15330",
+      "Msg_15588"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "15330 “true regulatory deltas versus implementation noise”; 15588 “I’ll confirm true regulatory deltas by Friday” (7/22→7/25)"
+  },
+  "Finance/temporal/temporal_43": {
+    "cohort": "out_of_pool",
+    "supports": [
+      "Msg_5957"
+    ],
+    "A_sufficiency": "missing",
+    "support_description": "“@Finance and @IT please confirm the integration points plus data owner by EOD Friday” (7/24→7/25)"
+  },
+  "Finance/temporal/temporal_45": {
+    "cohort": "out_of_pool",
+    "supports": [
+      "Msg_1755"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "“I’ll map each against” / “by EOD tomorrow” (7/20→7/21)"
+  },
+  "Technology/temporal/temporal_13": {
+    "cohort": "in_pool",
+    "supports": [
+      "Msg_10106"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "“@QA post owner/ETA plus broken vs clean by EOD tomorrow” (7/26→7/27)"
+  },
+  "Technology/temporal/temporal_19": {
+    "cohort": "in_pool",
+    "supports": [
+      "Msg_9711",
+      "Msg_10043"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "9711 “@Eng and @Security to confirm that boundary” / “by Friday”; 10043 “@PM @Eng @Security confirm that boundary” (7/24→7/25)"
+  },
+  "Technology/temporal/temporal_24": {
+    "cohort": "in_pool",
+    "supports": [
+      "Msg_10242",
+      "Msg_10486"
+    ],
+    "A_sufficiency": "partial",
+    "support_description": "10242 “confirm the contract for metric names, labels, and cadence”; 10486 “Friday locked for the contract signoff on names, labels, and cadence” (7/15→7/18)"
+  },
+  "Technology/temporal/temporal_26": {
+    "cohort": "in_pool",
+    "supports": [
+      "Msg_23526"
+    ],
+    "A_sufficiency": "missing",
+    "support_description": "“I’d move the binary confirmations to Monday EOD” (7/16→7/21)"
+  },
+  "Technology/term_ambiguity/term_ambiguity_29": {
+    "cohort": "out_of_pool",
+    "supports": [
+      "Msg_408",
+      "Msg_907"
+    ],
+    "A_sufficiency": "missing",
+    "support_description": "408 “structured failure states in the UI/logs” / “needs retry”; 907 “blocked / partial / needs retry”"
+  },
+  "Finance/knowledge_update/knowledge_update_10": {
+    "cohort": "control",
+    "supports": [
+      "Msg_3764"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_3764: “freeze spec + one controlled change log entry + Legal approval”; Msg_12202: “wording stays in the change log until Legal signs off”"
+  },
+  "Finance/multi_hop/multi_hop_7": {
+    "cohort": "control",
+    "supports": [
+      "Msg_11737"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_11737: “owner, backup owner, timezone, and refresh SLA”"
+  },
+  "Finance/temporal/temporal_20": {
+    "cohort": "control",
+    "supports": [
+      "Msg_2150"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_2150: “confirm the phase-1 forecast scope, required granularity, and system-of-record by Friday (2025-07-25)”"
+  },
+  "Finance/temporal/temporal_32": {
+    "cohort": "control",
+    "supports": [
+      "Msg_22075"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_22075: “@Compliance post the threshold owner/date in-thread by Friday (2025-07-25)”"
+  },
+  "Finance/user_implicit/user_implicit_1": {
+    "cohort": "control",
+    "supports": [
+      "Msg_20416"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_20416: “asking Finance, ESG, Ops, and Analytics to pressure-test the current assumptions”; Msg_21827: “Finance, ESG, and Operations confirm”"
+  },
+  "Finance/user_implicit/user_implicit_15": {
+    "cohort": "control",
+    "supports": [
+      "Msg_5769",
+      "Msg_29199"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_2327: “the wording change could also impact the comms pack and regional launch notes”; Msg_5769: “any wording that changes manager comms”; Msg_29199: “schedule, comms, and audience mapping could all shift”"
+  },
+  "Technology/knowledge_update/knowledge_update_3": {
+    "cohort": "control",
+    "supports": [
+      "Msg_4055"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_4055: “move convention tagging into the primary qa checklist for that flagged rule family”; Msg_1898: “Hold the convention tags”"
+  },
+  "Technology/knowledge_update/knowledge_update_12": {
+    "cohort": "control",
+    "supports": [
+      "Msg_3740"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_3740: “freeze the state model, but reopen channel eligibility as a small exception list for Ops, Security, and Engineering to validate before sign-off”"
+  },
+  "Technology/knowledge_update/knowledge_update_35": {
+    "cohort": "control",
+    "supports": [
+      "Msg_3731"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_3731: “transition metadata is no longer required now” / “map transport failures to validation-only handling”; Msg_2906: “keep the collector contract stable through July 29”"
+  },
+  "Technology/multi_hop/multi_hop_36": {
+    "cohort": "control",
+    "supports": [
+      "Msg_26353"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_26353: “@support’s workbook lock and @engineering’s dedupe key post as the only closure gates”; Msg_13281: “Friday strictly for the 3 anchored samples”"
+  },
+  "Technology/temporal/temporal_5": {
+    "cohort": "control",
+    "supports": [
+      "Msg_19383"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_19383: “qa can stamp the two clean runs today (2025-07-17), and platform can post the safe-threshold model by eod tomorrow (2025-07-18)”; Msg_21819: “threshold assumption, and model path today (2025-07-17)”"
+  },
+  "Technology/temporal/temporal_34": {
+    "cohort": "control",
+    "supports": [
+      "Msg_7860",
+      "Msg_7852"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_7860: “post first-fail layer plus source timestamp” / “by EOD tomorrow (2025-07-14)”; Msg_7852: “confirm the first-fail layer and source timestamp”"
+  },
+  "Technology/temporal/temporal_35": {
+    "cohort": "control",
+    "supports": [
+      "Msg_14759"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_17653: “post pilot examples in the spec thread by EOD tomorrow (2025-07-01)”; Msg_14759: “Support posts the three pilot confusion cases by Thursday (2025-07-10)”"
+  },
+  "Technology/term_ambiguity/term_ambiguity_30": {
+    "cohort": "control",
+    "supports": [
+      "Msg_1010"
+    ],
+    "A_sufficiency": "sufficient",
+    "support_description": "Msg_1010: “QA owns the 5–10 edge cases”; Msg_26463: “can stamp 5–10 cases”"
+  }
+}

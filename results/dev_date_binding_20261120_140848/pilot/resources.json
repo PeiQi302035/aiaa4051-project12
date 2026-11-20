@@ -1,0 +1,17 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/run_dev_date_binding.py",
+    "run",
+    "--run-dir",
+    "results/dev_date_binding_20261120_140848/pilot"
+  ],
+  "return_code": 0,
+  "wall_seconds": 657.8640417080605,
+  "sampled_peak_process_tree_rss_bytes": 466157568,
+  "kernel_max_child_rss_bytes": 466190336,
+  "min_system_available_bytes": 2928689152,
+  "sample_interval_seconds": 0.05,
+  "samples": 10372,
+  "memory_scope": "subprocess tree only; a separately running model server is measured in QA response x_metrics"
+}

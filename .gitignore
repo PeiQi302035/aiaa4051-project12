@@ -21,7 +21,7 @@ logs/*
 .env.*
 !.env.example
 
-# Commit report and demo sources without the local evaluation archives.
+# New report outputs stay ignored until deliberately selected for the course archive.
 /reports/*
 !/reports/submission_20261120/
 /reports/submission_20261120/*

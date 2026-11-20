@@ -1,0 +1,14 @@
+{
+  "command": "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_dev128_backfill_validation.py retrieve --run-dir results/dev128_conditional_backfill_20261120_153145",
+  "completed_at": "2026-11-20T15:34:58.932686+08:00",
+  "question_count": 128,
+  "triggered": 26,
+  "prior_reproduction_cases": 29,
+  "prior_reproduction_changed": 8,
+  "wall_seconds": 14.534099792013876,
+  "output_sha256": {
+    "context_A.jsonl": "bd56723e1b19bd44621527a5df24b1709291f5db02ecc49d15504282834d4176",
+    "context_C.jsonl": "78c9cb026b0a8a2b9bec41d1f23bfb7d663d590685e7376926c51fab0feacd84",
+    "decisions.jsonl": "3819feb3370964e69dad75fcdf2a9d2c2e249355a784009ebfe5522ca2e28358"
+  }
+}

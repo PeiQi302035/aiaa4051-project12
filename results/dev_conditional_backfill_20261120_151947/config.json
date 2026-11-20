@@ -1,0 +1,19 @@
+{
+  "candidate_budget": 100,
+  "context_budget": 10,
+  "protected_prefix": 5,
+  "min_matching_terms": 2,
+  "min_coverage": 0.38,
+  "min_candidate_score": 0.62,
+  "min_candidate_gain": 0.1,
+  "ambiguous_score_window": 0.04,
+  "protect_direct_score": 0.65,
+  "weak_tail_coverage": 0.38,
+  "redundancy_threshold": 0.55,
+  "redundancy_bonus": 0.1,
+  "action_bonus": 0.14,
+  "phrase_bonus": 0.1,
+  "actor_bonus": 0.12,
+  "date_bonus": 0.16,
+  "speaker_bonus": 0.12
+}

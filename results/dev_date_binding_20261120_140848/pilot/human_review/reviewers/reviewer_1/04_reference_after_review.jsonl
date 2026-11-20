@@ -1,0 +1,40 @@
+{"uid": "Technology/temporal/temporal_24", "reference_answer": "2025-07-18"}
+{"uid": "Finance/multi_hop/multi_hop_7", "reference_answer": "owner, backup owner, timezone, refresh SLA"}
+{"uid": "Technology/knowledge_update/knowledge_update_12", "reference_answer": "Freeze the state model, but reopen channel eligibility as a small exception list so Ops, Security, and Engineering can validate the offline and regional edge cases before sign-off."}
+{"uid": "Technology/multi_hop/multi_hop_29", "reference_answer": "Keep platform scope separate and have QA report the 5-state execution matrix on its own."}
+{"uid": "Technology/temporal/temporal_26", "reference_answer": "2025-07-21"}
+{"uid": "Finance/user_implicit/user_implicit_15", "reference_answer": "true"}
+{"uid": "Finance/temporal/temporal_26", "reference_answer": "2025-07-28"}
+{"uid": "Technology/temporal/temporal_35", "reference_answer": "2025-07-10"}
+{"uid": "Technology/abstention/abstention_15", "reference_answer": "There is no information available in the conversation to answer this question."}
+{"uid": "Finance/abstention/abstention_49", "reference_answer": "There is no information available in the conversation to answer this question."}
+{"uid": "Finance/temporal/temporal_25", "reference_answer": "2025-07-25"}
+{"uid": "Finance/knowledge_update/knowledge_update_30", "reference_answer": "Instead of blocking the merge until live Finance signoff, proceed with a conditional merge into the branch using the frozen contract and archived lineage snapshot, then require Finance to approve the rerun results before release."}
+{"uid": "Finance/abstention/abstention_9", "reference_answer": "There is no information available in the conversation to answer this question."}
+{"uid": "Technology/abstention/abstention_35", "reference_answer": "There is no information available in the conversation to answer this question."}
+{"uid": "Technology/temporal/temporal_13", "reference_answer": "2025-07-27"}
+{"uid": "Technology/temporal/temporal_5", "reference_answer": "2025-07-18"}
+{"uid": "Finance/abstention/abstention_24", "reference_answer": "There is no information available in the conversation to answer this question."}
+{"uid": "Finance/temporal/temporal_20", "reference_answer": "2025-07-25"}
+{"uid": "Finance/knowledge_update/knowledge_update_22", "reference_answer": "Move to a joint Ops/Support first-pass triage for anything touching handoffs, training effort, or coverage, with Product still only pulled in for scope changes or unresolved tradeoffs."}
+{"uid": "Finance/knowledge_update/knowledge_update_10", "reference_answer": "Keep the tracker ownership assignment as-is, but treat the spec as frozen and route the wording fix through a single controlled change log entry with Legal approval instead of reopening edits across the document."}
+{"uid": "Technology/term_ambiguity/term_ambiguity_30", "reference_answer": "5–10"}
+{"uid": "Technology/temporal/temporal_19", "reference_answer": "2025-07-25"}
+{"uid": "Technology/knowledge_update/knowledge_update_3", "reference_answer": "Move convention tagging into the primary QA checklist for the flagged rule family only, while keeping broader channel-wide convention tagging deferred until recall stabilizes."}
+{"uid": "Finance/user_implicit/user_implicit_1", "reference_answer": "Finance, ESG, Ops, and Analytics are being asked to pressure-test the current assumptions against the spec."}
+{"uid": "Technology/knowledge_update/knowledge_update_27", "reference_answer": "Instead of freezing the gate order now, keep the sequence open and only freeze the UX copy until the dependency window and rollback decision point are explicitly confirmed in-thread."}
+{"uid": "Finance/temporal/temporal_32", "reference_answer": "2025-07-25"}
+{"uid": "Technology/temporal/temporal_34", "reference_answer": "2025-07-14"}
+{"uid": "Finance/temporal/temporal_45", "reference_answer": "2025-07-21"}
+{"uid": "Technology/temporal/temporal_32", "reference_answer": "2025-07-21"}
+{"uid": "Technology/abstention/abstention_28", "reference_answer": "There is no information available in the conversation to answer this question."}
+{"uid": "Technology/term_ambiguity/term_ambiguity_29", "reference_answer": "blocked, partial, needs retry"}
+{"uid": "Technology/knowledge_update/knowledge_update_35", "reference_answer": "Keep the current payload contract for this phase, map transport failures to validation-only handling, and defer transition metadata to a follow-up schema update after the collector extension ships."}
+{"uid": "Technology/abstention/abstention_29", "reference_answer": "There is no information available in the conversation to answer this question."}
+{"uid": "Finance/abstention/abstention_42", "reference_answer": "There is no information available in the conversation to answer this question."}
+{"uid": "Finance/multi_hop/multi_hop_17", "reference_answer": "feedback schema"}
+{"uid": "Technology/multi_hop/multi_hop_36", "reference_answer": "support’s workbook lock and engineering’s dedupe key post"}
+{"uid": "Finance/temporal/temporal_12", "reference_answer": "2025-07-28"}
+{"uid": "Finance/temporal/temporal_43", "reference_answer": "2025-07-25"}
+{"uid": "Finance/temporal/temporal_22", "reference_answer": "2025-07-25"}
+{"uid": "Finance/knowledge_update/knowledge_update_4", "reference_answer": "Pause the freeze on reporting logic and move to a temporary triage path: have Finance nominate an interim owner, re-validate the affected high-risk metrics, and defer final evidence lock until the source extract and baseline date are confirmed."}

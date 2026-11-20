@@ -1,0 +1,7 @@
+/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_conditional_backfill.py freeze --run-dir results/dev_conditional_backfill_20261120_151947
+/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_conditional_backfill.py apply --run-dir results/dev_conditional_backfill_20261120_151947
+/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_conditional_backfill.py verify --run-dir results/dev_conditional_backfill_20261120_151947
+/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/summarize_conditional_backfill.py --run-dir results/dev_conditional_backfill_20261120_151947
+/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_conditional_backfill_qa.py prepare --run-dir results/dev_conditional_backfill_20261120_151947
+.venv-mlx/bin/python scripts/measure_command.py --output results/dev_conditional_backfill_20261120_151947/qa/process_resources.json --log results/dev_conditional_backfill_20261120_151947/qa/run.log -- .venv/bin/python scripts/run_conditional_backfill_qa.py run --run-dir results/dev_conditional_backfill_20261120_151947
+.venv/bin/python -m unittest discover -s tests

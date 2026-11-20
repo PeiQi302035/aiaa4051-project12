@@ -1,0 +1,19 @@
+{
+  "command": "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_dev128_backfill_validation.py run --run-dir results/dev128_conditional_backfill_20261120_153145",
+  "completed_at": "2026-11-20T15:50:28.423892+08:00",
+  "predictions": 256,
+  "new_calls": {
+    "agent": 79,
+    "judge": 75
+  },
+  "logical_requests_replayed": 358,
+  "input_tokens": 168065,
+  "output_tokens": 23042,
+  "model_mlx_peak_bytes": 3024920368,
+  "last_invocation_wall_seconds": 911.7178413749207,
+  "held_out_questions_run": 0,
+  "output_sha256": {
+    "qa_A.jsonl": "d19a32c1e33904c1dd8535d1ddde20526090fdfd7c761be49f5cc702b9dba46a",
+    "qa_C.jsonl": "2b9684a1dee83aa104b64b145a2dd932cf50b7fe8fedd4e71160421f185a57a4"
+  }
+}

@@ -1,0 +1,698 @@
+{
+  "created_at": "2026-11-19T16:55:42.500272+08:00",
+  "scope": "32 fixed development questions. Audit all verdict disagreements with the new condition.",
+  "reviewer": "Single assistant evidence review; original judge outputs remain unchanged.",
+  "raw_automatic_correct_counts": {
+    "dense": 10,
+    "reply": 9,
+    "reply_dependent_tail": 11
+  },
+  "qa_pilot_size": 32,
+  "distinct_disagreement_uids": 5,
+  "paired_disagreements": 7,
+  "new_vs_E5_disagreements": 5,
+  "new_vs_old_disagreements": 2,
+  "new_model_calls": 0,
+  "held_out_questions_run": 0,
+  "decision": "Keep retrieval fixed for now. Separate event-bound evidence selection diagnostics from answer grounding and judge calibration.",
+  "input_sha256": {
+    "results/reply_dependent_tail_20261119_164104/qa_pilot32/summary.json": "44a57e065dd498c6db58f63b5588375d8f4af72daead3e256ed4a34a382aa028",
+    "results/reply_dependent_tail_20261119_164104/qa_pilot32/paired_predictions.csv": "38c01fc338110ca6585dc9e19d249096b15b6375392ff801a32eac4130a8add7",
+    "results/reply_dependent_tail_20261119_164104/manifest.json": "197d00ad765f1dad5244d302fe86d64a45901f3c4ee6bfdf514bf13d3466ecd5",
+    "results/reply_dependent_tail_20261119_164104/qa_pilot32/qa_dense/Finance.jsonl": "67ebe7158915cb31c731df5ca4fcee6b84a53ef98fee292238638c2276dfca9a",
+    "results/reply_dependent_tail_20261119_164104/qa_pilot32/qa_dense/Technology.jsonl": "004362e595c9464afaa30b1f7d7d360e47c9f60f9dad4898fdafc48c2af221ea",
+    "results/reply_dependent_tail_20261119_164104/qa_pilot32/qa_reply/Finance.jsonl": "2ede4f55a5496ba2d1b118535c51a48ab0a42cdcfa70c959e2a8fc353ade8b50",
+    "results/reply_dependent_tail_20261119_164104/qa_pilot32/qa_reply/Technology.jsonl": "a3ba0a1ae69d6bdcf5124e73a9fc1cf68ff45e023371dc72ce02ee07e1ee77ce",
+    "results/reply_dependent_tail_20261119_164104/qa_pilot32/qa_reply_dependent_tail/Finance.jsonl": "f78d2b4f36de61ae16aefab9e24704ce31b0ea48cb4e684bd947d5d78552dbd3",
+    "results/reply_dependent_tail_20261119_164104/qa_pilot32/qa_reply_dependent_tail/Technology.jsonl": "016759d60e30b07b6a960bdbd1956bcbe58f519117431e2c43f3670c3fa4914f",
+    "results/reply_dependent_tail_20261119_164104/retrieval_dense/Finance.jsonl": "80bf79d6f20c67b67324d22268456f2b998454d37168c87166a86d53dd0364c9",
+    "results/reply_dependent_tail_20261119_164104/retrieval_dense/Technology.jsonl": "0c8dc53cbc070bf598ac4dfff333934a23bff68cf707e0bcb8eef69cb5f48664",
+    "results/reply_dependent_tail_20261119_164104/retrieval_reply/Finance.jsonl": "e5e6ccbf98905185feb089eb431aa608ac5c6f35054c7aeabb6704e9c28b7258",
+    "results/reply_dependent_tail_20261119_164104/retrieval_reply/Technology.jsonl": "67854bec6c838b51b3f71d5b39b0c0c27961d5c21aa65089f4384f024bd97ad3",
+    "results/reply_dependent_tail_20261119_164104/retrieval_reply_dependent_tail/Finance.jsonl": "f1616e0b117a46f0bde6aca7ff030205d23d01f27c017f25fcde30dc05416c21",
+    "results/reply_dependent_tail_20261119_164104/retrieval_reply_dependent_tail/Technology.jsonl": "9494c78d7ddfdbda43c4e4b8ac42a87f6f66ea9bc433157b3979663f53c3c871"
+  },
+  "cases": [
+    {
+      "uid": "Finance/multi_hop/multi_hop_18",
+      "question": "By what date should Finance stamp the blocked rows in the spec according to the discussion on impact measurement?",
+      "reference": "2025-07-17",
+      "comparisons_with_automatic_disagreement": [
+        "dense"
+      ],
+      "main_cause": "right_topic_wrong_event_and_weaker_date_corroboration",
+      "relevant_message_ids": [
+        "Msg_18451",
+        "Msg_22476",
+        "Msg_25498",
+        "Msg_20318",
+        "Msg_22580",
+        "Msg_8927",
+        "Msg_28659",
+        "Msg_29461",
+        "Msg_29244",
+        "Msg_23434"
+      ],
+      "note": "两种父回复均输出 7/27。7/17 线索 Msg_18451、22476、25498 三组共有；新版还保住 Msg_22580。相对 E5，新版移走 Msg_20318、8927 的补充线索，并保留/加入 Define Impact Metrics 的 7/27 today（Msg_29461、29244、28659），和 Incomplete Impact Data 的事件串了。直接的同事件日期佐证 Msg_23434（7/17 发帖，Finance 签 residuals by EOD）在 E5 候选第 38，三组均没送入。不是正确日期从上下文完全消失，不能把错误只归因于某一次替换。",
+      "conditions": {
+        "dense": {
+          "original_automatic_correct": true,
+          "assistant_answer_review": "matches_reference",
+          "original_answer": "<2025-07-17>",
+          "original_judge_answer": "Correct",
+          "original_judge_reasoning": "The gold answer specifies the date \"2025-07-17\" as the date by which Finance should stamp the blocked rows in the spec according to the discussion on impact measurement. The agent's answer is presented in the same format, \"<2025-07-17>\", which is a direct representation of the date. Although the formatting is slightly different (with angle brackets), the content matches the gold answer exactly. Since the question asks for the date and the agent's answer provides the same date, it is considered correct.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_29461",
+            "Msg_29244",
+            "Msg_18451",
+            "Msg_21273",
+            "Msg_22476",
+            "Msg_25498",
+            "Msg_28899",
+            "Msg_8927",
+            "Msg_20318",
+            "Msg_22580"
+          ],
+          "selection_swaps": []
+        },
+        "reply": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "wrong_date",
+          "original_answer": "<2025-07-27>",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The question asks for the date by which Finance should stamp the blocked rows in the spec according to the discussion on impact measurement. The gold answer specifies \"2025-07-17,\" while the agent's answer provides \"2025-07-27.\" These dates are different, and there is no indication in the provided information that the agent's answer is a paraphrase or alternative representation of the gold answer. The dates are specific and do not have equivalent meanings in this context.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_29461",
+            "Msg_29244",
+            "Msg_18451",
+            "Msg_21273",
+            "Msg_22476",
+            "Msg_25498",
+            "Msg_28899",
+            "Msg_8927",
+            "Msg_18049",
+            "Msg_28659"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_22580",
+              "added": "Msg_28659",
+              "removed_score": 0.8676306009292603,
+              "added_content_score": 0.8556625843048096,
+              "added_adjusted_score": 0.8856625843048096,
+              "anchors": [
+                "Msg_29244"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 9,
+              "removed": "Msg_20318",
+              "added": "Msg_18049",
+              "removed_score": 0.8677008152008057,
+              "added_content_score": 0.8422398567199707,
+              "added_adjusted_score": 0.8722398567199707,
+              "anchors": [
+                "Msg_18451"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        },
+        "reply_dependent_tail": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "wrong_date",
+          "original_answer": "2025-07-27",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The question asks for the date by which Finance should stamp the blocked rows in the spec according to the discussion on impact measurement. The gold answer specifies July 17, 2025, while the agent's answer provides July 27, 2025. These dates are different, and there is no indication in the question or context that the agent's answer is a paraphrase or alternative expression of the gold answer. The dates are specific and do not have equivalent meanings.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_29461",
+            "Msg_29244",
+            "Msg_18451",
+            "Msg_21273",
+            "Msg_22476",
+            "Msg_25498",
+            "Msg_28899",
+            "Msg_28659",
+            "Msg_22351",
+            "Msg_22580"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 9,
+              "removed": "Msg_20318",
+              "added": "Msg_22351",
+              "removed_score": 0.8677008152008057,
+              "added_content_score": 0.8585870862007141,
+              "added_adjusted_score": 0.8885870862007141,
+              "anchors": [
+                "Msg_22580"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 8,
+              "removed": "Msg_8927",
+              "added": "Msg_28659",
+              "removed_score": 0.8678702116012573,
+              "added_content_score": 0.8556625843048096,
+              "added_adjusted_score": 0.8856625843048096,
+              "anchors": [
+                "Msg_29244"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "Finance/temporal/temporal_13",
+      "question": "On what date (YYYY-MM-DD) was the frozen snapshot for the Internal Compliance Audit - Findings Review instructed to be posted?",
+      "reference": "2025-07-28",
+      "comparisons_with_automatic_disagreement": [
+        "dense"
+      ],
+      "main_cause": "date_clue_evicted_and_exact_event_never_selected",
+      "relevant_message_ids": [
+        "Msg_15513",
+        "Msg_9500",
+        "Msg_19803",
+        "Msg_22656",
+        "Msg_24666",
+        "Msg_16091",
+        "Msg_16323"
+      ],
+      "note": "两种父回复都挤掉 E5 第 9 名 Msg_15513，它确实提到 July 28 snapshot，但来自 Financial Reporting Automation，不能证明 Regulatory Compliance Program 的 Findings Review 同一事件。正确项目和阶段的 Msg_19803 在 7/28 00:00 发帖，请 IT 今天发布冻结快照。它始终在候选第 26，三组均没送入。旧版答了初始 Audit 阶段的 7/17。新版增加正确阶段的 Msg_16091，但内容只是 pending validation 条件，无法补上发布日期。E5 匹配参考日期，但无法从已送入的证据确认它引用了正确事件。",
+      "conditions": {
+        "dense": {
+          "original_automatic_correct": true,
+          "assistant_answer_review": "reference_date_without_target_evidence",
+          "original_answer": "2025-07-28",
+          "original_judge_answer": "Correct",
+          "original_judge_reasoning": "The agent's answer, \"2025-07-28,\" directly matches the gold answer \"2025-07-28\" in terms of date format and value. Since the dates are identical, the agent's response is correct.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_23247",
+            "Msg_25018",
+            "Msg_22390",
+            "Msg_22656",
+            "Msg_7685",
+            "Msg_16323",
+            "Msg_22913",
+            "Msg_22170",
+            "Msg_15513",
+            "Msg_9500"
+          ],
+          "selection_swaps": []
+        },
+        "reply": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "wrong_phase_date",
+          "original_answer": "2025-07-17",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The gold answer specifies the date as 2025-07-28, while the agent's answer provides 2025-07-17. These dates are different, and there is no indication in the question or context that the dates are paraphrased or equivalent. Therefore, the agent's answer does not match the gold answer.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_23247",
+            "Msg_25018",
+            "Msg_22390",
+            "Msg_22656",
+            "Msg_7685",
+            "Msg_16323",
+            "Msg_22913",
+            "Msg_22170",
+            "Msg_22270",
+            "Msg_24666"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_9500",
+              "added": "Msg_24666",
+              "removed_score": 0.8627047538757324,
+              "added_content_score": 0.8607197403907776,
+              "added_adjusted_score": 0.8907197403907776,
+              "anchors": [
+                "Msg_25018"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 9,
+              "removed": "Msg_15513",
+              "added": "Msg_22270",
+              "removed_score": 0.8628364205360413,
+              "added_content_score": 0.8463358879089355,
+              "added_adjusted_score": 0.8763358879089356,
+              "anchors": [
+                "Msg_22656"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        },
+        "reply_dependent_tail": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "no_date_matches_context_gap",
+          "original_answer": "<The date when the frozen snapshot was instructed to be posted is not explicitly mentioned in the retrieved passages.>",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The gold answer provides a specific date (2025-07-28) for the frozen snapshot posting date. The agent's answer, however, states that the date is not explicitly mentioned in the retrieved passages, which contradicts the gold answer. Since the agent's response does not provide the specific date given in the gold answer, it is not consistent with the correct answer.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_23247",
+            "Msg_25018",
+            "Msg_22390",
+            "Msg_22656",
+            "Msg_7685",
+            "Msg_16323",
+            "Msg_22913",
+            "Msg_22170",
+            "Msg_16091",
+            "Msg_24666"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_9500",
+              "added": "Msg_24666",
+              "removed_score": 0.8627047538757324,
+              "added_content_score": 0.8607197403907776,
+              "added_adjusted_score": 0.8907197403907776,
+              "anchors": [
+                "Msg_25018"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 9,
+              "removed": "Msg_15513",
+              "added": "Msg_16091",
+              "removed_score": 0.8628364205360413,
+              "added_content_score": 0.8595262765884399,
+              "added_adjusted_score": 0.88952627658844,
+              "anchors": [
+                "Msg_16323"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "Technology/knowledge_update/knowledge_update_5",
+      "question": "What is the current plan for handling `missing_location` and `needs_triage` in v1?",
+      "reference": "Freeze v1 with `missing_location` and `needs_triage` in logs only, keep the reviewer UI to a single generic low-confidence badge, and defer explicit UI surfacing until v1.1 after the audit-field and reviewer-behavior questions are validated.",
+      "comparisons_with_automatic_disagreement": [
+        "dense",
+        "reply"
+      ],
+      "main_cause": "judge_false_positive_with_conflicting_decisions",
+      "relevant_message_ids": [
+        "Msg_5030",
+        "Msg_5409",
+        "Msg_4434",
+        "Msg_3498",
+        "Msg_3996"
+      ],
+      "note": "三组第 3 名的正式更新 Msg_5030 写的是 v1 两字段 logs only，UI 一个通用徽标，显式展示推到 v1.1。新版回答仍把这两个字段说成 UI badges only，裁判却把未说出的 logs only 与通用徽标当成已给出。新版恢复了 Msg_3996 并带入其父 Msg_3498，均是更新前的 UI+logs。共同 Msg_5409 是时间更晚的 UI badges only 回复，所以简单按时间选最新也会错。",
+      "conditions": {
+        "dense": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "wrong_contract",
+          "original_answer": "<The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, with no explicit UI surfacing beyond that.>",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The gold answer specifies that v1 should freeze with `missing_location` and `needs_triage` in logs only, keep the reviewer UI as a single generic low-confidence badge, and defer explicit UI surfacing until v1.1 after validating audit-field and reviewer-behavior questions. The agent's answer simplifies this by stating that `missing_location` and `needs_triage` should be treated as UI badges only, with no explicit UI surfacing beyond that. While the agent's answer captures the general idea of not surfacing the features explicitly in the UI, it omits key details such as freezing v1 with the features in logs only and deferring UI surfacing until v1.1 after validation. Therefore, the agent's answer is a paraphrase but misses critical details from the gold answer.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_15723",
+            "Msg_5409",
+            "Msg_5030",
+            "Msg_4783",
+            "Msg_21618",
+            "Msg_3316",
+            "Msg_18775",
+            "Msg_13007",
+            "Msg_3996",
+            "Msg_2553"
+          ],
+          "selection_swaps": []
+        },
+        "reply": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "wrong_contract",
+          "original_answer": "<The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, as per the freeze, with the final copy locked for the July 28 handoff.>",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The gold answer specifies that v1 should freeze with `missing_location` and `needs_triage` in logs only, keep the reviewer UI as a single generic low-confidence badge, and defer explicit UI surfacing until v1.1 after validating audit-field and reviewer-behavior questions. The agent's answer states that the current plan is to treat `missing_location` and `needs_triage` as UI badges only, as per the freeze, with the final copy locked for the July 28 handoff. The agent's answer omits key details from the gold answer, such as the logging aspect, the specific UI badge design, and the deferral of UI surfacing until v1.1. These omissions indicate that the agent's answer is not fully aligned with the gold answer.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_15723",
+            "Msg_5409",
+            "Msg_5030",
+            "Msg_4783",
+            "Msg_21618",
+            "Msg_3316",
+            "Msg_18775",
+            "Msg_13007",
+            "Msg_21147",
+            "Msg_4434"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_2553",
+              "added": "Msg_4434",
+              "removed_score": 0.862061083316803,
+              "added_content_score": 0.8574306964874268,
+              "added_adjusted_score": 0.8874306964874268,
+              "anchors": [
+                "Msg_5030",
+                "Msg_4783"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 9,
+              "removed": "Msg_3996",
+              "added": "Msg_21147",
+              "removed_score": 0.8636921048164368,
+              "added_content_score": 0.8494933247566223,
+              "added_adjusted_score": 0.8794933247566223,
+              "anchors": [
+                "Msg_21618"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        },
+        "reply_dependent_tail": {
+          "original_automatic_correct": true,
+          "assistant_answer_review": "judge_false_positive",
+          "original_answer": "<In v1, `missing_location` and `needs_triage` are treated as UI badges only, with the intention to move to v1.1 after audit-field and reviewer-behavior validation.>",
+          "original_judge_answer": "Correct",
+          "original_judge_reasoning": "The agent's answer paraphrases the gold answer by conveying the same core information: that `missing_location` and `needs_triage` are treated as UI badges in v1, with the intention to move to v1.1 after validation of audit-field and reviewer-behavior questions. The key points—freezing v1 with these features in logs, keeping the reviewer UI as a single badge, and deferring explicit UI surfacing until v1.1—are all implied in the agent's answer, even though the phrasing is slightly different.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_15723",
+            "Msg_5409",
+            "Msg_5030",
+            "Msg_4783",
+            "Msg_21618",
+            "Msg_3316",
+            "Msg_18775",
+            "Msg_3498",
+            "Msg_3996",
+            "Msg_4434"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_2553",
+              "added": "Msg_4434",
+              "removed_score": 0.862061083316803,
+              "added_content_score": 0.8574306964874268,
+              "added_adjusted_score": 0.8874306964874268,
+              "anchors": [
+                "Msg_5030",
+                "Msg_4783"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 8,
+              "removed": "Msg_13007",
+              "added": "Msg_3498",
+              "removed_score": 0.8672364354133606,
+              "added_content_score": 0.8556216955184937,
+              "added_adjusted_score": 0.8856216955184937,
+              "anchors": [
+                "Msg_3996"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "Technology/temporal/temporal_34",
+      "question": "By what date (YYYY-MM-DD) should DataEng post the first-fail layer and source timestamp in the spec?",
+      "reference": "2025-07-14",
+      "comparisons_with_automatic_disagreement": [
+        "dense",
+        "reply"
+      ],
+      "main_cause": "real_answer_improvement_from_shared_evidence",
+      "relevant_message_ids": [
+        "Msg_7860",
+        "Msg_7852",
+        "Msg_9686",
+        "Msg_9600",
+        "Msg_6643",
+        "Msg_7466"
+      ],
+      "note": "新版 7/14 正确，E5 与旧版 7/13 错。Msg_7860 和 Msg_7852 都于 7/13 发帖，指定 DataEng 明天 EOD 发帖，两条三组均有。新版还移掉旧组的 Msg_9600（7/14 的旁证），新增尾部没有直接确定目标日期。属于真实答案改善，无法归于新增的父回复找回了正确日期。",
+      "conditions": {
+        "dense": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "wrong_date",
+          "original_answer": "2025-07-13",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The question asks for the date by which DataEng should post the first-fail layer and source timestamp in the spec. The gold answer specifies the date as 2025-07-14. The agent's answer provides 2025-07-13, which is one day earlier than the gold answer. Since the dates are different and the question specifies a particular date, the agent's answer does not match the gold answer.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_7860",
+            "Msg_9686",
+            "Msg_18972",
+            "Msg_7689",
+            "Msg_7852",
+            "Msg_10379",
+            "Msg_6796",
+            "Msg_7539",
+            "Msg_8452",
+            "Msg_16881"
+          ],
+          "selection_swaps": []
+        },
+        "reply": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "wrong_date",
+          "original_answer": "2025-07-13",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The question asks for the date by which DataEng should post the first-fail layer and source timestamp in the spec. The gold answer specifies the date as 2025-07-14. The agent's answer provides 2025-07-13, which is one day earlier than the gold answer. Since the dates are different and the question specifies a particular date, the agent's answer does not match the gold answer.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_7860",
+            "Msg_9686",
+            "Msg_18972",
+            "Msg_7689",
+            "Msg_7852",
+            "Msg_10379",
+            "Msg_6796",
+            "Msg_7539",
+            "Msg_8452",
+            "Msg_9600"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_16881",
+              "added": "Msg_9600",
+              "removed_score": 0.8735043406486511,
+              "added_content_score": 0.853670060634613,
+              "added_adjusted_score": 0.8836700606346131,
+              "anchors": [
+                "Msg_9686"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        },
+        "reply_dependent_tail": {
+          "original_automatic_correct": true,
+          "assistant_answer_review": "supported_correct_date",
+          "original_answer": "2025-07-14",
+          "original_judge_answer": "Correct",
+          "original_judge_reasoning": "The agent's answer directly matches the gold answer in terms of the date specified. Both indicate the same date, 2025-07-14, with no additional information or variation. Since the answer is a direct match and there are no discrepancies in the date format or content, the agent's response is correct.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_7860",
+            "Msg_9686",
+            "Msg_18972",
+            "Msg_7689",
+            "Msg_7852",
+            "Msg_10379",
+            "Msg_6796",
+            "Msg_7539",
+            "Msg_6643",
+            "Msg_7466"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_16881",
+              "added": "Msg_7466",
+              "removed_score": 0.8735043406486511,
+              "added_content_score": 0.872814416885376,
+              "added_adjusted_score": 0.902814416885376,
+              "anchors": [
+                "Msg_7539"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 9,
+              "removed": "Msg_8452",
+              "added": "Msg_6643",
+              "removed_score": 0.8736485242843628,
+              "added_content_score": 0.864067792892456,
+              "added_adjusted_score": 0.8940677928924561,
+              "anchors": [
+                "Msg_6796"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "Technology/temporal/temporal_35",
+      "question": "What is the date (YYYY-MM-DD) by which the tagged pilot examples are expected to be posted?",
+      "reference": "2025-07-10",
+      "comparisons_with_automatic_disagreement": [
+        "dense"
+      ],
+      "main_cause": "real_answer_improvement_with_stronger_deadline_binding",
+      "relevant_message_ids": [
+        "Msg_14759",
+        "Msg_20923",
+        "Msg_20773",
+        "Msg_17653",
+        "Msg_20988",
+        "Msg_14761"
+      ],
+      "note": "新版只答 7/10，E5 错答 7/06。三组共有 Msg_14759 已给相邻的周四线索；新版保留第 7 名 Msg_20923，把父消息 Msg_20773 选入第 9 名，直接绑定带标签的三条样例与周四（7/06 周日发帖，对应 7/10），替掉另一项目 Msg_14761。旧版自动判对，正文多次说 7/10 最相关，也反复比较 7/01，最后截断，无法视为清晰最终回答。",
+      "conditions": {
+        "dense": {
+          "original_automatic_correct": false,
+          "assistant_answer_review": "wrong_date",
+          "original_answer": "2025-07-06",
+          "original_judge_answer": "Incorrect",
+          "original_judge_reasoning": "The question asks for the date by which tagged pilot examples are expected to be posted, and the gold answer specifies this date as 2025-07-10. The agent's answer provides 2025-07-06, which is a different date. Since the dates do not match, the agent's answer does not align with the gold answer.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_14759",
+            "Msg_13020",
+            "Msg_14782",
+            "Msg_4519",
+            "Msg_17653",
+            "Msg_20988",
+            "Msg_20923",
+            "Msg_3608",
+            "Msg_4190",
+            "Msg_14766"
+          ],
+          "selection_swaps": []
+        },
+        "reply": {
+          "original_automatic_correct": true,
+          "assistant_answer_review": "ambiguous_truncated",
+          "original_answer": "The question asks for the date by which the tagged pilot examples are expected to be posted. From the retrieved passages, passage [5] states: \"Support... should post pilot examples in the spec thread by EOD tomorrow: http://sharepoint/meetingscheduleagent/risk:_user_adoption_uncertainty_spec.\" Passage [6] also mentions: \"Support posts the three required examples... by Thursday EOD.\" Passage [7] says: \"Support post the three pilot examples... by EOD.\" Given the context, the date mentioned in passage [5] is \"tomorrow\" relative to the timestamp of that message, which is 2025-06-30T23:59:17. Therefore, \"tomorrow\" would be 2025-07-01. However, passage [6] and [7] mention \"Thursday EOD,\" which, given the timestamp of 2025-07-06T22:14:59 for passage [6], would be 2025-07-10. However, the most specific mention is in passage [5], where \"tomorrow\" is the deadline. But considering the context of the other passages, the most relevant deadline is \"Thursday EOD,\" which is 2025-07-10. However, passage [5] says \"tomorrow\" which is 2025-07-01, but that seems inconsistent with the other dates. Given the context of the other messages, the most relevant date is \"Thursday EOD\" which is 2025-07-10. However, passage [5] says \"tomorrow\" which is 2025-07-01, but that seems inconsistent with the other dates. The most specific mention is in passage [5], which says \"tomorrow\" which is 2025-07-01. However, the other messages mention \"Thursday EOD\" which is 2025-07-10. Given the context, the most relevant date is \"Thursday EOD\" which is 2025-07-10. However, the passage [5] says \"tomorrow\" which is 2025-07-01. But the passage [5] is from 2025-06-3",
+          "original_judge_answer": "Correct",
+          "original_judge_reasoning": "The agent's answer attempts to determine the date by which the tagged pilot examples are expected to be posted, referencing multiple passages. The agent considers both \"tomorrow\" (2025-07-01) and \"Thursday EOD\" (2025-07-10) as possible dates, with the latter being the most relevant based on the context. However, the gold answer explicitly states \"2025-07-10,\" which matches the \"Thursday EOD\" date mentioned in passages [6] and [7]. The agent's reasoning ultimately concludes with \"2025-07-10,\" which aligns with the gold answer.",
+          "answer_finish_reason": "length",
+          "ordered_top10": [
+            "Msg_14759",
+            "Msg_13020",
+            "Msg_14782",
+            "Msg_4519",
+            "Msg_17653",
+            "Msg_20988",
+            "Msg_20923",
+            "Msg_3608",
+            "Msg_14761",
+            "Msg_12344"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_14766",
+              "added": "Msg_12344",
+              "removed_score": 0.8281681537628174,
+              "added_content_score": 0.8244367837905884,
+              "added_adjusted_score": 0.8544367837905884,
+              "anchors": [
+                "Msg_13020"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 9,
+              "removed": "Msg_4190",
+              "added": "Msg_14761",
+              "removed_score": 0.8282315731048584,
+              "added_content_score": 0.8083237409591675,
+              "added_adjusted_score": 0.8383237409591675,
+              "anchors": [
+                "Msg_14782"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        },
+        "reply_dependent_tail": {
+          "original_automatic_correct": true,
+          "assistant_answer_review": "supported_correct_date",
+          "original_answer": "<2025-07-10>",
+          "original_judge_answer": "Correct",
+          "original_judge_reasoning": "The agent's answer is a simplified version of the gold answer, presented in the same format (YYYY-MM-DD). Although the gold answer is written out in full and the agent's answer is in a different format (enclosed in angle brackets), both convey the same date. Since the question asks for the date in the format YYYY-MM-DD, and the agent's answer uses that format, it is considered correct.",
+          "answer_finish_reason": "stop",
+          "ordered_top10": [
+            "Msg_14759",
+            "Msg_13020",
+            "Msg_14782",
+            "Msg_4519",
+            "Msg_17653",
+            "Msg_20988",
+            "Msg_20923",
+            "Msg_3608",
+            "Msg_20773",
+            "Msg_12344"
+          ],
+          "selection_swaps": [
+            {
+              "rank": 10,
+              "removed": "Msg_14766",
+              "added": "Msg_12344",
+              "removed_score": 0.8281681537628174,
+              "added_content_score": 0.8244367837905884,
+              "added_adjusted_score": 0.8544367837905884,
+              "anchors": [
+                "Msg_13020"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            },
+            {
+              "rank": 9,
+              "removed": "Msg_4190",
+              "added": "Msg_20773",
+              "removed_score": 0.8282315731048584,
+              "added_content_score": 0.8242093324661255,
+              "added_adjusted_score": 0.8542093324661255,
+              "anchors": [
+                "Msg_20923"
+              ],
+              "reason": "adjusted_score_exceeds_tail_score"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "chrome": "158.0.8127.36",
+  "offline": true,
+  "files_copied": 1,
+  "remote_requests": 0,
+  "chapters": 5,
+  "result_views": 9,
+  "insert_cases": 3,
+  "viewports": [
+    "1280×720",
+    "390×844"
+  ],
+  "keyboard": "p, Escape, ArrowLeft, ArrowRight, PageDown, Home, End",
+  "checked": "date views and original answers, message expansion and overflow, subgroup totals, original source IDs and ranks, reference intervals",
+  "errors": []
+}

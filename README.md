@@ -1,14 +1,27 @@
 # AIAA4051 第十二题：多人、多群组对话记忆
 
-复现 GroupMemBench 的 BM25 与 E5 检索，检验群聊回答中的相对日期换算和证据选择。
+我们用 GroupMemBench 的 Finance 和 Technology 两个领域，研究多人群聊问答中的两个问题：检索能否找到所问人物、群组和动作的证据，以及模型能否把「今天」「明天」「周五前」换算成正确日期。项目将 427 道题按领域与题型划为 128 道开发题和 299 道正式留出题。回答和裁判使用同一套本地量化 Qwen3-4B 配置。
 
-| 实验 | 冻结的自动判分 |
+## 项目做了什么
+
+1. **复现基线。** 在相同的 128 道开发题上，固定 Top 10 消息预算，对比 BM25 和 E5。根据错题定位缺证据、混淆人物或阶段、误用旧指令和日期换算等问题。[开发集基线报告](reports/DEV128_BASELINES.md)
+2. **比较证据选择方法。** 测试角色、群组、阶段软重排及消融，再测试条件式父回复和日期证据优先。父回复能补上下文，也可能挤掉直接证据，未持续提高准确率。[软重排与消融](reports/SOFT_RERANK_DEV128.md)
+3. **验证程序日期标注。** 固定 E5 的十条消息和顺序，依据各条消息的时间戳，把相对日期换成绝对日期并附在原短语后。在 299 道留出题上对比两种检索各自有无标注，共四组。最终采用 **E5＋程序日期标注**。[四组正式评测](results/final_eval299_20261119_210500/report.md)
+4. **复核判分并评估单条补位。** Codex 对正式主结果的 61 道自动分歧题和 8 道同判抽样题做证据复核，原自动分保留。另用开发集验证从 E5 第 11–100 名最多替换一条尾位消息的规则。补位会补回证据，也出现挤掉唯一顺序证据的退步，暂缓跨域。[判分可靠性](reports/defense_20261120/reliability/CONCLUSION.md) · [补位诊断](results/dev128_conditional_backfill_20261120_153145/decision.md)
+
+| 对照 | 冻结的自动判分 |
 | --- | --- |
-| 开发集检索基线 | BM25 41/128，E5 44/128 |
-| 299 题正式对照 | E5 原文 84/299，E5＋程序日期标注 111/299（+9.03 个百分点） |
-| 条件式单条补位 | 88 道未参与补位开发的题上，原方案 34/88，补位 35/88。保留为开发诊断。 |
+| 开发集 128 题 | BM25 **41/128**，E5 **44/128** |
+| 正式留出 299 题 | E5 原文 **84/299**，E5＋日期标注 **111/299**，差值 **+9.03 个百分点**，配对 95% 区间 **[+4.01, +14.05]** |
+| 补位开发诊断 88 题 | A **34/88**，C **35/88**，配对 95% 区间 **[−3.41, +5.68]** 个百分点 |
 
-此仓库收录项目代码、配置、数据划分和复现入口。上游代码与数据由固定版本脚本下载。模型、索引、逐题结果、课程交付文件和已嵌入证据的演示在本地实验工作区保存。
+## 课程材料
+
+- [最终课程报告 PDF](reports/submission_20261120/COURSE_REPORT_FINAL.pdf) · [报告源稿](reports/submission_20261120/COURSE_REPORT_FINAL.md) · [Poster PDF](reports/submission_20261120/POSTER_FINAL.pdf)
+- [离线答辩 HTML](reports/defense_20261120/demo/index.html) · [备用 PDF](reports/defense_20261120/demo/DEFENSE_BACKUP.pdf) · [三人讲解路线](reports/defense_20261120/DEFENSE_ROUTE.md)。在 GitHub 打开 HTML 文件后，选择 **Download raw file**，再双击下载的文件。
+- [逐题对账与复现](reports/submission_20261120/RESULTS_AND_REPRODUCTION.md) · [AI 复核记录](reports/defense_20261120/reliability/AI_REVIEW_TABLE.md) · [提交前清单](reports/submission_20261120/HANDOFF_CHECKLIST.md)。题目说明与评分细则以课程平台为准。
+
+仓库保留提交所需的冻结逐题结果、统计与证据。上游完整语料由固定版本脚本下载。模型权重、向量索引及可重建的运行缓存留在本机。
 
 ## 目录
 
@@ -25,9 +38,9 @@
 ├── scripts/                 安装、检查、下载、检索、问答入口
 ├── models/                  已固定版本的 E5-small-v2
 ├── stores/                  按领域保存的向量索引缓存
-├── results/                 逐题检索结果和运行摘要
+├── results/                 冻结逐题结果、判分和运行摘要
 ├── logs/                    索引与官方基线运行日志
-├── reports/                 环境检查与当前状态
+├── reports/                 课程报告、海报、答辩和复核
 ├── docs/                    环境、模型和后续实验说明
 └── tests/                   数据完整性与基线公平性检查
 ```
@@ -115,7 +128,7 @@ python vendor/GroupMemBench/baselines/bm25/eval_benchmark.py \
 
 ## 完整 QA 与判分阶段
 
-本机已有量化 Qwen3-4B 回答/判分服务，地址 `http://127.0.0.1:8012/v1`，实际服务模型 ID 为 `mlx-community/Qwen3-4B-4bit`。详细环境与部署步骤见 `docs/MODELS_AND_ENVIRONMENT.md`。
+配置使用量化 Qwen3-4B 回答／判分服务，默认地址 `http://127.0.0.1:8012/v1`，实际服务模型 ID 为 `mlx-community/Qwen3-4B-4bit`。详细环境与部署步骤见 `docs/MODELS_AND_ENVIRONMENT.md`。
 
 ```bash
 python scripts/manage_mlx_server.py status
@@ -124,7 +137,7 @@ python scripts/manage_mlx_server.py start
 python scripts/manage_mlx_server.py stop
 ```
 
-本次固定 10 题（Finance/Technology 各 5 题）的结果在 `results/smoke10/`，汇总见 `reports/smoke10_summary.json`。其他检索目录保留初次各 10 题、合计 20 题的结果，不要混同两个问题子集。重跑本次检索与 QA：
+早期流程测试使用固定 10 题（Finance 和 Technology 各 5 题）。[流程测试汇总](reports/smoke10_summary.json)。以下命令在 `results/smoke10/` 生成这一轮的检索与 QA：
 
 ```bash
 python scripts/run_retrieval.py --method bm25 --ids-file data/splits/smoke10_ids.json --limit 0 --output-dir results/smoke10/retrieval_bm25
@@ -142,7 +155,7 @@ python scripts/run_qa.py --retrieval-dir results/retrieval_bm25_dev
 python scripts/run_qa.py --retrieval-dir results/retrieval_dense_dev
 ```
 
-适配层保留官方回答/判分提示词、参考答案只供 judge 使用、官方答案提取与判分解析，补充组合 ID、调用成本和失败记录。Qwen3 请求显式设置 `enable_thinking=false`，生成温度保留官方的 0.2。每道问题、每个角色使用固定随机种子，两个检索条件共享种子安排。10题流程验证与128题完整开发集评测均已完成；完整开发集的冻结设置、资源与逐题输出在 `results/dev128_20261116/`，最终评测集尚未运行。
+适配层保留官方回答/判分提示词、参考答案只供 judge 使用、官方答案提取与判分解析，补充组合 ID、调用成本和失败记录。Qwen3 请求显式设置 `enable_thinking=false`，生成温度保留官方的 0.2。每道问题、每个角色使用固定随机种子，两个检索条件共享种子安排。10 题流程验证、128 题开发集和 299 题正式评测均已完成。[开发基线汇总](results/dev128_20261116/analysis/baseline_summary.json) · [正式评测汇总](results/final_eval299_20261119_210500/report.md)。
 
 LLM-as-a-judge 的判断需要人工抽查。更换本地 judge 后，应注明模型、版本与评测设置，不直接声称与官方 GPT-5 judge 的分数等价。
 
@@ -162,6 +175,16 @@ LLM-as-a-judge 的判断需要人工抽查。更换本地 judge 后，应注明�
 ```
 
 本轮汇总在 `results/soft_rerank_20261118/analysis/`：`summary.json`、`resource_accuracy_table.csv`、`paired_comparisons.csv`、`validation.json`。`review_cases.json`与`human_review_queue.csv`包含69个配对案例、42道不同问题；助手核查覆盖11例及完整方法相对融合控制的全部8个分歧，不能当作组员已完成人工复核。
+
+## 从已保存结果复核分数
+
+完成上游下载和 Python 依赖安装后，从仓库根目录运行。这个过程使用已经记录的答案、判分和配置，不调用模型。
+
+```bash
+.venv/bin/python reports/submission_20261120/verify_saved_results.py
+```
+
+[冻结配置、逐题文件和指标口径](reports/submission_20261120/RESULTS_AND_REPRODUCTION.md) · [判分可靠性与答辩复现](reports/defense_20261120/README.md)
 
 ## 后续实验约定
 

@@ -1,0 +1,98 @@
+{
+  "started_at": "2026-11-16T12:43:12.563729+08:00",
+  "upstream_commit": "461f00c3e8a1a4a3a2ed5814b729014502c4702f",
+  "split": "dev",
+  "questions_per_method": 128,
+  "methods": [
+    "bm25",
+    "dense"
+  ],
+  "input_sha256": {
+    "baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "split_ids.json": "70d8baa8848a0ce1ec9e7aedd5bddf98584304be563d6044abdf187537cabd46",
+    "data_manifest.json": "f92ecd0277a6dcea9ee10108c13d3ce6458487ccc01bb8e3b9df6beeecd30118",
+    "model_config.json": "26a8bfab42e75a2444b72fa0d219cd3f1d11e20a271c0ae0bcc2a56634a3e3d7"
+  },
+  "status": "complete",
+  "stages": [
+    {
+      "stage": "retrieval",
+      "method": "bm25",
+      "started_at": "2026-11-16T12:43:12.573282+08:00",
+      "command": [
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python",
+        "scripts/run_retrieval.py",
+        "--method",
+        "bm25",
+        "--split",
+        "dev",
+        "--limit",
+        "0",
+        "--output-dir",
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116/retrieval_bm25"
+      ],
+      "finished_at": "2026-11-16T12:43:21.445973+08:00",
+      "return_code": 0
+    },
+    {
+      "stage": "retrieval",
+      "method": "dense",
+      "started_at": "2026-11-16T12:43:21.446553+08:00",
+      "command": [
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python",
+        "scripts/run_retrieval.py",
+        "--method",
+        "dense",
+        "--split",
+        "dev",
+        "--limit",
+        "0",
+        "--output-dir",
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116/retrieval_dense"
+      ],
+      "finished_at": "2026-11-16T12:43:27.169103+08:00",
+      "return_code": 0
+    },
+    {
+      "stage": "qa",
+      "method": "bm25",
+      "started_at": "2026-11-16T12:43:27.169725+08:00",
+      "command": [
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python",
+        "scripts/run_qa.py",
+        "--retrieval-dir",
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116/retrieval_bm25",
+        "--output-dir",
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116/qa_bm25",
+        "--config",
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116/baseline_config.json"
+      ],
+      "finished_at": "2026-11-16T13:04:54.556795+08:00",
+      "return_code": 0
+    },
+    {
+      "stage": "qa",
+      "method": "dense",
+      "started_at": "2026-11-16T13:04:54.558955+08:00",
+      "command": [
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python",
+        "scripts/run_qa.py",
+        "--retrieval-dir",
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116/retrieval_dense",
+        "--output-dir",
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116/qa_dense",
+        "--config",
+        "/Users/peppa/Junior/NLP/Project/12_group_memory/results/dev128_20261116/baseline_config.json"
+      ],
+      "finished_at": "2026-11-16T13:30:57.260886+08:00",
+      "return_code": 0
+    }
+  ],
+  "notes": [
+    "No evaluation-split questions are run.",
+    "Both methods use identical model, prompts, budgets and per-question seeds.",
+    "Retrieval uses complete 30000-message corpora and content only.",
+    "Quantized local answer model also acts as judge; automated verdicts require audit."
+  ],
+  "finished_at": "2026-11-16T13:30:57.261597+08:00"
+}

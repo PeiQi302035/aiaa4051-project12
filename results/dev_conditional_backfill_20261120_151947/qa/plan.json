@@ -1,0 +1,88 @@
+{
+  "frozen_at": "2026-11-20T15:26:16.004312+08:00",
+  "command": "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_conditional_backfill_qa.py prepare --run-dir results/dev_conditional_backfill_20261120_151947",
+  "temperature": 0.2,
+  "plan": [
+    {
+      "uid": "Finance/multi_hop/multi_hop_17",
+      "A_key": "c7210558b5fd2cf5d19f6b5c3da4827dfb4fec7a9188823d81d7ccffc671d5a1",
+      "A_judge_key": "da334f161b725574c42b095fb7eae66fbdb80a5ec83da9ebcfe0e6d3d8eee546",
+      "C_key": "9bab58dd6b4c2bb4d22373634ec63c4310046dbc7893eff243e0541b7abf50c4",
+      "stratum": "C_recovered",
+      "context_changed": true
+    },
+    {
+      "uid": "Finance/temporal/temporal_25",
+      "A_key": "fae335eb7eb793251c5cf6802cd8e2abc8f165a5dc4e65da1fc1eb3c5307289f",
+      "A_judge_key": "37c7f2d1e1e2f608842be61e89cdc38b3b14205d41329e70555524d04b55e856",
+      "C_key": "96e91f975fee400d8614fdcb70b67e97852d8a7ef2aa20e86f9552b8a8b82bf8",
+      "stratum": "C_recovered",
+      "context_changed": true
+    },
+    {
+      "uid": "Technology/temporal/temporal_24",
+      "A_key": "9d104251e45a7561e42736923620d453e77f165c2a006dd86e0a6d482c1a839a",
+      "A_judge_key": "2077b409295699580418a2971787f232926b65556d670182a843900c8f5d9c99",
+      "C_key": "2c5bf82d6c131246f8ed8667f3f70c9906d9c19609f46928d29bc7af6bfb07f3",
+      "stratum": "C_recovered",
+      "context_changed": true
+    },
+    {
+      "uid": "Finance/temporal/temporal_20",
+      "A_key": "6b1eaa5bbbf3e0af46c50e5620f00bfca5a491eaf6a03afc1858ae8b7ca4ba9a",
+      "A_judge_key": "7a294715c6f2659420a4cba13664786326c1382481d00debde12283d67c328e3",
+      "C_key": "6b1eaa5bbbf3e0af46c50e5620f00bfca5a491eaf6a03afc1858ae8b7ca4ba9a",
+      "stratum": "control",
+      "context_changed": false
+    },
+    {
+      "uid": "Finance/knowledge_update/knowledge_update_10",
+      "A_key": "3fa759845d001518694e46fe573b560b8f17eb0b3e7d01cb24fce48e47219e1a",
+      "A_judge_key": "916c6941e996f7c3b7c6444c0a85de8fd2b99ea4a92ee0afe0fb352f0c167f02",
+      "C_key": "3fa759845d001518694e46fe573b560b8f17eb0b3e7d01cb24fce48e47219e1a",
+      "stratum": "control",
+      "context_changed": false
+    },
+    {
+      "uid": "Technology/temporal/temporal_5",
+      "A_key": "247bec2d3eaa3792a6d06ce253685b12a24ab2e0aafa415e96d3f34c7b38371b",
+      "A_judge_key": "d4a91ebbf2a3ed61859ebe18f683a5fb0298e45937ad16733848a84869c07c50",
+      "C_key": "247bec2d3eaa3792a6d06ce253685b12a24ab2e0aafa415e96d3f34c7b38371b",
+      "stratum": "control",
+      "context_changed": false
+    },
+    {
+      "uid": "Technology/multi_hop/multi_hop_36",
+      "A_key": "7444fc298e02638402dc05b22a6a3582f396f9f8e77832fc675d41a2cff85b2c",
+      "A_judge_key": "e00d2ca4ca7206dd4c2616acb5e76dd0136b6bbdbeeeb7df72a693c910679a15",
+      "C_key": "7444fc298e02638402dc05b22a6a3582f396f9f8e77832fc675d41a2cff85b2c",
+      "stratum": "control",
+      "context_changed": false
+    },
+    {
+      "uid": "Technology/temporal/temporal_35",
+      "A_key": "38b09373818d5723b152c5abd14bcd873d87a5221b7005d2332ac17dc68f39d2",
+      "A_judge_key": "0b587857f20ecb46cc2cbb30a69daa10e38c3dbcaf83659c83ddfab13841c2ce",
+      "C_key": "6c43ec4dcfd12cfed4bb91d3a095dfaed373f153ed29848b54b04e8c92a46053",
+      "stratum": "control",
+      "context_changed": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_conditional_backfill_qa.py": "3c9de3d614f1ea02190db74d5cd2e2163b14b839a498b0ed8370e99e0e42648a",
+    "results/dev_conditional_backfill_20261120_151947/offline_summary.json": "193d4492bda22b5173e902cf328b7099afd703bc81103c1435b21b136cafc507",
+    "results/dev_conditional_backfill_20261120_151947/retrieval_run.json": "617a4f6161fee005c4fb4a440e160d95a9525adaa3cc68e8b698aa4d1055c40f",
+    "results/dev_conditional_backfill_20261120_151947/verification.json": "9c4f00b101b3faebf990b8d19b82bc37de1b89ce55577d04224297e0e2b90b8e",
+    "results/dev_conditional_backfill_20261120_151947/freeze.json": "8d4bdcf00860bd640d6ad7e39d848532717a5ea322d130ac1c273c53ac17603f",
+    "results/dev_conditional_backfill_20261120_151947/context_A.jsonl": "76a37e8b09cff13e13f88a4d2e5f32db59e7fed30a262aace5522631f40302cd",
+    "results/dev_conditional_backfill_20261120_151947/context_C.jsonl": "8740c1d6e2b35b1dc2d96b596638ebd6a1d036efc7fd3ecacb43469e78fbfa61",
+    "results/dev_date_binding_20261120_140848/pilot/qa_A.jsonl": "8ea39de6aa947db29a0f9f9a77abdfb81523714e7812d974eebddc79d043894a",
+    "results/dev_date_binding_20261120_140848/pilot/baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "results/dev_date_binding_20261120_140848/pilot/agent_system.txt": "c2019778844ba90e854d80bf25a9a0a316c50538acb9c12ce6dd070b7013865d",
+    "results/dev_date_binding_20261120_140848/pilot/judge_system.txt": "abcd96fd2df5eff8d4d32d516da7d84847478a03928d39456f54770657966fc1",
+    "results/dev_date_binding_20261120_140848/pilot/server_health.json": "95f66abf24741ed29ff321bb3f8045ebe2a6daff8b5537b1768de2b45b18a577",
+    "results/dev_date_binding_20261120_140848/pilot/run_manifest.json": "faca73b1680399aeae4d8409c87a502004d7aac7a8b35e5106338b2fa466ba23",
+    "scripts/run_dev_date_binding.py": "02dec0cc5752d35ec6321b30c110a3290a9d8b996160455c9591cc8514589880",
+    "scripts/run_final_eval299.py": "261a3a143ab4995c8b6c10dd03d7acb60c8a48a083ebe782eb486799630c548c"
+  }
+}

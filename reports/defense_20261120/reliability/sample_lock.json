@@ -1,0 +1,424 @@
+{
+  "disagreement": "census",
+  "same_verdict_rule": "Within each agreement cell, one temporal then one abstention by seed, then two sampled from all remaining members of that cell.",
+  "draw_seed": 299203,
+  "order_seed": 299207,
+  "denominators": {
+    "n": 299,
+    "raw": 84,
+    "annotation": 111,
+    "delta_pp": 9.03010033444816,
+    "both_correct": 67,
+    "annotation_only": 44,
+    "raw_only": 17,
+    "both_wrong": 171
+  },
+  "population_by_type": {
+    "both_correct": {
+      "abstention": 15,
+      "knowledge_update": 6,
+      "multi_hop": 18,
+      "temporal": 10,
+      "term_ambiguity": 9,
+      "user_implicit": 9
+    },
+    "annotation_only": {
+      "abstention": 4,
+      "knowledge_update": 2,
+      "multi_hop": 11,
+      "temporal": 14,
+      "term_ambiguity": 11,
+      "user_implicit": 2
+    },
+    "raw_only": {
+      "abstention": 7,
+      "knowledge_update": 1,
+      "multi_hop": 1,
+      "temporal": 2,
+      "term_ambiguity": 4,
+      "user_implicit": 2
+    },
+    "both_wrong": {
+      "abstention": 14,
+      "knowledge_update": 38,
+      "multi_hop": 33,
+      "temporal": 31,
+      "term_ambiguity": 37,
+      "user_implicit": 18
+    }
+  },
+  "selected_by_type": {
+    "both_correct": {
+      "abstention": 3,
+      "temporal": 1
+    },
+    "annotation_only": {
+      "abstention": 4,
+      "knowledge_update": 2,
+      "multi_hop": 11,
+      "temporal": 14,
+      "term_ambiguity": 11,
+      "user_implicit": 2
+    },
+    "raw_only": {
+      "abstention": 7,
+      "knowledge_update": 1,
+      "multi_hop": 1,
+      "temporal": 2,
+      "term_ambiguity": 4,
+      "user_implicit": 2
+    },
+    "both_wrong": {
+      "abstention": 1,
+      "temporal": 2,
+      "term_ambiguity": 1
+    }
+  },
+  "sample": [
+    {
+      "uid": "Finance/abstention/abstention_43",
+      "case": "J001",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_11",
+      "case": "J002",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/temporal/temporal_6",
+      "case": "J003",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_9",
+      "case": "J004",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/abstention/abstention_38",
+      "case": "J005",
+      "stratum": "both_correct"
+    },
+    {
+      "uid": "Finance/multi_hop/multi_hop_47",
+      "case": "J006",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/abstention/abstention_38",
+      "case": "J007",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/multi_hop/multi_hop_38",
+      "case": "J008",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/temporal/temporal_21",
+      "case": "J009",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/abstention/abstention_32",
+      "case": "J010",
+      "stratum": "both_correct"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_32",
+      "case": "J011",
+      "stratum": "both_wrong"
+    },
+    {
+      "uid": "Technology/abstention/abstention_46",
+      "case": "J012",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/knowledge_update/knowledge_update_12",
+      "case": "J013",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/abstention/abstention_40",
+      "case": "J014",
+      "stratum": "both_correct"
+    },
+    {
+      "uid": "Technology/term_ambiguity/term_ambiguity_42",
+      "case": "J015",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_14",
+      "case": "J016",
+      "stratum": "both_wrong"
+    },
+    {
+      "uid": "Finance/temporal/temporal_3",
+      "case": "J017",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/abstention/abstention_18",
+      "case": "J018",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/temporal/temporal_14",
+      "case": "J019",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Technology/term_ambiguity/term_ambiguity_13",
+      "case": "J020",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/user_implicit/user_implicit_20",
+      "case": "J021",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Technology/temporal/temporal_25",
+      "case": "J022",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/abstention/abstention_37",
+      "case": "J023",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_31",
+      "case": "J024",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_37",
+      "case": "J025",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_19",
+      "case": "J026",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_8",
+      "case": "J027",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/knowledge_update/knowledge_update_33",
+      "case": "J028",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_23",
+      "case": "J029",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_1",
+      "case": "J030",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/multi_hop/multi_hop_19",
+      "case": "J031",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/multi_hop/multi_hop_6",
+      "case": "J032",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/multi_hop/multi_hop_39",
+      "case": "J033",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/user_implicit/user_implicit_3",
+      "case": "J034",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/multi_hop/multi_hop_14",
+      "case": "J035",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_24",
+      "case": "J036",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/temporal/temporal_10",
+      "case": "J037",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/abstention/abstention_2",
+      "case": "J038",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_39",
+      "case": "J039",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Technology/abstention/abstention_39",
+      "case": "J040",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Technology/abstention/abstention_47",
+      "case": "J041",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/multi_hop/multi_hop_38",
+      "case": "J042",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/abstention/abstention_46",
+      "case": "J043",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/multi_hop/multi_hop_15",
+      "case": "J044",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_5",
+      "case": "J045",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/abstention/abstention_40",
+      "case": "J046",
+      "stratum": "both_wrong"
+    },
+    {
+      "uid": "Technology/term_ambiguity/term_ambiguity_43",
+      "case": "J047",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Technology/multi_hop/multi_hop_15",
+      "case": "J048",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_25",
+      "case": "J049",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_17",
+      "case": "J050",
+      "stratum": "both_wrong"
+    },
+    {
+      "uid": "Technology/term_ambiguity/term_ambiguity_12",
+      "case": "J051",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/user_implicit/user_implicit_7",
+      "case": "J052",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Technology/multi_hop/multi_hop_8",
+      "case": "J053",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_38",
+      "case": "J054",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/user_implicit/user_implicit_8",
+      "case": "J055",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/term_ambiguity/term_ambiguity_35",
+      "case": "J056",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/abstention/abstention_27",
+      "case": "J057",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_4",
+      "case": "J058",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/multi_hop/multi_hop_45",
+      "case": "J059",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/term_ambiguity/term_ambiguity_16",
+      "case": "J060",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/abstention/abstention_41",
+      "case": "J061",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Technology/knowledge_update/knowledge_update_6",
+      "case": "J062",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_21",
+      "case": "J063",
+      "stratum": "both_correct"
+    },
+    {
+      "uid": "Finance/temporal/temporal_28",
+      "case": "J064",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/term_ambiguity/term_ambiguity_34",
+      "case": "J065",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Technology/term_ambiguity/term_ambiguity_2",
+      "case": "J066",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_7",
+      "case": "J067",
+      "stratum": "annotation_only"
+    },
+    {
+      "uid": "Finance/multi_hop/multi_hop_29",
+      "case": "J068",
+      "stratum": "raw_only"
+    },
+    {
+      "uid": "Finance/temporal/temporal_41",
+      "case": "J069",
+      "stratum": "annotation_only"
+    }
+  ]
+}

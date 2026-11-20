@@ -1,0 +1,18 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/rejudge_qa32_outer_brackets.py",
+    "--source",
+    "results/phase_date_inline_qa32_20261119_201750",
+    "--run-dir",
+    "results/qa32_outer_bracket_judge_20261119_205145"
+  ],
+  "return_code": 0,
+  "wall_seconds": 74.27474916703068,
+  "sampled_peak_process_tree_rss_bytes": 92225536,
+  "kernel_max_child_rss_bytes": 92241920,
+  "min_system_available_bytes": 3126673408,
+  "sample_interval_seconds": 0.05,
+  "samples": 1240,
+  "memory_scope": "subprocess tree only; a separately running model server is measured in QA response x_metrics"
+}

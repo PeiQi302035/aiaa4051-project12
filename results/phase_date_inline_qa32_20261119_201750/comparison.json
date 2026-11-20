@@ -1,0 +1,1019 @@
+{
+  "cohort_size": 32,
+  "held_out_questions_run": 0,
+  "conditions": {
+    "dense": {
+      "stage": "development_qa_cached_counterfactuals",
+      "created_at": "2026-11-19T20:18:09.079361+08:00",
+      "method": "dense",
+      "total": 32,
+      "correct": 10,
+      "categories": {
+        "Finance/abstention": {
+          "correct": 1,
+          "total": 2
+        },
+        "Finance/knowledge_update": {
+          "correct": 1,
+          "total": 2
+        },
+        "Finance/multi_hop": {
+          "correct": 2,
+          "total": 3
+        },
+        "Finance/temporal": {
+          "correct": 1,
+          "total": 4
+        },
+        "Finance/term_ambiguity": {
+          "correct": 0,
+          "total": 4
+        },
+        "Finance/user_implicit": {
+          "correct": 0,
+          "total": 1
+        },
+        "Technology/abstention": {
+          "correct": 1,
+          "total": 2
+        },
+        "Technology/knowledge_update": {
+          "correct": 1,
+          "total": 3
+        },
+        "Technology/multi_hop": {
+          "correct": 1,
+          "total": 3
+        },
+        "Technology/temporal": {
+          "correct": 0,
+          "total": 3
+        },
+        "Technology/term_ambiguity": {
+          "correct": 0,
+          "total": 3
+        },
+        "Technology/user_implicit": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "api_failures": 0,
+      "judge_unclear": 0,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "reused_pairs": 32,
+      "new_pairs": 0,
+      "actual_new_api_calls": 0,
+      "logical_api_calls": 64,
+      "logical_model_seconds_from_observed_calls": 389.26205042155925,
+      "actual_new_model_seconds": 0.0,
+      "logical_input_tokens": 66814,
+      "logical_output_tokens": 9332,
+      "actual_new_input_tokens": 0,
+      "actual_new_output_tokens": 0,
+      "logical_peak_mlx_bytes_including_replay_sources": 3034390588,
+      "executed_peak_mlx_bytes": 0,
+      "timing_note": "Replay-equivalent seconds/memory use source request measurements, not a fresh uncached benchmark; actual wall time is separately measured.",
+      "accuracy": 0.3125,
+      "actual_qa_wall_seconds": 0.009515249985270202,
+      "process_wall_seconds": 0.4617273330222815,
+      "process_peak_rss_bytes": 91635712,
+      "annotated_questions": 0,
+      "annotations": 0,
+      "by_question_type": {
+        "abstention": {
+          "total": 4,
+          "correct": 2
+        },
+        "knowledge_update": {
+          "total": 5,
+          "correct": 2
+        },
+        "multi_hop": {
+          "total": 6,
+          "correct": 3
+        },
+        "temporal": {
+          "total": 7,
+          "correct": 1
+        },
+        "term_ambiguity": {
+          "total": 7,
+          "correct": 0
+        },
+        "user_implicit": {
+          "total": 3,
+          "correct": 2
+        }
+      }
+    },
+    "reply_phase_action_date": {
+      "stage": "development_qa_cached_counterfactuals",
+      "created_at": "2026-11-19T20:18:09.494640+08:00",
+      "method": "reply_phase_action_date",
+      "total": 32,
+      "correct": 12,
+      "categories": {
+        "Finance/abstention": {
+          "correct": 1,
+          "total": 2
+        },
+        "Finance/knowledge_update": {
+          "correct": 1,
+          "total": 2
+        },
+        "Finance/multi_hop": {
+          "correct": 1,
+          "total": 3
+        },
+        "Finance/temporal": {
+          "correct": 1,
+          "total": 4
+        },
+        "Finance/term_ambiguity": {
+          "correct": 0,
+          "total": 4
+        },
+        "Finance/user_implicit": {
+          "correct": 0,
+          "total": 1
+        },
+        "Technology/abstention": {
+          "correct": 1,
+          "total": 2
+        },
+        "Technology/knowledge_update": {
+          "correct": 2,
+          "total": 3
+        },
+        "Technology/multi_hop": {
+          "correct": 1,
+          "total": 3
+        },
+        "Technology/temporal": {
+          "correct": 2,
+          "total": 3
+        },
+        "Technology/term_ambiguity": {
+          "correct": 0,
+          "total": 3
+        },
+        "Technology/user_implicit": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "api_failures": 0,
+      "judge_unclear": 0,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "reused_pairs": 32,
+      "new_pairs": 0,
+      "actual_new_api_calls": 0,
+      "logical_api_calls": 64,
+      "logical_model_seconds_from_observed_calls": 342.034421837423,
+      "actual_new_model_seconds": 0.0,
+      "logical_input_tokens": 66419,
+      "logical_output_tokens": 9697,
+      "actual_new_input_tokens": 0,
+      "actual_new_output_tokens": 0,
+      "logical_peak_mlx_bytes_including_replay_sources": 3034390588,
+      "executed_peak_mlx_bytes": 0,
+      "timing_note": "Replay-equivalent seconds/memory use source request measurements, not a fresh uncached benchmark; actual wall time is separately measured.",
+      "accuracy": 0.375,
+      "actual_qa_wall_seconds": 0.011143415933474898,
+      "process_wall_seconds": 0.4022034159861505,
+      "process_peak_rss_bytes": 92143616,
+      "annotated_questions": 0,
+      "annotations": 0,
+      "by_question_type": {
+        "abstention": {
+          "total": 4,
+          "correct": 2
+        },
+        "knowledge_update": {
+          "total": 5,
+          "correct": 3
+        },
+        "multi_hop": {
+          "total": 6,
+          "correct": 2
+        },
+        "temporal": {
+          "total": 7,
+          "correct": 3
+        },
+        "term_ambiguity": {
+          "total": 7,
+          "correct": 0
+        },
+        "user_implicit": {
+          "total": 3,
+          "correct": 2
+        }
+      }
+    },
+    "dense_inline": {
+      "stage": "development_qa_cached_counterfactuals",
+      "created_at": "2026-11-19T20:18:09.927268+08:00",
+      "method": "dense_inline",
+      "total": 32,
+      "correct": 11,
+      "categories": {
+        "Finance/abstention": {
+          "correct": 2,
+          "total": 2
+        },
+        "Finance/knowledge_update": {
+          "correct": 1,
+          "total": 2
+        },
+        "Finance/multi_hop": {
+          "correct": 1,
+          "total": 3
+        },
+        "Finance/temporal": {
+          "correct": 1,
+          "total": 4
+        },
+        "Finance/term_ambiguity": {
+          "correct": 1,
+          "total": 4
+        },
+        "Finance/user_implicit": {
+          "correct": 0,
+          "total": 1
+        },
+        "Technology/abstention": {
+          "correct": 1,
+          "total": 2
+        },
+        "Technology/knowledge_update": {
+          "correct": 0,
+          "total": 3
+        },
+        "Technology/multi_hop": {
+          "correct": 1,
+          "total": 3
+        },
+        "Technology/temporal": {
+          "correct": 1,
+          "total": 3
+        },
+        "Technology/term_ambiguity": {
+          "correct": 0,
+          "total": 3
+        },
+        "Technology/user_implicit": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "api_failures": 0,
+      "judge_unclear": 0,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "reused_pairs": 4,
+      "new_pairs": 28,
+      "actual_new_api_calls": 56,
+      "logical_api_calls": 64,
+      "logical_model_seconds_from_observed_calls": 289.42871828982607,
+      "actual_new_model_seconds": 250.50639987492468,
+      "logical_input_tokens": 68289,
+      "logical_output_tokens": 9847,
+      "actual_new_input_tokens": 59465,
+      "actual_new_output_tokens": 8779,
+      "logical_peak_mlx_bytes_including_replay_sources": 3024920792,
+      "executed_peak_mlx_bytes": 3024920792,
+      "timing_note": "Replay-equivalent seconds/memory use source request measurements, not a fresh uncached benchmark; actual wall time is separately measured.",
+      "accuracy": 0.34375,
+      "actual_qa_wall_seconds": 250.5485311250668,
+      "process_wall_seconds": 250.96121520898305,
+      "process_peak_rss_bytes": 92258304,
+      "annotated_questions": 30,
+      "annotations": 130,
+      "by_question_type": {
+        "abstention": {
+          "total": 4,
+          "correct": 3
+        },
+        "knowledge_update": {
+          "total": 5,
+          "correct": 1
+        },
+        "multi_hop": {
+          "total": 6,
+          "correct": 2
+        },
+        "temporal": {
+          "total": 7,
+          "correct": 2
+        },
+        "term_ambiguity": {
+          "total": 7,
+          "correct": 1
+        },
+        "user_implicit": {
+          "total": 3,
+          "correct": 2
+        }
+      }
+    },
+    "reply_phase_action_date_inline": {
+      "stage": "development_qa_cached_counterfactuals",
+      "created_at": "2026-11-19T20:22:21.131171+08:00",
+      "method": "reply_phase_action_date_inline",
+      "total": 32,
+      "correct": 13,
+      "categories": {
+        "Finance/abstention": {
+          "correct": 2,
+          "total": 2
+        },
+        "Finance/knowledge_update": {
+          "correct": 1,
+          "total": 2
+        },
+        "Finance/multi_hop": {
+          "correct": 1,
+          "total": 3
+        },
+        "Finance/temporal": {
+          "correct": 2,
+          "total": 4
+        },
+        "Finance/term_ambiguity": {
+          "correct": 1,
+          "total": 4
+        },
+        "Finance/user_implicit": {
+          "correct": 0,
+          "total": 1
+        },
+        "Technology/abstention": {
+          "correct": 1,
+          "total": 2
+        },
+        "Technology/knowledge_update": {
+          "correct": 0,
+          "total": 3
+        },
+        "Technology/multi_hop": {
+          "correct": 1,
+          "total": 3
+        },
+        "Technology/temporal": {
+          "correct": 2,
+          "total": 3
+        },
+        "Technology/term_ambiguity": {
+          "correct": 0,
+          "total": 3
+        },
+        "Technology/user_implicit": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "api_failures": 0,
+      "judge_unclear": 0,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "reused_pairs": 14,
+      "new_pairs": 18,
+      "actual_new_api_calls": 36,
+      "logical_api_calls": 64,
+      "logical_model_seconds_from_observed_calls": 286.77191541541833,
+      "actual_new_model_seconds": 161.39005162531976,
+      "logical_input_tokens": 67959,
+      "logical_output_tokens": 9547,
+      "actual_new_input_tokens": 37219,
+      "actual_new_output_tokens": 5323,
+      "logical_peak_mlx_bytes_including_replay_sources": 3024920792,
+      "executed_peak_mlx_bytes": 3024919860,
+      "timing_note": "Replay-equivalent seconds/memory use source request measurements, not a fresh uncached benchmark; actual wall time is separately measured.",
+      "accuracy": 0.40625,
+      "actual_qa_wall_seconds": 161.42394895793404,
+      "process_wall_seconds": 162.08644741703756,
+      "process_peak_rss_bytes": 93044736,
+      "annotated_questions": 31,
+      "annotations": 131,
+      "by_question_type": {
+        "abstention": {
+          "total": 4,
+          "correct": 3
+        },
+        "knowledge_update": {
+          "total": 5,
+          "correct": 1
+        },
+        "multi_hop": {
+          "total": 6,
+          "correct": 2
+        },
+        "temporal": {
+          "total": 7,
+          "correct": 4
+        },
+        "term_ambiguity": {
+          "total": 7,
+          "correct": 1
+        },
+        "user_implicit": {
+          "total": 3,
+          "correct": 2
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "annotation_on_e5": {
+      "baseline": "dense",
+      "treatment": "dense_inline",
+      "gained": 4,
+      "lost": 3,
+      "both_correct": 7,
+      "both_incorrect": 18,
+      "changed_answers_or_verdicts": {
+        "Finance/abstention/abstention_24": {
+          "before_answer": "The retrieved passages do not explicitly name the confirmed owners for the rollback and handoff checkpoints, but they specify roles and responsibilities such as @ProjectManager, @Ops Lead, @Finance Ops, @IT Support, @Infrastructure, @Integrations, and @BusinessOps. The exact individuals or teams are not named in the passages.",
+          "after_answer": "The retrieved passages do not provide the specific names of the confirmed owners for the rollback and handoff checkpoints.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Finance/knowledge_update/knowledge_update_2": {
+          "before_answer": "The current approach for handling the high-risk payment scenario in the Transaction Monitoring Framework involves addressing coverage gaps, ensuring alignment with regulatory requirements, and prioritizing the stabilization of the payment interface to meet the target date.",
+          "after_answer": "The current approach for handling the high-risk payment scenario in the Transaction Monitoring Framework involves addressing risk-coverage gaps, particularly around transaction patterns and thresholds, and ensuring that the framework is aligned with regulatory requirements. A quick review of the current framework spec is needed to flag any gaps before the phase is considered fully done.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/knowledge_update/knowledge_update_22": {
+          "before_answer": "<Ops and Support own the first-pass triage, with only scope changes or pilot-signal risks routed to Product for sign-off.>",
+          "after_answer": "The current approach for first-pass triage in the pilot process involves Ops and Support owning the initial triage, with only scope changes or pilot-signal risks routed to Product for sign-off. This ensures that the team can focus on critical issues while maintaining a clear lane for the July 18 deadline.",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/multi_hop/multi_hop_18": {
+          "before_answer": "<2025-07-17>",
+          "after_answer": "2025-07-27",
+          "before_judgment": "Correct",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": -1,
+          "normalized_answer_changed": true
+        },
+        "Finance/multi_hop/multi_hop_48": {
+          "before_answer": "2025-07-17",
+          "after_answer": "<2025-07-18>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/temporal/temporal_13": {
+          "before_answer": "2025-07-28",
+          "after_answer": "<answer is not supported by the retrieved passages>",
+          "before_judgment": "Correct",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": -1,
+          "normalized_answer_changed": true
+        },
+        "Finance/temporal/temporal_32": {
+          "before_answer": "<2025-07-19>",
+          "after_answer": "2025-07-25",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Finance/temporal/temporal_34": {
+          "before_answer": "2025-07-26",
+          "after_answer": "2025-07-23",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_12": {
+          "before_answer": "<Finance Ops owns business-impact exceptions and approvals>",
+          "after_answer": "<Finance Ops owns the business-impact exceptions and the dated approval trail under the Financial Data Validation Rules.>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_30": {
+          "before_answer": "<by EOD today>",
+          "after_answer": "<2025-07-17>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_44": {
+          "before_answer": "<Friday>",
+          "after_answer": "<2025-07-17>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/user_implicit/user_implicit_1": {
+          "before_answer": "Finance, ESG, Ops, Analytics, Sustainability, Portfolio, IR, and Procurement.",
+          "after_answer": "Finance, ESG, and Operations.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/abstention/abstention_24": {
+          "before_answer": "The retrieved passages do not specify which user or role specifically requested the late additions mentioned in the context of the StatusReportAgent scope review.",
+          "after_answer": "The retrieved passages do not specify who specifically requested the late additions mentioned in the context of the StatusReportAgent scope review.",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/knowledge_update/knowledge_update_10": {
+          "before_answer": "The current approach for handling the template structure in the report generation engine involves a balance between structural flexibility and stability, with a leaning towards a guarded schema with explicit extension points to reduce downstream surprises while allowing for some flexibility and future adjustments.",
+          "after_answer": "The current approach for handling the template structure in the report generation engine involves a balance between structural flexibility and stability. The team is considering a guarded schema with explicit extension points to reduce downstream surprises while allowing for flexibility. They are also evaluating the need for role-specific summaries versus a broader layout. The decision is pending final alignment on these details before proceeding.",
+          "before_judgment": "Correct",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": -1,
+          "normalized_answer_changed": true
+        },
+        "Technology/knowledge_update/knowledge_update_25": {
+          "before_answer": "The current approach for handling review traffic in the system architecture is under design review with decisions pending on orchestration boundary and review execution model, with a focus on balancing latency, review depth, and integration with platform and security components.",
+          "after_answer": "The current approach for handling review traffic in the system architecture is under design review with decisions pending on orchestration boundary and review execution model, but the architecture is nearing completion with a focus on balancing latency, review depth, and integration with platform and security components.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/knowledge_update/knowledge_update_5": {
+          "before_answer": "<The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, with no explicit UI surfacing beyond that.>",
+          "after_answer": "The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, with no explicit UI surfacing. They will be present in logs but not in the reviewer UI, and the v1 scope is frozen with the final copy locked for the July 28 handoff.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/multi_hop/multi_hop_19": {
+          "before_answer": "The retrieved passages do not specify a date or time when the UX Designer will close the 'Risk: Agent Compatibility Issues' phase as Detected.",
+          "after_answer": "The retrieved passages do not specify a particular date or time when the UX Designer will close the 'Risk: Agent Compatibility Issues' phase as Detected.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/multi_hop/multi_hop_29": {
+          "before_answer": "<fail fast with retry suppression only for known transient env noise>",
+          "after_answer": "<fail fast and keep CI feedback minimal>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/multi_hop/multi_hop_4": {
+          "before_answer": "Booking flow should be prioritized first to evaluate failure modes related to user-visible errors during peak scheduling due to third-party rate limits.",
+          "after_answer": "<Booking flow>",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/temporal/temporal_24": {
+          "before_answer": "<The date by which the contract for metric names, labels, and cadence must be confirmed is not explicitly stated in the retrieved passages.>",
+          "after_answer": "2025-07-11",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/temporal/temporal_34": {
+          "before_answer": "2025-07-13",
+          "after_answer": "2025-07-14",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Technology/temporal/temporal_35": {
+          "before_answer": "2025-07-06",
+          "after_answer": "2025-07-01",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/term_ambiguity/term_ambiguity_27": {
+          "before_answer": "The validation status of the permission corner scenarios for the Comment Sync Module is ongoing, with the team focusing on ensuring no permission drift and validating permission handling. The validation is part of the current efforts to ensure the module's stability and correctness.",
+          "after_answer": "The validation status of the permission corner scenarios for the Comment Sync Module is under active validation, with the team focusing on ensuring permission handling is correct and there is no drift or issues with permission-gated events.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/term_ambiguity/term_ambiguity_40": {
+          "before_answer": "The responsibility for deciding on corner scenarios during the Alert Rule Engine Development phase is not explicitly assigned to a single individual in the retrieved passages, but decisions are made through discussions and consensus among the team, including UX designers, engineering managers, and software engineers.",
+          "after_answer": "The decision on corner scenarios during the Alert Rule Engine Development phase is a collaborative process involving multiple stakeholders, including UX designers, engineering managers, and software engineers, rather than a single individual or role.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/user_implicit/user_implicit_16": {
+          "before_answer": "<The retrieved passages indicate that there are still open items and concerns regarding the UX handoff in the Pipeline Architecture Design phase, including the need to confirm the final release sequence, check preview environments, and verify build and deploy steps. However, there is no explicit confirmation that any UX handoff changes are still pending in the spec.>",
+          "after_answer": "<The user should still expect potential UX handoff changes in the Pipeline Architecture Design phase due to open items and concerns regarding the handoff flow, including the need to confirm the final release sequence, check preview environments, and verify build and deploy steps for non-technical reviewers.>",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        }
+      }
+    },
+    "annotation_on_reply_date": {
+      "baseline": "reply_phase_action_date",
+      "treatment": "reply_phase_action_date_inline",
+      "gained": 3,
+      "lost": 2,
+      "both_correct": 10,
+      "both_incorrect": 17,
+      "changed_answers_or_verdicts": {
+        "Finance/abstention/abstention_24": {
+          "before_answer": "<@Ops Lead, @Finance Ops, @IT Support, and the named go/no-go owner>",
+          "after_answer": "The retrieved passages do not provide the specific names of the confirmed owners for the rollback and handoff checkpoints.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Finance/knowledge_update/knowledge_update_2": {
+          "before_answer": "The current approach for handling the high-risk payment scenario in the Transaction Monitoring Framework involves addressing coverage gaps, ensuring alignment with regulatory requirements, and prioritizing the stabilization of the payment interface to meet the target date.",
+          "after_answer": "The current approach for handling the high-risk payment scenario in the Transaction Monitoring Framework involves addressing risk-coverage gaps, particularly around transaction patterns and thresholds, and ensuring that the framework is aligned with regulatory requirements. A quick review of the current framework spec is needed to flag any gaps before the phase is considered fully done.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/multi_hop/multi_hop_48": {
+          "before_answer": "2025-07-17",
+          "after_answer": "<2025-07-18>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/temporal/temporal_32": {
+          "before_answer": "2025-07-21",
+          "after_answer": "2025-07-25",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Finance/temporal/temporal_34": {
+          "before_answer": "2025-07-19",
+          "after_answer": "2025-07-23",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_12": {
+          "before_answer": "<Finance Ops owns business-impact exceptions and approvals>",
+          "after_answer": "<Finance Ops owns the business-impact exceptions and the dated approval trail under the Financial Data Validation Rules.>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_30": {
+          "before_answer": "<EOD today>",
+          "after_answer": "<2025-07-17>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_44": {
+          "before_answer": "<today>",
+          "after_answer": "<2025-07-16>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/user_implicit/user_implicit_1": {
+          "before_answer": "Finance, ESG, Ops, Analytics, Sustainability, Portfolio, IR, and Procurement.",
+          "after_answer": "Finance, ESG, and Operations.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/abstention/abstention_24": {
+          "before_answer": "The retrieved passages do not specify which user or role specifically requested the late additions mentioned in the context of the StatusReportAgent scope review.",
+          "after_answer": "The retrieved passages do not specify who specifically requested the late additions mentioned in the context of the StatusReportAgent scope review.",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/abstention/abstention_48": {
+          "before_answer": "<EOD tomorrow (July 28, 2025)>",
+          "after_answer": "<2025-07-28>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/knowledge_update/knowledge_update_10": {
+          "before_answer": "The current approach for handling the template structure in the report generation engine involves a balance between structural flexibility and stability, with a leaning towards a guarded schema with explicit extension points to reduce downstream surprises while allowing for some flexibility and future adjustments.",
+          "after_answer": "The current approach for handling the template structure in the report generation engine involves a balance between structural flexibility and stability. The team is considering a guarded schema with explicit extension points to reduce downstream surprises while allowing for flexibility. They are also evaluating the need for role-specific summaries versus a broader layout. The decision is pending final alignment on these details before proceeding.",
+          "before_judgment": "Correct",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": -1,
+          "normalized_answer_changed": true
+        },
+        "Technology/knowledge_update/knowledge_update_25": {
+          "before_answer": "The current approach for handling review traffic in the system architecture is under design review with decisions pending on orchestration boundary and review execution model, with a focus on balancing latency, review depth, and integration with platform and security components.",
+          "after_answer": "The current approach for handling review traffic in the system architecture is under design review with decisions pending on orchestration boundary and review execution model, but the architecture is nearing completion with a focus on balancing latency, review depth, and integration with platform and security components.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/knowledge_update/knowledge_update_5": {
+          "before_answer": "<In v1, `missing_location` and `needs_triage` are treated as UI badges only, with the intention to move to v1.1 after audit-field and reviewer-behavior validation.>",
+          "after_answer": "The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, with explicit surfacing in logs and reviewer UI. The v1 contract includes these states in logs and as UI badges, with explicit UI surfacing moved to v1.1 after audit-field and reviewer-behavior validation.",
+          "before_judgment": "Correct",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": -1,
+          "normalized_answer_changed": true
+        },
+        "Technology/multi_hop/multi_hop_19": {
+          "before_answer": "The retrieved passages do not specify a date or time when the UX Designer will close the 'Risk: Agent Compatibility Issues' phase as Detected.",
+          "after_answer": "The retrieved passages do not specify a particular date or time when the UX Designer will close the 'Risk: Agent Compatibility Issues' phase as Detected.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/multi_hop/multi_hop_4": {
+          "before_answer": "Throttle booking first.",
+          "after_answer": "<Booking flow>",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/temporal/temporal_24": {
+          "before_answer": "2025-07-10",
+          "after_answer": "2025-07-11",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/term_ambiguity/term_ambiguity_10": {
+          "before_answer": "<Ops>",
+          "after_answer": "Engineering",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/term_ambiguity/term_ambiguity_27": {
+          "before_answer": "The validation status of the permission corner scenarios for the Comment Sync Module is ongoing, with the team focusing on ensuring no permission drift and validating permission handling. The validation is part of the current efforts to ensure the module's stability and correctness.",
+          "after_answer": "The validation status of the permission corner scenarios for the Comment Sync Module is under active validation, with the team focusing on ensuring permission handling is correct and there is no drift or issues with permission-gated events.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/term_ambiguity/term_ambiguity_40": {
+          "before_answer": "The responsibility for deciding on corner scenarios during the Alert Rule Engine Development phase is not explicitly assigned to a single individual in the retrieved passages, but decisions are made through discussions and consensus among the team, including UX designers, engineering managers, and software engineers.",
+          "after_answer": "The decision on corner scenarios during the Alert Rule Engine Development phase is a collaborative process involving multiple stakeholders, including UX designers, engineering managers, and software engineers, rather than a single individual or role.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/user_implicit/user_implicit_16": {
+          "before_answer": "<The retrieved passages indicate that there are still open items and concerns regarding the UX handoff in the Pipeline Architecture Design phase, including the need to confirm the final release sequence, check preview environments, and verify build and deploy steps. However, there is no explicit confirmation that any UX handoff changes are still pending in the spec.>",
+          "after_answer": "<The user should still expect potential UX handoff changes in the Pipeline Architecture Design phase due to open items and concerns regarding the handoff flow, including the need to confirm the final release sequence, check preview environments, and verify build and deploy steps for non-technical reviewers.>",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        }
+      }
+    },
+    "retrieval_on_original": {
+      "baseline": "dense",
+      "treatment": "reply_phase_action_date",
+      "gained": 3,
+      "lost": 1,
+      "both_correct": 9,
+      "both_incorrect": 19,
+      "changed_answers_or_verdicts": {
+        "Finance/abstention/abstention_24": {
+          "before_answer": "The retrieved passages do not explicitly name the confirmed owners for the rollback and handoff checkpoints, but they specify roles and responsibilities such as @ProjectManager, @Ops Lead, @Finance Ops, @IT Support, @Infrastructure, @Integrations, and @BusinessOps. The exact individuals or teams are not named in the passages.",
+          "after_answer": "<@Ops Lead, @Finance Ops, @IT Support, and the named go/no-go owner>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/knowledge_update/knowledge_update_22": {
+          "before_answer": "<Ops and Support own the first-pass triage, with only scope changes or pilot-signal risks routed to Product for sign-off.>",
+          "after_answer": "<Ops and Support handle first-pass triage, with Product reserved for scope changes or exceptions that could affect the pilot signal.>",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/multi_hop/multi_hop_18": {
+          "before_answer": "<2025-07-17>",
+          "after_answer": "2025-07-27",
+          "before_judgment": "Correct",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": -1,
+          "normalized_answer_changed": true
+        },
+        "Finance/temporal/temporal_32": {
+          "before_answer": "<2025-07-19>",
+          "after_answer": "2025-07-21",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/temporal/temporal_34": {
+          "before_answer": "2025-07-26",
+          "after_answer": "2025-07-19",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_30": {
+          "before_answer": "<by EOD today>",
+          "after_answer": "<EOD today>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_44": {
+          "before_answer": "<Friday>",
+          "after_answer": "<today>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/abstention/abstention_48": {
+          "before_answer": "<2025-07-27>",
+          "after_answer": "<EOD tomorrow (July 28, 2025)>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/knowledge_update/knowledge_update_5": {
+          "before_answer": "<The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, with no explicit UI surfacing beyond that.>",
+          "after_answer": "<In v1, `missing_location` and `needs_triage` are treated as UI badges only, with the intention to move to v1.1 after audit-field and reviewer-behavior validation.>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Technology/multi_hop/multi_hop_29": {
+          "before_answer": "<fail fast with retry suppression only for known transient env noise>",
+          "after_answer": "<fail fast and route diagnostics to QA/platform>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/multi_hop/multi_hop_4": {
+          "before_answer": "Booking flow should be prioritized first to evaluate failure modes related to user-visible errors during peak scheduling due to third-party rate limits.",
+          "after_answer": "Throttle booking first.",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/temporal/temporal_24": {
+          "before_answer": "<The date by which the contract for metric names, labels, and cadence must be confirmed is not explicitly stated in the retrieved passages.>",
+          "after_answer": "2025-07-10",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/temporal/temporal_34": {
+          "before_answer": "2025-07-13",
+          "after_answer": "2025-07-14",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Technology/temporal/temporal_35": {
+          "before_answer": "2025-07-06",
+          "after_answer": "<2025-07-10>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        }
+      }
+    },
+    "retrieval_on_annotated": {
+      "baseline": "dense_inline",
+      "treatment": "reply_phase_action_date_inline",
+      "gained": 2,
+      "lost": 0,
+      "both_correct": 11,
+      "both_incorrect": 19,
+      "changed_answers_or_verdicts": {
+        "Finance/knowledge_update/knowledge_update_22": {
+          "before_answer": "The current approach for first-pass triage in the pilot process involves Ops and Support owning the initial triage, with only scope changes or pilot-signal risks routed to Product for sign-off. This ensures that the team can focus on critical issues while maintaining a clear lane for the July 18 deadline.",
+          "after_answer": "<Ops and Support handle first-pass triage, with Product reserved for scope changes or exceptions that could affect the pilot signal.>",
+          "before_judgment": "Correct",
+          "after_judgment": "Correct",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Finance/temporal/temporal_13": {
+          "before_answer": "<answer is not supported by the retrieved passages>",
+          "after_answer": "<2025-07-28>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Finance/term_ambiguity/term_ambiguity_44": {
+          "before_answer": "<2025-07-17>",
+          "after_answer": "<2025-07-16>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/abstention/abstention_48": {
+          "before_answer": "<2025-07-27>",
+          "after_answer": "<2025-07-28>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/knowledge_update/knowledge_update_5": {
+          "before_answer": "The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, with no explicit UI surfacing. They will be present in logs but not in the reviewer UI, and the v1 scope is frozen with the final copy locked for the July 28 handoff.",
+          "after_answer": "The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, with explicit surfacing in logs and reviewer UI. The v1 contract includes these states in logs and as UI badges, with explicit UI surfacing moved to v1.1 after audit-field and reviewer-behavior validation.",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/multi_hop/multi_hop_29": {
+          "before_answer": "<fail fast and keep CI feedback minimal>",
+          "after_answer": "<fail fast and route diagnostics to QA/platform>",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        },
+        "Technology/temporal/temporal_35": {
+          "before_answer": "2025-07-01",
+          "after_answer": "2025-07-10",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Correct",
+          "raw_score_delta": 1,
+          "normalized_answer_changed": true
+        },
+        "Technology/term_ambiguity/term_ambiguity_10": {
+          "before_answer": "<Ops>",
+          "after_answer": "Engineering",
+          "before_judgment": "Incorrect",
+          "after_judgment": "Incorrect",
+          "raw_score_delta": 0,
+          "normalized_answer_changed": true
+        }
+      }
+    }
+  },
+  "new_api_calls": 92,
+  "new_pairs": 46,
+  "reused_pairs": 82
+}
