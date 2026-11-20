@@ -1,0 +1,21 @@
+{
+  "version": "soft_rerank_v1_20261118",
+  "status": "fixed_before_qa",
+  "variants": ["fusion", "full", "no_person", "no_group", "no_scope"],
+  "split": "dev",
+  "candidate_count": 100,
+  "source_depth": 200,
+  "initial_source_quotas": [50, 50],
+  "rrf_constant": 60,
+  "rrf_normalization": "divide_by_candidate_max",
+  "weights": {"group": 0.1, "phase": 0.25, "speaker": 0.15, "relation": 0.15, "redundancy": 0.1},
+  "query_rewriting": false,
+  "extra_retrieval_llm_calls": 0,
+  "notes": [
+    "Every variant uses the same raw content candidate sources and text-only diversity penalty.",
+    "Person ablation removes explicit speaker and responsibility-relation scores, not names in natural-language content.",
+    "Group ablation removes channel matching only; no_scope removes both channel and phase matching.",
+    "Role aliases are used inside explicit relation features, not to rewrite BM25/E5 queries.",
+    "No held-out evaluation questions are selected."
+  ]
+}

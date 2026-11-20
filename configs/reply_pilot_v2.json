@@ -1,0 +1,11 @@
+{
+  "stage": "development_retrieval_pilot",
+  "seed": 42,
+  "candidate_budget": 100,
+  "top_k": 10,
+  "anchor_count": 5,
+  "max_replacements": 2,
+  "relation_bonus": 0.03,
+  "planned_qa_sample_size": 32,
+  "conditions": ["dense", "reply", "same_pool_content", "time_neighbor", "reply_no_expansion"]
+}

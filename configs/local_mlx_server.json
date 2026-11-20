@@ -1,0 +1,17 @@
+{
+  "model_id": "mlx-community/Qwen3-4B-4bit",
+  "base_model": "Qwen/Qwen3-4B",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "model_path": "models/qwen3-4b-4bit-mlx",
+  "host": "127.0.0.1",
+  "port": 8012,
+  "quantization_bits": 4,
+  "quantization_group_size": 64,
+  "max_context_tokens": 8192,
+  "max_output_tokens": 1024,
+  "prefill_step_size": 256,
+  "memory_limit_gib": 8,
+  "cache_limit_mib": 512,
+  "enable_thinking": false,
+  "memory_sampling_interval_seconds": 0.05
+}

@@ -1,0 +1,33 @@
+.venv/
+.venv-mlx/
+.env
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+models/*
+!models/.gitkeep
+stores/*
+!stores/.gitkeep
+results/*
+!results/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Upstream and generated artifacts are fetched or rebuilt locally.
+/vendor/GroupMemBench/
+/data/processed/*
+!/data/processed/.gitkeep
+.env.*
+!.env.example
+
+# Commit report and demo sources without the local evaluation archives.
+/reports/*
+!/reports/submission_20261120/
+/reports/submission_20261120/*
+!/reports/submission_20261120/*.py
+!/reports/defense_20261120/
+/reports/defense_20261120/*
+!/reports/defense_20261120/*.py
+!/reports/defense_20261120/*.cjs
+!/reports/defense_20261120/demo_source.html

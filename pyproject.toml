@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiaa4051-group-memory"
+version = "0.1.0"
+description = "Course Project 12: local GroupMemBench baselines and structured memory"
+requires-python = ">=3.10,<3.14"
+
+[tool.setuptools.packages.find]
+where = ["src"]

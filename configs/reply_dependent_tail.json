@@ -1,0 +1,10 @@
+{
+  "stage": "development_retrieval_dependent_tail",
+  "seed": 42,
+  "candidate_budget": 100,
+  "top_k": 10,
+  "anchor_count": 5,
+  "max_replacements": 2,
+  "relation_bonus": 0.03,
+  "conditions": ["dense", "reply", "reply_dependent_tail"]
+}

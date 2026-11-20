@@ -1,0 +1,30 @@
+{
+  "selected_at": "2026-11-14T17:06:25.748852+08:00",
+  "status": "development_smoke_only",
+  "seed": 42,
+  "selection_rule": "Finance positions 0..4 and Technology positions 1..5 in the pre-existing type-round-robin dev retrieval order; selected before any QA outcomes.",
+  "ids": [
+    "Finance/abstention/abstention_2",
+    "Finance/knowledge_update/knowledge_update_2",
+    "Finance/multi_hop/multi_hop_1",
+    "Finance/temporal/temporal_12",
+    "Finance/term_ambiguity/term_ambiguity_3",
+    "Technology/knowledge_update/knowledge_update_3",
+    "Technology/multi_hop/multi_hop_4",
+    "Technology/temporal/temporal_2",
+    "Technology/term_ambiguity/term_ambiguity_5",
+    "Technology/user_implicit/user_implicit_3"
+  ],
+  "domains": {
+    "Finance": 5,
+    "Technology": 5
+  },
+  "question_types": {
+    "abstention": 1,
+    "knowledge_update": 2,
+    "multi_hop": 2,
+    "temporal": 2,
+    "term_ambiguity": 2,
+    "user_implicit": 1
+  }
+}

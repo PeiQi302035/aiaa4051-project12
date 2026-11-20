@@ -1,0 +1,33 @@
+{
+  "status": "proposed_after_development_error_analysis_not_QA_validated",
+  "method": "speaker_group_relation_soft_rerank",
+  "answer_and_embedding_models": "unchanged_from_baseline_config",
+  "candidate_sources": {"bm25_top_n": 50, "dense_top_n": 50, "deduplicate_by": "msg_node", "maximum_unique_candidates": 100},
+  "content_fusion_control": {"rule": "sum of reciprocal ranks", "rank_constant": 60},
+  "output_budget": {"unique_messages": 10, "context_tokens": 8192, "answer_tokens": 512, "judge_tokens": 256},
+  "runtime_metadata_fields": ["author", "role", "_channel", "phase_name", "timestamp", "reply_to", "content"],
+  "forbidden_runtime_fields": ["gold_answer", "question_type", "is_noise", "is_decision_point", "decision_label", "decision_change_metadata"],
+  "query_normalization_control": {
+    "remove_output_format_literal": "YYYY-MM-DD",
+    "role_and_term_aliases_from_development_inspection": {
+      "financial operations": "Finance Ops",
+      "operational finance": "Finance Ops",
+      "finance workflows": "Finance Ops",
+      "backup behavior": "fallback behavior",
+      "transaction history": "audit trail"
+    },
+    "note": "Apply globally by phrase, never by question ID; isolate this effect in its own control."
+  },
+  "features": {
+    "explicit_group_or_phase_soft_match": "Longest explicit phase and explicit channel cues; no hard filtering because valid support may cross phases.",
+    "speaker_target_match": "Only when my/I or a named speaker-role recommendation resolves the speaker being asked about.",
+    "owner_relation_match": "For ownership questions, match the responsibility relation in message content; message author is not automatically the owner.",
+    "redundancy_penalty": "Discourage near-identical acknowledgements from the same conversational context while retaining distinct facts."
+  },
+  "initial_exploratory_feature_weights": {"scope": 0.35, "speaker_target": 0.15, "owner_relation": 0.15, "redundancy_penalty": 0.1},
+  "tuning_rule": "Record at most three configurations before running their development QA; select only on development data, then freeze before the 299-question evaluation.",
+  "core_extra_LLM_calls": 0,
+  "reply_expansion": "diagnostic/optional ablation only; not a core feature until top10-budget benefit is demonstrated",
+  "answer_side_repairs": "Separate control for date anchoring, explicit current-rule selection, and refusing unknown confirmed owners; do not attribute its gain to retrieval.",
+  "limitations": "No improved QA accuracy has been established. Retrieval probes used a purposeful, partially annotated development sample."
+}

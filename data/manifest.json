@@ -1,0 +1,200 @@
+{
+  "upstream_commit": "461f00c3e8a1a4a3a2ed5814b729014502c4702f",
+  "generated_at": "2026-11-14T16:30:18.041281+08:00",
+  "domains": {
+    "Finance": {
+      "channels": 6,
+      "messages": 30000,
+      "questions": 214,
+      "question_types": {
+        "abstention": 29,
+        "knowledge_update": 32,
+        "multi_hop": 48,
+        "temporal": 45,
+        "term_ambiguity": 45,
+        "user_implicit": 15
+      }
+    },
+    "Technology": {
+      "channels": 7,
+      "messages": 30000,
+      "questions": 213,
+      "question_types": {
+        "abstention": 28,
+        "knowledge_update": 36,
+        "multi_hop": 41,
+        "temporal": 37,
+        "term_ambiguity": 43,
+        "user_implicit": 28
+      }
+    },
+    "Healthcare": {
+      "channels": 10,
+      "messages": 30000,
+      "questions": 130,
+      "question_types": {
+        "abstention": 19,
+        "knowledge_update": 17,
+        "multi_hop": 48,
+        "temporal": 37,
+        "term_ambiguity": 7,
+        "user_implicit": 2
+      }
+    },
+    "Manufacturing": {
+      "channels": 10,
+      "messages": 30000,
+      "questions": 158,
+      "question_types": {
+        "abstention": 33,
+        "knowledge_update": 22,
+        "multi_hop": 45,
+        "temporal": 43,
+        "term_ambiguity": 11,
+        "user_implicit": 4
+      }
+    }
+  },
+  "source_files": [
+    {
+      "path": "vendor/GroupMemBench/data/final/Finance/synthetic_domain_channels_rolevariants_Finance.json",
+      "bytes": 48829376,
+      "sha256": "0dab291e46fc1c32a1c454b80d931bd75fa180bfa063280015d050c09325c0e8"
+    },
+    {
+      "path": "vendor/GroupMemBench/data/final/Healthcare/synthetic_domain_channels_rolevariants_Healthcare.json",
+      "bytes": 30874210,
+      "sha256": "bc665c792847bab5c5e8e35e4d5ce0489e0b1b8217d15dc8261d5f878155a7cf"
+    },
+    {
+      "path": "vendor/GroupMemBench/data/final/Manufacturing/synthetic_domain_channels_rolevariants_Manufacturing.json",
+      "bytes": 29993277,
+      "sha256": "cfe2badca60e19f6d75c6d027402d32c0983dc25f06c9aa5fe5b6bf148ffa3c9"
+    },
+    {
+      "path": "vendor/GroupMemBench/data/final/Technology/synthetic_domain_channels_rolevariants_Technology.json",
+      "bytes": 48962871,
+      "sha256": "b2b5b816475a11c11c3ff80bfcfcb157c9ed5f793cd92f0a76d90253d22f9c5d"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Finance/abstention.jsonl",
+      "bytes": 7498,
+      "sha256": "e8af614e52f6962c87961182a695f7e56899df316f07f2678649d2a21954c268"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Finance/knowledge_update.jsonl",
+      "bytes": 12564,
+      "sha256": "af991804babdeecc0827ec64037355b425699331406a6daf8019ebe27b9f0561"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Finance/multi_hop.jsonl",
+      "bytes": 10101,
+      "sha256": "12f689fae2e33f829715c4281208e585b6d06752f1a5e7cb6dd1025c036c0a09"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Finance/temporal.jsonl",
+      "bytes": 9077,
+      "sha256": "1d6384a444b9402d432b926c089ba10a623b28cbc94414c4e43090b2bd0e3866"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Finance/term_ambiguity.jsonl",
+      "bytes": 9697,
+      "sha256": "e8993f6495e8d32e775c748af477e67054b3bebf442bbba3f73865b18451e688"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Finance/user_implicit.jsonl",
+      "bytes": 3890,
+      "sha256": "1720cd5ea652fd83a8b51e2b2ea53a603ceb6652812288f02fc1fecfd3b3d42f"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Healthcare/abstention.jsonl",
+      "bytes": 4971,
+      "sha256": "8f47085bf1d5d36eb025317ae7d148f864e76d45511f86e259c3c6780ff9ee0a"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Healthcare/knowledge_update.jsonl",
+      "bytes": 5945,
+      "sha256": "0e520375ed9c38f74b05d2e1448bf1e280e330dc3be54e6d2f5481da745bb141"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Healthcare/multi_hop.jsonl",
+      "bytes": 10623,
+      "sha256": "2d26f763ee5fff6a168f47c8f9b1447f44c4296e8f725e57ac917576aa1d1e0f"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Healthcare/temporal.jsonl",
+      "bytes": 7082,
+      "sha256": "b9939a1094c60f0ab637ef8d2b8b27840ce4ad5b996f01b86aaeb9cffafe8549"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Healthcare/term_ambiguity.jsonl",
+      "bytes": 1511,
+      "sha256": "a2383a68b45372ea70c39987ccfa00adce294c1fdaf352bff6c509e044d5b4bd"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Healthcare/user_implicit.jsonl",
+      "bytes": 439,
+      "sha256": "baaa29b89afb87dd685b6f275651262be732d09bb88c610866e18d4c7e1cc35a"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Manufacturing/abstention.jsonl",
+      "bytes": 8613,
+      "sha256": "8ee2d5366575d3c9ae71f96659723a43a0fc1918f9b6bd35155a7a5b59681273"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Manufacturing/knowledge_update.jsonl",
+      "bytes": 8178,
+      "sha256": "4417f400aacefddb9e541e7e7cd999740d67a56dbac5f10a405ed01588a2553d"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Manufacturing/multi_hop.jsonl",
+      "bytes": 10249,
+      "sha256": "8219f7e8826ad6725fb0e40189b0b2b7c1c545d7a88fa4f8ce1f4e46c6577282"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Manufacturing/temporal.jsonl",
+      "bytes": 8022,
+      "sha256": "dcb534a68df66baee63aa4195c9b7101ccbb12ee6c00773e0d6aa8e8a96918fd"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Manufacturing/term_ambiguity.jsonl",
+      "bytes": 2621,
+      "sha256": "2066d2408c16f5a5ad1054317b89787a29444aef80daa4c7105fddcbdc99a5ab"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Manufacturing/user_implicit.jsonl",
+      "bytes": 833,
+      "sha256": "15936b79a89357065f1cddefd48cf70c328d1329209f23b851141ed8c7dd68f7"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Technology/abstention.jsonl",
+      "bytes": 7477,
+      "sha256": "d3703d6c42d0a9803d3725b2f337c3bfd10ff51952d35abd0c40da713abb6fad"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Technology/knowledge_update.jsonl",
+      "bytes": 14612,
+      "sha256": "759ea371f5136761ea1c6518015029e77c70520be646af1c2b2caa5608d3105e"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Technology/multi_hop.jsonl",
+      "bytes": 9998,
+      "sha256": "8b0491e08be326a5496c9c9930cf6e310bf01a97b1b0435f6258f20970a1b121"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Technology/temporal.jsonl",
+      "bytes": 7643,
+      "sha256": "d957a53dbae86f8b8eefd397b0fa69352da9885b50c51bd68e23d6622dbd55b5"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Technology/term_ambiguity.jsonl",
+      "bytes": 8637,
+      "sha256": "ca79a800fb9bc32c95cb1b2fa135495cfd6048815b38f90e58d46c9b75a559a9"
+    },
+    {
+      "path": "vendor/GroupMemBench/questions/Technology/user_implicit.jsonl",
+      "bytes": 7348,
+      "sha256": "62f274b99a5c7203a6a54bfee824c4c97bb3458b8f201f9888ddca233d8d33d7"
+    }
+  ]
+}
