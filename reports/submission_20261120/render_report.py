@@ -5,6 +5,8 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
+from reportlab.graphics import renderSVG
+from reportlab.graphics.shapes import Drawing, Line, Polygon, Rect, String
 from reportlab.lib.colors import HexColor, white
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -121,6 +123,48 @@ def make_table(rows):
     table.setStyle(TableStyle(commands))
     return table
 
+def workflow():
+    diagram = Drawing(column, 126)
+
+    def connect(x0, y0, x1, y1):
+        diagram.add(Line(x0, y0, x1, y1, strokeColor=muted, strokeWidth=1))
+
+    def arrow(x0, x1, y):
+        connect(x0, y, x1 - 4, y)
+        diagram.add(Polygon([x1 - 4, y - 2.8, x1, y, x1 - 4, y + 2.8],
+                            strokeColor=None, fillColor=muted))
+
+    def box(x, y, w, heading, details, fill, h=42):
+        diagram.add(Rect(x, y, w, h, rx=5, ry=5, fillColor=fill,
+                         strokeColor=rule, strokeWidth=.7))
+        diagram.add(String(x + w / 2, y + h - 13, heading, textAnchor='middle',
+                           fontName=bold, fontSize=9, fillColor=blue))
+        for i, detail in enumerate(details):
+            diagram.add(String(x + w / 2, y + h - 26 - i * 10, detail,
+                               textAnchor='middle', fontName=regular, fontSize=8, fillColor=ink))
+
+    for x, label in [(1, 'RETRIEVE'), (241, 'PREPARE CONTEXT'), (401, 'ANSWER AND GRADE')]:
+        diagram.add(String(x, 114, label, fontName=bold, fontSize=8, fillColor=accent))
+
+    center, upper, lower = 54, 78, 26
+    arrow(98, 115, center)
+    connect(214, center, 225, center)
+    connect(225, lower, 225, upper)
+    arrow(225, 237, upper)
+    arrow(225, 237, lower)
+    connect(380, upper, 391, upper)
+    connect(380, lower, 391, lower)
+    connect(391, lower, 391, upper)
+    arrow(391, 401, center)
+    box(1, 33, 97, 'Question + history', ['Query and chat corpus'], light)
+    box(115, 33, 99, 'E5 ranks messages', ['Same ordered Top 10'], light)
+    box(237, 58, 143, 'E5 raw', ['Pass original message text'], light, h=40)
+    box(237, 2, 143, 'E5 + date annotation',
+        ['Use each message timestamp', 'by Tuesday (2025-07-29)'], wash, h=48)
+    box(401, 33, 93, 'Local Qwen3-4B', ['Generate, then judge'], light)
+    return diagram
+
+
 def layout(source):
     flowables = []
     pending_rows = []
@@ -139,7 +183,9 @@ def layout(source):
         flush_table()
         if not line:
             continue
-        if line.startswith('# '):
+        if line.startswith('![Figure 1.') and line.endswith('(WORKFLOW.svg)'):
+            flowables.append(workflow())
+        elif line.startswith('# '):
             flowables.append(paragraph('**' + line[2:] + '**', 'title'))
         elif line.startswith('## '):
             flowables.append(paragraph(f'**{line[3:]}**', 'h2'))
@@ -161,7 +207,7 @@ bookmarks = [
     'Limitations, conclusions and reproducibility',
 ]
 assert len(sources) == len(bookmarks)
-canvas = None if dry_run else Canvas(str(output), pagesize=A4, pageCompression=1)
+canvas = None if dry_run else Canvas(str(output), pagesize=A4, pageCompression=1, invariant=1)
 if canvas:
     canvas.setTitle('Evidence Selection and Date Grounding in Multi-Party Conversation Memory')
     canvas.setSubject('AIAA 4051 NLP Project 12 group report')
@@ -200,3 +246,4 @@ for index, source in enumerate(sources):
 
 if canvas:
     canvas.save()
+    renderSVG.drawToFile(workflow(), str(folder / 'WORKFLOW.svg'), autoSize=False)

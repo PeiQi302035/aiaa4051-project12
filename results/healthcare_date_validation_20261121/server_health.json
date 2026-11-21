@@ -1,0 +1,36 @@
+{
+  "ready": true,
+  "pid": 43577,
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "load_metrics": {
+    "load_seconds": 1.1065405000117607,
+    "sampled_peak_process_rss_bytes": 666435584,
+    "mlx_peak_allocated_bytes": 2264693768,
+    "mlx_active_bytes": 2264693768,
+    "pid": 43577,
+    "config": {
+      "model_id": "mlx-community/Qwen3-4B-4bit",
+      "base_model": "Qwen/Qwen3-4B",
+      "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+      "model_path": "models/qwen3-4b-4bit-mlx",
+      "host": "127.0.0.1",
+      "port": 8012,
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "max_context_tokens": 8192,
+      "max_output_tokens": 1024,
+      "prefill_step_size": 256,
+      "memory_limit_gib": 8,
+      "cache_limit_mib": 512,
+      "enable_thinking": false,
+      "memory_sampling_interval_seconds": 0.05
+    },
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.23.0",
+      "psutil": "7.2.2"
+    }
+  }
+}

@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit}button,summary{cursor:pointer}button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #a34b16;outline-offset:4px}
 [hidden]{display:none!important}button:disabled{opacity:.42;cursor:default}.shell{max-width:1440px;margin:auto;padding-inline:clamp(20px,4vw,64px)}
 .top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:2}.top-row{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px}.brand{font-weight:740;letter-spacing:.08em;font-size:.86rem}.mode{color:#fff;background:transparent;border:1px solid #b3d1c3;border-radius:999px;padding:7px 16px;white-space:nowrap}
-.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-bottom:8px}.nav button{color:#deebe4;background:transparent;border:0;border-bottom:3px solid transparent;padding:7px 4px;text-align:left;font-weight:650;min-width:0}.nav button[aria-current="step"]{color:#fff;border-bottom-color:#b7e7c9}.nav .index{font-variant-numeric:tabular-nums;color:#b7cfbf;margin-right:7px;font-size:.8rem}.nav button:hover,.mode:hover{background:#24443b}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding-bottom:8px}.nav button{color:#deebe4;background:transparent;border:0;border-bottom:3px solid transparent;padding:7px 4px;text-align:left;font-weight:650;min-width:0}.nav button[aria-current="step"]{color:#fff;border-bottom-color:#b7e7c9}.nav .index{font-variant-numeric:tabular-nums;color:#b7cfbf;margin-right:7px;font-size:.8rem}.nav button:hover,.mode:hover{background:#24443b}
 .chapter{padding-block:clamp(27px,5vh,67px) 32px;scroll-margin-top:130px}.eyebrow{font-weight:750;letter-spacing:.09em;color:var(--green);font-size:.87rem;margin:0 0 8px}.title{font-family:Georgia,serif;font-size:clamp(2.3rem,4.8vw,4.4rem);letter-spacing:-.04em;line-height:1.06;margin:0 0 .32em;font-weight:800;text-wrap:balance}.chapter:not(#problem) .title{font-size:clamp(1.85rem,3.45vw,3.3rem)}h2,h3,p{margin-top:0}h2{font-size:1.25rem;margin-bottom:10px}h3{font-size:1rem;margin-bottom:6px}.lead{font-size:clamp(1rem,1.65vw,1.42rem);line-height:1.55;color:var(--muted);max-width:55em}.uid,.source,code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}.source{font-size:.73rem;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}.source ul{margin-bottom:9px;padding-left:1.3em}code{font-size:.85em}.grid{display:grid;gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .panel{padding:clamp(15px,2vw,28px);border:1px solid var(--line);border-radius:var(--round);background:var(--white);min-width:0}.mint{background:var(--mint)}.cream{background:var(--cream);border-color:#ddbdab}.panel p:last-child,.panel blockquote:last-child{margin-bottom:0}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:start}.hero .title{margin-top:17px}.hero-quote{margin:24px 0 0;background:var(--green);color:#fff;border:0;border-radius:var(--round);padding:clamp(24px,4vw,50px)}.hero-quote strong{display:block;font:700 clamp(1.8rem,3.9vw,3rem)/1.1 ui-monospace,monospace;margin:12px 0 20px;color:#d1efdc}.hero-quote p{line-height:1.5}.hero-quote p:last-child{margin-bottom:0}.hero-sub{margin-top:23px}.hero-sub .panel{line-height:1.55}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px}.step{padding:12px 14px;border-top:3px solid var(--green);background:#e8eee8;color:var(--ink)}.step strong{display:block;margin-bottom:3px}.step small{display:block;color:var(--muted);line-height:1.4}
@@ -21,7 +21,7 @@
 .case-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}.case-head h2{margin:0}.case-segment .panel{padding:17px}.case-kicker{font-size:.82rem;color:var(--muted);margin-bottom:8px}.case-delta{background:#e8eee8;padding:7px 12px;border-radius:8px;font-size:.88rem;margin:6px 0 10px}.case-conclusion{margin:12px 0 0;border-left:4px solid var(--green);padding:7px 12px;font-weight:700;line-height:1.43}.case-source{margin-top:12px}
 .big-note{font-size:clamp(1.03rem,1.65vw,1.3rem);line-height:1.55}.outcome-pair{margin-top:16px}.outcome-pair b{font-size:clamp(1.4rem,2.6vw,2.25rem);letter-spacing:-.02em}.closing-line{margin:24px 0 0;border-top:2px solid var(--green);padding:13px 0;font-size:1.17rem;font-weight:700}
 .controlbar{border-top:1px solid var(--line);margin:6px auto 18px}.control-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px}.controls button{border:1px solid var(--green);background:#fff;border-radius:7px;color:var(--green);padding:5px 12px}.controls button:last-child:not(:disabled){background:var(--green);color:white}.kbd-help{color:var(--muted);font-size:.77rem}.present .shell{max-width:1600px}.present .chapter{padding-top:clamp(18px,3.4vh,45px)}.present .title{font-size:clamp(2.25rem,4.8vw,4.1rem)}.present .hero .title{font-size:clamp(2.5rem,5.05vw,4.6rem)}.present .lead{font-size:clamp(1.12rem,2vw,1.5rem)}.present .answer,.present .passage{font-size:1rem}
-noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:root{font-size:16px}.hero,.data-grid,.date-layout{grid-template-columns:1fr}.hero-quote{margin-top:0}.hero-sub{margin-top:13px}.chapter{padding-top:25px}}@media(max-width:600px){.nav .index{display:none}.nav button{font-size:.83rem;text-align:center}.two,.three,.steps{grid-template-columns:1fr}.case-head{display:block}.top-row{min-height:52px}.bar-row{grid-template-columns:100px 1fr 72px}.control-row{align-items:flex-start;flex-direction:column;padding-block:10px}.source{font-size:.7rem}}
+noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:root{font-size:16px}.hero,.data-grid,.date-layout{grid-template-columns:1fr}.hero-quote{margin-top:0}.hero-sub{margin-top:13px}.chapter{padding-top:25px}}@media(max-width:600px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav .index{display:none}.nav button{font-size:.83rem;text-align:center}.two,.three,.steps{grid-template-columns:1fr}.case-head{display:block}.top-row{min-height:52px}.bar-row{grid-template-columns:100px 1fr 72px}.control-row{align-items:flex-start;flex-direction:column;padding-block:10px}.source{font-size:.7rem}}
 @media(max-height:800px) and (min-width:881px){
 .present .top-row{min-height:49px}.present .nav{padding-bottom:5px}.present .nav button{padding-block:5px}
 .present .chapter{padding-block:17px 16px}.present .chapter:not(#problem) .title{font-size:2.45rem}
@@ -29,6 +29,13 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
 .present .switch{margin-block:6px 9px}.present .case-question{margin-bottom:8px}.present .well{max-height:175px}
 .present .control-row{min-height:45px}
 }
+.validation-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.validation-grid p{line-height:1.45;margin-bottom:8px}
+.validation-grid .validation-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:.86rem}
+.validation-table th,.validation-table td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left}
+.validation-table th:not(:first-child),.validation-table td:not(:first-child){text-align:right}
+.calendar-case{line-height:1.45;padding:8px 10px;background:#e8eee8;border-radius:8px;font-size:.87rem}
+@media(max-width:880px){.validation-grid{grid-template-columns:1fr}}
 @media print{ @page{size:320mm 180mm;margin:0}.top,.controlbar,.switch,.print-hide{display:none!important}body{background:var(--paper);-webkit-print-color-adjust:exact;print-color-adjust:exact}.shell{max-width:none;padding-inline:0}.print-card{height:179mm;padding:12mm 14mm 10mm;break-after:page;overflow:hidden;position:relative}.print-card:last-child{break-after:auto}.print-card .chapter{padding:0}.print-card .title{font-size:1.92rem;margin-bottom:.3em}.print-card .hero .title{font-size:2.85rem}.print-card .lead{font-size:1rem;margin-bottom:11px}.print-card .panel{padding:13px}.print-card .source{display:none}.print-card .hero{grid-template-columns:1.4fr 1fr}.print-card .hero-quote{margin:0}.print-card .date-layout,.print-card .data-grid{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:stretch}.print-card .steps{grid-template-columns:repeat(3,minmax(0,1fr))}.print-card .two{grid-template-columns:repeat(2,minmax(0,1fr))}.print-card .review-panel p{margin-bottom:7px}.print-card details{margin-top:5px}.print-card .passage,.print-card .answer{font-size:.86rem}.print-card .well{max-height:95px}.print-card .standalone-case{margin-bottom:10px}.print-card .print-fragment{margin:6px 0;line-height:1.34;font-family:ui-monospace,monospace;font-size:.83rem;overflow-wrap:anywhere}.print-card .print-footer{position:absolute;bottom:7mm;left:14mm;right:14mm;border-top:1px solid var(--line);padding-top:6px;color:var(--muted);font-size:.73rem}.print-card .steps{margin-bottom:10px}}
 </style>
 </head>
@@ -43,8 +50,9 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
     <button data-chapter="0" type="button"><span class="index">01</span>Problem</button>
     <button data-chapter="1" type="button"><span class="index">02</span>Method</button>
     <button data-chapter="2" type="button"><span class="index">03</span>Results</button>
-    <button data-chapter="3" type="button"><span class="index">04</span>Cases</button>
-    <button data-chapter="4" type="button"><span class="index">05</span>Conclusion</button>
+    <button data-chapter="3" type="button"><span class="index">04</span>Checks</button>
+    <button data-chapter="4" type="button"><span class="index">05</span>Cases</button>
+    <button data-chapter="5" type="button"><span class="index">06</span>Conclusion</button>
   </nav>
 </div>
 </header>
@@ -72,8 +80,8 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
   <p class="eyebrow">Method · Held-out example</p>
   <h1 class="title" id="method-title">Resolve dates before answering</h1>
   <div class="steps">
-    <div class="step"><strong>Retrieve ten messages</strong><small>Both conditions keep the same message IDs and order.</small></div>
-    <div class="step"><strong>Annotate relative dates</strong><small>today / tomorrow / by + weekday</small></div>
+    <div class="step"><strong>E5 retrieves the Top 10</strong><small>Both conditions keep the same message IDs and order.</small></div>
+    <div class="step"><strong>Annotate relative dates</strong><small>Use each message timestamp for today, tomorrow or by + weekday.</small></div>
     <div class="step"><strong>Keep QA fixed</strong><small>Same Qwen3-4B, answer prompt and judge.</small></div>
   </div>
   <p class="case-question" id="date-question"></p>
@@ -100,7 +108,7 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
       <p class="date-result">Raw E5 returned the posting date.<br><strong>Annotation grounds the deadline in Tuesday, July 29.</strong></p>
     </div>
   </div>
-  <details class="source"><summary>Sources · Question ID and saved inputs</summary><div id="date-source"></div></details>
+  <details class="source"><summary>Retrieval controls and saved inputs</summary><p>The development reranker uses speaker, group, phase and responsibility during selection. A separate reply-aware control also uses parent links. The date step shown here follows retrieval.</p><div id="date-source"></div></details>
 </section>
 <section class="chapter" id="results" aria-labelledby="results-title" hidden>
   <p class="eyebrow">Held-out results · 299 questions · Automated scores</p>
@@ -133,6 +141,30 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
     </div>
   </div>
   <details class="source"><summary>Sources · Raw answers, paired statistics and evidence review</summary><div id="result-source"></div></details>
+</section>
+<section class="chapter" id="validation" aria-labelledby="validation-title" hidden>
+  <p class="eyebrow">Follow-up · Calendar check and new domain</p>
+  <h1 class="title" id="validation-title">Check the dates and test a new domain</h1>
+  <div class="data-grid validation-grid">
+    <div class="panel" id="calendar-panel">
+      <h2>Deterministic calendar check</h2>
+      <p id="calendar-score"></p>
+      <p class="detail-label" id="calendar-coverage"></p>
+      <details id="date-check-case"><summary>Open the Procurement date check</summary><div id="calendar-example"></div></details>
+      <details class="print-hide" id="date-dispute"><summary>See a disputed reference</summary><div id="calendar-dispute"></div></details>
+    </div>
+    <div class="panel mint" id="healthcare-panel" hidden>
+      <h2>Healthcare validation</h2>
+      <p class="detail-label">New frozen run · Same automated judge</p>
+      <table class="validation-table" aria-label="Healthcare original automated scores">
+        <thead><tr><th scope="col">Scope</th><th scope="col">Raw</th><th scope="col">Annotated</th></tr></thead>
+        <tbody id="healthcare-rows"></tbody>
+      </table>
+      <p class="detail-label" id="healthcare-interval"></p>
+      <p class="detail-label" id="healthcare-calendar"></p>
+    </div>
+  </div>
+  <details class="source"><summary>Sources · Date audit and Healthcare files</summary><div id="validation-source"></div></details>
 </section>
 <section class="chapter" id="cases" aria-labelledby="cases-title" hidden>
   <p class="eyebrow">Development diagnostic · Frozen A/C comparison</p>
@@ -363,6 +395,46 @@ function sources(node, descriptor, paths) {
 sources(by("date-source"),dateSample.uid,dateSample.sources);
 sources(by("result-source"),"Paired by question ID · 50,000 bootstrap draws, seed 299211",
   [data.paired_source+"/qa_dense.jsonl",data.paired_source+"/qa_dense_inline.jsonl",data.review_source]);
+const calendar = data.verification;
+const matched = calendar.paired;
+set("calendar-score", pair(matched.raw,matched.n) + " → " + pair(matched.annotation,matched.n)
+  + " calendar matches. Both answers parsed on these questions.");
+set("calendar-coverage", pair(calendar.eligible,calendar.official_n) + " questions eligible. "
+  + pair(matched.n,calendar.eligible) + " eligible questions parsed in both conditions.");
+function calendarExample(node, item, explanation) {
+  const displayDate = answer => answer.parsed_value || "Unverified";
+  node.append(element("p", item.uid, "source uid"));
+  node.append(element("p", "Reference " + item.reference_date + " · Raw " + displayDate(item.raw)
+    + " · Annotated " + displayDate(item.annotation), "calendar-case"));
+  node.append(element("p", explanation, "detail-label"));
+}
+calendarExample(by("calendar-example"), calendar.normal,
+  "The posting date and deadline are different. The deterministic rule and automated judge agree for these two answers.");
+const anchor = calendar.disputed_evidence.map(item => item.id + " " + item.quote).join(" · ");
+calendarExample(by("calendar-dispute"), calendar.disputed,
+  "Both calendar verdicts withheld because the reference is disputed. " + anchor);
+const h = data.healthcare;
+if (h) {
+  by("healthcare-panel").hidden = false;
+  const overall = h.official_automated_judge;
+  const scopes = [["All questions", overall], ["Temporal", h.automated_by_type.temporal],
+                  ["Abstention", h.automated_by_type.abstention]];
+  for (const [label, stats] of scopes) {
+    const row = element("tr");
+    const name = element("th", label);
+    name.scope = "row";
+    row.append(name, element("td", pair(stats.raw, stats.n)), element("td", pair(stats.annotation, stats.n)));
+    by("healthcare-rows").append(row);
+  }
+  set("healthcare-interval", pp(overall.delta_pp) + " percentage points (paired 95% CI "
+    + interval(h.paired_95_ci_pp) + "). The interval includes zero. Annotation triggered on "
+    + pair(h.annotation.questions_with_insertions, overall.n) + " questions.");
+  set("healthcare-calendar", "Deterministic check: " + pair(h.date_paired.raw, h.date_paired.n)
+    + " → " + pair(h.date_paired.annotation, h.date_paired.n) + " on " + pair(h.date_paired.n, h.eligible)
+    + " eligible questions with two parsed answers.");
+}
+sources(by("validation-source"), "Read the saved outputs and denominators",
+  h ? [calendar.source, h.source] : [calendar.source]);
 sources(by("case-source"),"Find the case by its full question ID",
   ["per_question.md", "context_A.jsonl", "context_C.jsonl", "paired_per_question.jsonl","ai_changed_case_review.md"].map(x=>data.dev_source+"/"+x));
 const mainDev = data.development;

@@ -1,0 +1,41 @@
+# Project 12 Release Acceptance
+
+## Deliverables
+
+- [English report, six pages](COURSE_REPORT_FINAL.pdf) · [Markdown](COURSE_REPORT_FINAL.md) · [Workflow](WORKFLOW.svg) · [Earlier English report](COURSE_REPORT_PRE_DATE_AUDIT.pdf)
+- [English A1 landscape poster](POSTER_FINAL.pdf) · [Poster source](render_poster.py)
+- [Offline HTML](../defense_20261120/demo/index.html) · [Eight-page backup](../defense_20261120/demo/DEFENSE_BACKUP.pdf) · [Browser verification](../defense_20261120/demo_verification.json)
+- [Reproduction and source records](RESULTS_AND_REPRODUCTION.md) · [Course checklist](HANDOFF_CHECKLIST.md)
+
+## Acceptance commands
+
+Run from the root of a clean checkout. Fetch the pinned GroupMemBench commit `461f00c3e8a1a4a3a2ed5814b729014502c4702f` and use the documented Python dependencies. The replay uses archived outputs and needs neither model weights nor a running inference service.
+
+```bash
+bash scripts/fetch_upstream.sh
+PYTHONPATH=src python -B -m unittest discover -s tests -q
+python -B reports/submission_20261120/verify_saved_results.py
+release_audit=$(mktemp -d)
+python -B scripts/verify_date_answers.py --output-dir "$release_audit/formal"
+python -B scripts/verify_date_answers.py \
+  --run-dir results/healthcare_date_validation_20261121 --output-dir "$release_audit/healthcare"
+python -B reports/submission_20261120/render_report.py --check
+python -B reports/defense_20261120/build_demo.py
+node reports/defense_20261120/verify_demo.cjs
+```
+
+ReportLab is required for the PDF renderers. Chrome and Playwright are required for the automated browser check. The browser check opens a copy of `index.html` in an offline context. [Browser and backup instructions](../defense_20261120/README.md)
+
+## Acceptance results
+
+The staged tree was exported to a clean directory, and the pinned upstream was fetched there. The replay used the existing Python 3.12 dependencies and imported project code from the clean checkout. All 32 tests passed. The original counts, both regenerated date summaries, and both per-question audits matched the archived files. The regenerated report PDF, poster PDF, workflow SVG and HTML matched byte for byte. The regenerated backup PDF had identical extracted page text. All three PDF layouts were inspected. Offline Chrome passed the six-chapter navigation, filtering and evidence checks with zero remote requests. No model weights or inference were used for this acceptance pass.
+
+- Formal automated E5 comparison, 84/299 to 111/299. Forty-four gains, 17 losses. Paired difference +9.03 percentage points, 95% CI [+4.01, +14.05]. The calendar-only check was 23/63 to 36/63.
+- Frozen Healthcare comparison, 40/130 to 50/130 under the same automated judge. Paired difference +7.69 points, 95% CI [-0.77, +16.15]. Temporal scores improved from 8/37 to 16/37 and abstention fell from 12/19 to 10/19. Calendar-only matching moved from 9/31 to 16/31.
+- C remains a development diagnostic. The primary 88 questions scored 34/88 and 35/88. Codex evidence review of the formal set covered 69 questions and 138 answers, with nine unresolved questions. Independent human review is optional and has no recorded verdicts.
+
+## Course and correspondence status
+
+The overall assessment sheet specifies a group poster, a group report and an individual code interview. The Project 12 brief calls for an approximately six-page report. Confirm the exact TA template, poster or presentation specifications, whether HTML can substitute for slides, the submission portal and deadline, and the interview arrangements. The confirmed team member names and student IDs are still needed for the byline. Projection on the classroom device needs an in-person check.
+
+Repository synchronization is separate from course submission. The course submission is pending confirmation of the course requirements. The email to project manager Jindong Li is a separate unsent draft with the latest report attached.

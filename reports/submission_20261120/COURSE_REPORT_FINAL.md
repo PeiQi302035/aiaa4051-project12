@@ -8,12 +8,11 @@ Answering a question about a long group conversation requires finding the releva
 
 ## 1. Motivation and research questions
 
-A retrieval-based memory system takes a question, its asking-user ID and the historical messages from one domain. It returns a short answer or abstains when the evidence is insufficient. In group chat, two messages can mention the same milestone while assigning it to different teams or setting different dates for the request, delivery and approval. An accurate answer needs both the right evidence and the right interpretation of it.
+In group chat, similar messages can refer to different speakers, channels or events. A posting date can also differ from the deadline it announces. We test whether conversational metadata improves evidence selection and whether date annotation improves the use of a fixed set of messages. Figure 1 shows the second comparison.
 
-- Can speaker, group, phase and reply information help select evidence under a fixed ten-message budget?
-- With retrieval held fixed, can resolving relative date expressions before generation help the model use the selected evidence?
+![Figure 1. The paired E5 workflow from retrieval through date annotation, answer generation and judging.](WORKFLOW.svg)
 
-The first question tests a change to memory selection. The second tests a change to the representation of selected memories. We evaluate each with a matched comparison.
+**Figure 1.** Date annotation happens after retrieval and before answer generation. Both paths use the same ten ordered E5 messages and the same answering and judging settings.
 
 ## 2. Related work
 
@@ -45,7 +44,7 @@ A second variant starts from E5 Top 100, protects the first five results and use
 
 After retrieval, a deterministic rule resolves “today,” “tomorrow” and “by + weekday” using each message's calendar date. For a Sunday 27 July message, “by Tuesday” becomes “by Tuesday (2025-07-29).” The original expression, IDs and order are preserved. The weekday rule selects the next matching day, inclusive of the message date. [Annotation implementation](../../scripts/prepare_date_annotation_qa.py)
 
-Comparisons share local 4-bit Qwen3-4B for answering and judging, the upstream prompts and parsing protocol, temperature 0.2, fixed per-question and per-role seeds, and 512/256 output-token budgets. The frozen formal judge input strips one outer pair of angle brackets and preserves the original output. Gold answers and category labels are kept outside retrieval, with gold answers used by the judge. Qwen and E5 are course-permitted alternatives. [Frozen configuration](../../results/final_eval299_20261119_210500/baseline_config.json)
+Comparisons share local 4-bit Qwen3-4B for answering and judging, the upstream prompts and parsing protocol, temperature 0.2, fixed per-question and per-role seeds, and 512/256 output-token budgets. The frozen formal judge input strips one outer pair of angle brackets and preserves the original output. Retrieval and generation do not receive gold answers or category labels. Only the judge uses gold answers. Qwen and E5 are course-permitted alternatives. [Frozen configuration](../../results/final_eval299_20261119_210500/baseline_config.json)
 
 <!-- pagebreak -->
 
@@ -113,6 +112,10 @@ For fixed E5 retrieval, 44 questions improved, 17 regressed, 67 were correct in 
 
 Annotation inserted 1,394 dates across 277 E5 inputs, adding about 2.55% logical input tokens across answer and judge requests without an additional model or index rebuild. Logical request time includes replayed calls at their original measured cost. The four conditions ran for 3 h 28 min 35 s with 178.6 MiB peak coordinator RSS. Shared retrieval and prechecks took 12.56 s at 1.22 GiB peak RSS. The E5 comparison shows a 9.03-point gain with the same measured peak model allocation and 1.24 additional logical request minutes. [Resource and reuse records](../../results/final_eval299_20261119_210500/report.md)
 
+### 5.1 Deterministic date-answer check
+
+Of 299 questions, 94 explicitly ask for a single date with an unambiguous date-only reference. Raw and annotated answers parsed on 65/94 and 81/94. On the same 63 questions where both parsed, matches rose from 23/63 to 36/63, with 15 gains and two losses. The checked values agreed with the original judge. The rule leaves nine prior AI-review disputes unresolved. [Eligibility, results and evidence](../../results/date_verification_20261121/REPORT.md)
+
 <!-- pagebreak -->
 
 ## 6. Evidence trajectories and follow-up diagnostics
@@ -123,7 +126,7 @@ Annotation inserted 1,394 dates across 277 E5 inputs, adding about 2.55% logical
 
 **Correct calendar date, wrong event.** Technology temporal_14 asks when feedback was requested. Msg_17440 was posted on July 27 and says feedback is due tomorrow. E5 annotated selected July 28, the delivery deadline. The model still needs to identify which event the question asks about.
 
-The AI evidence review examined all 61 formal E5 automatic verdict disagreements and eight sampled agreements (four from each agreement stratum). It confirmed 24 of the 44 automated gains and eight of the 17 regressions as substantive. Nine of the 69 reviewed questions had at least one unresolved answer. For Technology multi_hop_38, both answers expressed the same freeze condition from Msg_20857, but the judge accepted only one. We retain automated scores and report the audit separately. [Audit protocol and counts](../defense_20261120/reliability/CONCLUSION.md)
+The follow-up evidence review used OpenAI Codex. The audit records identify the agent as Codex AI and do not specify an underlying model ID. The review examined all 61 formal E5 automatic verdict disagreements and eight sampled agreements (four from each agreement stratum). It confirmed 24 of the 44 automated gains and eight of the 17 regressions as substantive. Nine of the 69 reviewed questions had at least one unresolved answer. For Technology multi_hop_38, both answers expressed the same freeze condition from Msg_20857, but the judge accepted only one. We retain automated scores and report the audit separately. [Audit protocol and counts](../defense_20261120/reliability/CONCLUSION.md)
 
 ### 6.2 Conditional single-message backfill
 
@@ -145,11 +148,13 @@ The primary set had 17 changed contexts. The three automated gains and two losse
 
 ## 7. Limitations and conclusions
 
+**Separate Healthcare validation.** We applied the frozen contrast once to all 130 questions. The original automated judge scored 40/130 for raw and 50/130 for dates (+7.69 points, paired 95% CI [−0.77, +16.15]). The interval includes zero. Temporal scores rose from 8/37 to 16/37 and abstention fell from 12/19 to 10/19. Annotation triggered on 129/130. The deterministic check rose from 9/31 to 16/31 where both answers parsed. [Healthcare audit](../../results/healthcare_date_validation_20261121/date_verification/REPORT.md)
+
 **Retrieval and interpretation.** Metadata can help distinguish similar speakers, teams and phases, but soft matching can also favor generic discussion at the expense of a decisive instruction. Reply selection competes for the same ten-message budget. The held-out reply condition combines reply expansion and date-evidence selection, so its result does not isolate those components. The cases show both better evidence selection and errors after correct evidence entered the context. Group and speaker cues fired on 6 and 19 development questions, respectively, under our candidate matching rules. The purposive evidence review does not estimate an overall reduction in speaker or group errors.
 
 **Date expressions and updates.** Annotation covers a narrow set of explicit English expressions anchored to the message calendar date. It does not model time zones, quoted dates, business calendars or which of two conflicting decisions is authoritative. Msg_19477, posted at midnight on July 28, implies July 29 for “tomorrow,” while the reference gives July 28. The gains refer to the measured intervention and the evaluated corpus.
 
-**Judging and generalization.** The same quantized model answers and grades. The confidence interval measures variation across questions under this automated judge. The AI audit concentrates on disagreements and cannot estimate human-scored accuracy for all 299 questions. The evaluation uses two synthetic GroupMemBench domains. An independent test could use a different domain or EverMemBench. The final configuration was selected using the formal comparison, so independent post-selection generalization remains unmeasured.
+**Judging and generalization.** The same quantized model answers and grades. The confidence interval measures variation across questions under this automated judge. The AI audit concentrates on disagreements and cannot estimate human-scored accuracy for all 299 questions. The final configuration was selected using Finance and Technology. Healthcare is a separate synthetic-domain check. Generalization to other benchmarks, real conversations and human-scored evaluation remains open.
 
 **Conclusion.** E5 plus deterministic date annotation was the strongest evaluated configuration at 111/299. The metadata-aware reranker is a controlled negative result. It improved selected speaker and group cases without producing a higher aggregate score under a fixed budget. Date annotation improved the use of existing evidence, while event selection, uncertain references and abstention remain important sources of error.
 

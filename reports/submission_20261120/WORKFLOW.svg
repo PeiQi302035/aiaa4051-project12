@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="495.27559055118115" height="126" preserveAspectRatio="xMinYMin meet" viewBox="0 0 495 126" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="495.27559055118115" height="126"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-126)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="1" y="114" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(12%,38%,45%); stroke:none;" transform="translate(0,228) scale(1,-1)">RETRIEVE</text>
+			<text x="241" y="114" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(12%,38%,45%); stroke:none;" transform="translate(0,228) scale(1,-1)">PREPARE CONTEXT</text>
+			<text x="401" y="114" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(12%,38%,45%); stroke:none;" transform="translate(0,228) scale(1,-1)">ANSWER AND GRADE</text>
+			<path d="M 98,54 L 111,54 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="111 51.2, 115 54, 111 56.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,44%); fill-rule: evenodd;"/>
+			<path d="M 214,54 L 225,54 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 225,26 L 225,78 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 225,78 L 233,78 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="233 75.2, 237 78, 233 80.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,44%); fill-rule: evenodd;"/>
+			<path d="M 225,26 L 233,26 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="233 23.2, 237 26, 233 28.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,44%); fill-rule: evenodd;"/>
+			<path d="M 380,78 L 391,78 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 380,26 L 391,26 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 391,26 L 391,78 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 391,54 L 397,54 Z" style="stroke: rgb(32%,39%,44%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="397 51.2, 401 54, 397 56.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,39%,44%); fill-rule: evenodd;"/>
+			<rect x="1" y="33" width="97" height="42" rx="5" ry="5" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="9.864000000000004" y="62" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(8%,22%,29%); stroke:none;" transform="translate(0,124) scale(1,-1)">Question + history</text>
+			<text x="9.036000000000001" y="49" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,98) scale(1,-1)">Query and chat corpus</text>
+			<rect x="115" y="33" width="99" height="42" rx="5" ry="5" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="122.7265" y="62" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(8%,22%,29%); stroke:none;" transform="translate(0,124) scale(1,-1)">E5 ranks messages</text>
+			<text x="125.592" y="49" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,98) scale(1,-1)">Same ordered Top 10</text>
+			<rect x="237" y="58" width="143" height="40" rx="5" ry="5" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="293.992" y="85" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(8%,22%,29%); stroke:none;" transform="translate(0,170) scale(1,-1)">E5 raw</text>
+			<text x="260.704" y="72" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,144) scale(1,-1)">Pass original message text</text>
+			<rect x="237" y="2" width="143" height="48" rx="5" ry="5" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,95%); fill-rule: evenodd;"/>
+			<text x="264.36400000000003" y="37" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(8%,22%,29%); stroke:none;" transform="translate(0,74) scale(1,-1)">E5 + date annotation</text>
+			<text x="254.704" y="24" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,48) scale(1,-1)">Use each message timestamp</text>
+			<text x="263.592" y="14" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,28) scale(1,-1)">by Tuesday (2025-07-29)</text>
+			<rect x="401" y="33" width="93" height="42" rx="5" ry="5" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="412.49" y="62" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(8%,22%,29%); stroke:none;" transform="translate(0,124) scale(1,-1)">Local Qwen3-4B</text>
+			<text x="409.92" y="49" style="font-family: Helvetica; font-size: 8px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,98) scale(1,-1)">Generate, then judge</text>
+		</g>
+	</g>
+</svg>

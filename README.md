@@ -42,6 +42,14 @@ After setup, run the following from the project root. It checks the original res
 
 [Held-out run manifest](results/final_eval299_20261119_210500/run_manifest.json) · [Original score and resource tables](results/final_eval299_20261119_210500/report.md) · [Backfill logs and case trajectories](results/dev128_conditional_backfill_20261120_153145/paired_per_question.jsonl)
 
+To rebuild the paired interval and independent calendar-value audit from the saved outputs:
+
+```bash
+.venv/bin/python scripts/verify_date_answers.py --output-dir results/date_verification_replay
+```
+
+The [date audit](results/date_verification_20261121/REPORT.md) only checks single-date responses with an unambiguous date-only reference. The [Healthcare archive](results/healthcare_date_validation_20261121/) documents the separate, frozen generalization comparison. Both retain the original automated grades and distinguish them from date checks and AI evidence review.
+
 ## Run the methods
 
 Download the fixed E5-small-v2 weights and retrieve contexts. The commands below use the first ten questions per selected domain and search the full message collection.

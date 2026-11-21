@@ -5,7 +5,10 @@ import re
 from prepare import FINAL, ROOT, HERE, AUDIT, load_jsonl, load_pairs
 
 DEV = ROOT / "results/dev128_conditional_backfill_20261120_153145"
+DATE_AUDIT = ROOT / "results/date_verification_20261121"
+HEALTHCARE = ROOT / "results/healthcare_date_validation_20261121"
 DATE_UID = "Finance/temporal/temporal_8"
+DISPUTED_DATE_UID = "Technology/term_ambiguity/term_ambiguity_2"
 DATE_MESSAGE = "Msg_17526"
 CASE_CONFIG = [
     ("Finance/multi_hop/multi_hop_1", "Evidence recovered", "Primary set", "Retrieval recovered the deadline for Reporting to validate against the same standard.",
@@ -68,7 +71,26 @@ def build():
         "too_strict": review["answer_flags"]["原裁判过严"],
         "too_lenient": review["answer_flags"]["原裁判过宽"],
     }
+    date_stats = json.loads((DATE_AUDIT / "summary.json").read_text())
+    date_rows = load_jsonl(DATE_AUDIT / "date_audit.jsonl")
+    case_fields = ("uid", "reference_date", "eligibility", "raw", "annotation")
+    verification = {
+        "official_n": date_stats["official_automated_judge"]["n"],
+        "eligible": date_stats["eligible"], "paired": date_stats["date_paired"],
+        "normal": {field: date_rows[DATE_UID][field] for field in case_fields},
+        "disputed": {field: date_rows[DISPUTED_DATE_UID][field] for field in case_fields},
+        "disputed_evidence": date_rows[DISPUTED_DATE_UID]["ai_review"]["evidence"],
+        "source": str((DATE_AUDIT / "REPORT.md").relative_to(ROOT)),
+    }
+    cross_path = HEALTHCARE / "date_verification/summary.json"
+    cross = json.loads(cross_path.read_text()) if cross_path.is_file() else None
+    if cross:
+        manifest = json.loads((HEALTHCARE / "run_manifest.json").read_text())
+        assert manifest["status"] == "complete"
+        assert cross["official_automated_judge"]["n"] == manifest["question_count"]
+        cross["source"] = str(cross_path.with_name("REPORT.md").relative_to(ROOT))
     payload = dict(date=saved_date,cases=cases,stats=stats,review=review,development=development,
+                   verification=verification, healthcare=cross,
                    dev_source=str(DEV.relative_to(ROOT)), paired_source=str(FINAL.relative_to(ROOT)),
                    review_source=str((AUDIT/"CONCLUSION.md").relative_to(ROOT)))
     # Escape HTML syntax inside script data. No remote resources or fetch are needed.

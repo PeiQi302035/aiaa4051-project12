@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render the editable-source A1 poster using ReportLab."""
 import argparse
+import json
 from pathlib import Path
 
 from reportlab.lib.colors import HexColor, white
@@ -12,6 +13,7 @@ from reportlab.platypus import Paragraph
 
 
 TEAM = "PROJECT 12 TEAM"
+ROOT = Path(__file__).resolve().parents[2]
 PAPER = (841 * mm, 594 * mm)
 W, H = PAPER
 EDGE = 78
@@ -30,6 +32,22 @@ CANVAS_BG = HexColor("#FBFCF9")
 PALE = HexColor("#C0D8D4")
 REGULAR = "Helvetica"
 BOLD = "Helvetica-Bold"
+
+
+def read_results():
+    formal = ROOT / "results/date_verification_20261121/summary.json"
+    healthcare = ROOT / "results/healthcare_date_validation_20261121/date_verification/summary.json"
+    dev = Path(__file__).with_name("verified_counts.json")
+    return (json.loads(formal.read_text()), json.loads(healthcare.read_text()),
+            json.loads(dev.read_text())["dev_main_full_exposed"][0])
+
+
+def paired_text(row):
+    return f"{row['raw']}/{row['n']} to {row['annotation']}/{row['n']}"
+
+
+def interval_text(values):
+    return f"[{values[0]:+.2f}, {values[1]:+.2f}]"
 
 
 def rect(pdf, x, y, w, h, fill, radius=0):
@@ -81,7 +99,7 @@ def left(pdf, x, y):
                   "Answering requires the right speaker, channel, event and date anchor.", x, y, COLUMN)
     y -= 25
     y = pipeline_item(pdf, x, y, "Retrieve ten messages",
-                      "E5 ranks message text. The model receives speaker, group, phase and timestamp.", LIGHT)
+                      "E5 ranks message text. The paired runs keep the same ordered Top 10.", LIGHT)
     y = pipeline_item(pdf, x, y, "Resolve relative dates",
                       "Use the timestamp of each message to annotate today, tomorrow and by a weekday.", MINT)
     y = pipeline_item(pdf, x, y, "Answer and judge",
@@ -92,9 +110,9 @@ def left(pdf, x, y):
                   "content fusion <b>41</b> and metadata reranking <b>41</b>. "
                   "Removing person or group cues yielded <b>41</b> or <b>40</b>.", x, y-21, COLUMN, 25, 34)
     y -= 21
-    y = paragraph(pdf, "Soft reranking adds speaker, group and phase matches to reciprocal-rank fusion. A channel match can distinguish projects that share vocabulary. "
-                  "Date annotation keeps retrieval fixed. A July 27 message saying "
-                  "<b>by Tuesday</b> specifies July 29 under the calendar rule (Msg_17526).",
+    y = paragraph(pdf, "During selection, soft reranking uses speaker, group, phase and responsibility. "
+                  "Reply-aware selection uses parent links and phase-matched date evidence. "
+                  "After selection, <b>by Tuesday</b> in a July 27 message becomes July 29 (Msg_17526).",
                   x, y, COLUMN, 25, 34)
     y -= 29
     text(pdf, "Cost", x, y, 32, INK, True)
@@ -103,11 +121,12 @@ def left(pdf, x, y):
                      x, y-21, COLUMN, 24, 33)
 
 
-def official_chart(pdf,x,y):
+def official_chart(pdf,x,y,stats):
     scale=(COLUMN-246)/45
     start=x+229
-    for label, pct, count, color in (("E5 raw",28.09,"84/299",PALE),
-                                     ("E5 annotated",37.12,"111/299",TEAL)):
+    for label, key, color in (("E5 raw", "raw", PALE), ("E5 annotated", "annotation", TEAL)):
+        pct = stats[key] * 100 / stats["n"]
+        count = f"{stats[key]}/{stats['n']}"
         text(pdf,label,x,y-35,27,INK,True)
         rect(pdf,start,y-49,45*scale,58,LIGHT,8)
         rect(pdf,start,y-49,pct*scale,58,color,8)
@@ -119,48 +138,33 @@ def official_chart(pdf,x,y):
     return y-37
 
 
-def interval_graph(pdf,x,top):
-    lo,hi=-6,8
-    pad=24
-    length=COLUMN-2*pad
-    def convert(v):
-        return x+pad+length*(v-lo)/(hi-lo)
-    y=top-40
-    rule(pdf,x+pad,y,length,LINE,5)
-    pdf.setStrokeColor(MUTED)
-    pdf.setLineWidth(2)
-    pdf.line(convert(0),y-30,convert(0),y+34)
-    rule(pdf,convert(-3.41),y,convert(5.68)-convert(-3.41),TEAL,8)
-    pdf.setFillColor(TEAL)
-    pdf.circle(convert(1.14),y,10,stroke=0,fill=1)
-    text(pdf,"-3.41",convert(-3.41)-26,y-45,22,MUTED)
-    text(pdf,"0",convert(0)-6,y-57,20,MUTED)
-    text(pdf,"+5.68",convert(5.68)-24,y-45,22,MUTED)
-    text(pdf,"+1.14",convert(1.14)-28,y+26,26,TEAL,True)
-    return y-86
-
-
-def middle(pdf, x, y):
-    y = section(pdf, x, y, "Held-out results", TEAL)
-    y = official_chart(pdf, x, y)
-    text(pdf, "+9.03 percentage points", x, y, 41, TEAL, True)
-    y = paragraph(pdf, "299 questions. Paired 95% CI [4.01, 14.05]. Temporal reasoning doubled from "
-                  "12/57 to 24/57. The reply-aware variant reached 107/299 with annotation.",
-                  x, y-21, COLUMN, 25, 34)
-    y -= 45
-    y = section(pdf, x, y, "Backfill diagnostic")
-    text(pdf, "34/88 to 35/88", x, y-6, 48, INK, True)
-    y -= 45
-    text(pdf, "Paired 95% CI for C vs. A (percentage points)", x, y-11, 22, MUTED)
-    y = interval_graph(pdf, x, y-28)
-    y = paragraph(pdf, "Search E5 ranks 11-100 and replace at most one result in slots 6-10. "
-                  "Seventeen of 88 primary development contexts changed. The interval includes zero.",
+def middle(pdf, x, y, formal, healthcare, dev):
+    held_out = formal["official_automated_judge"]
+    y = section(pdf, x, y, "Formal results", TEAL)
+    y = official_chart(pdf, x, y, held_out)
+    text(pdf, f"{held_out['delta_pp']:+.2f} percentage points", x, y, 41, TEAL, True)
+    y = paragraph(pdf, f"Automated judge. Paired 95% CI {interval_text(formal['paired_95_ci_pp'])}. "
+                  f"Temporal {paired_text(formal['automated_by_type']['temporal'])}. "
+                  f"Abstention {paired_text(formal['automated_by_type']['abstention'])}.",
+                  x, y-21, COLUMN, 24, 33)
+    y -= 38
+    y = section(pdf, x, y, "Separate Healthcare validation")
+    cross = healthcare["official_automated_judge"]
+    y = paragraph(pdf, f"<b>{paired_text(cross)}</b> on the same automated judge "
+                  f"({cross['delta_pp']:+.2f} points). Paired 95% CI "
+                  f"{interval_text(healthcare['paired_95_ci_pp'])} includes zero. "
+                  f"Temporal {paired_text(healthcare['automated_by_type']['temporal'])}. "
+                  f"Abstention {paired_text(healthcare['automated_by_type']['abstention'])}.",
                   x, y, COLUMN, 24, 33)
-    y -= 29
-    text(pdf, "Evidence review", x, y, 32, INK, True)
-    return paragraph(pdf, "AI review covered all 61 formal E5 grading disagreements and 8 sampled agreements. "
-                     "It confirmed 24 substantive gains and 8 regressions. Nine questions have an unresolved answer.",
-                     x, y-20, COLUMN, 24, 33)
+    y -= 38
+    y = section(pdf, x, y, "Calendar check and backfill")
+    y = paragraph(pdf, f"Single-date matches where both answers parsed. Formal: <b>{paired_text(formal['date_paired'])}</b>. "
+                  f"Healthcare: <b>{paired_text(healthcare['date_paired'])}</b>.", x, y, COLUMN, 24, 33)
+    y -= 17
+    return paragraph(pdf, f"Single-message backfill moved from {dev['A_correct']}/{dev['n']} to "
+                     f"{dev['C_correct']}/{dev['n']} on the primary development set. Paired 95% CI "
+                     f"{interval_text(dev['paired_bootstrap_95_pp'])} percentage points.",
+                     x, y, COLUMN, 24, 33)
 
 
 def case_card(pdf, x, y, label, identifier, body, footer, tone, fill):
@@ -191,12 +195,13 @@ def right(pdf, x, y):
                   "It recovered evidence in some cases and displaced essential evidence in another.",
                   x, y-23, COLUMN, 27, 36)
     y -= 26
-    return paragraph(pdf, "The evaluation covers two synthetic domains and uses one quantized model for automated judging.",
+    return paragraph(pdf, "Codex AI reviewed 69 formal questions. Nine remain unresolved. The formal scores use the original automated judge.",
                      x, y, COLUMN, 24, 32, MUTED)
 
 
 def render(path):
-    pdf=Canvas(str(path), pagesize=PAPER, pageCompression=1)
+    formal, healthcare, dev = read_results()
+    pdf=Canvas(str(path), pagesize=PAPER, pageCompression=1, invariant=1)
     pdf.setTitle("Evidence Selection and Date Grounding in Multi-Party Conversation Memory")
     pdf.setSubject("AIAA 4051 Project 12 poster")
     rect(pdf,0,0,W,H,CANVAS_BG)
@@ -210,7 +215,8 @@ def render(path):
     text(pdf,"GroupMemBench  /  Finance and Technology  /  60,000 messages  /  128 development and 299 held-out questions",
          EDGE,H-243,32,PALE)
     body=H-375
-    ends=[fn(pdf,EDGE+i*(COLUMN+GAP),body) for i,fn in enumerate((left,middle,right))]
+    ends = [left(pdf, EDGE, body), middle(pdf, EDGE + COLUMN + GAP, body, formal, healthcare, dev),
+            right(pdf, EDGE + 2 * (COLUMN + GAP), body)]
     assert min(ends)>105, ends
     rule(pdf,EDGE,98,W-2*EDGE)
     paragraph(pdf,"Yang et al., GroupMemBench (2026)  /  Wang et al., E5 (2022)  /  Project 12 frozen results and evidence audit",

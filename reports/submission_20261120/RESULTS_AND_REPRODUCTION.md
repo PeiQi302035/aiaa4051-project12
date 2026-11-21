@@ -2,6 +2,37 @@
 
 After fetching the pinned GroupMemBench snapshot and installing the Python dependencies, run `.venv/bin/python reports/submission_20261120/verify_saved_results.py` from the repository root. This reads saved files and checks the frozen inputs, original scores, matched backfill cases and paired intervals. [Verified counts](verified_counts.json) · [Setup](../../README.md#set-up-the-project)
 
+## Rebuild the saved results and deterministic date check
+
+From the project root with the pinned upstream and Python dependencies present:
+
+```bash
+PYTHONPATH=src .venv/bin/python -B -m unittest discover -s tests -q
+.venv/bin/python -B scripts/verify_date_answers.py --output-dir results/date_verification_replay
+```
+
+The second command runs the original saved-result verifier, rechecks 299 paired question IDs and 598 answer request hashes, and reconstructs the paired 95% interval with 50,000 draws at seed 299211. The recorded annotation trace must reconstruct every input by insertion alone. The command creates a fresh output directory.
+
+Calendar eligibility uses the same explicit single-date question and date-only reference for both conditions. Known reference disputes are excluded before comparing the responses. The parser accepts ISO dates, unambiguous year-first or year-last numerical dates, and spelled-out English month formats with a four-digit year. It withholds a grade for partial dates, relative dates without an anchor, date ranges, invalid dates and additional answer text. The comparable denominator is the intersection of parsed answers, with the per-condition coverage shown separately. [Saved deterministic report](../../results/date_verification_20261121/REPORT.md) · [Every decision](../../results/date_verification_20261121/date_audit.jsonl) · [Summary](../../results/date_verification_20261121/summary.json)
+
+All 32 tests passed. They cover month and year rollover, inclusive weekday resolution, embedded absolute dates, URL handling, timestamp failures, multiple relative expressions, immutable message order and the exclusion of references from retrieval and generation input. The frozen annotator requires the official timestamp header. An invalid calendar prefix raises when a relative date needs resolution. The code uses the date prefix and does not validate the time or timezone suffix. It leaves plain absolute dates and URLs unchanged, and can repeat a parenthetical date if already-annotated text is fed back through it. The production runs annotate only the raw context once. [Annotation tests](../../tests/test_date_annotation_pipeline.py) · [Calendar verifier tests](../../tests/test_date_verification.py)
+
+## Healthcare comparison protocol
+
+The pinned domain has 130 questions and 30,000 time-stamped messages. The preflight found no Healthcare question IDs in the archived development and design manifests it checked. The full domain list, model, prompt, decoder, date rule and bootstrap design were frozen before inference. Data for both conditions is retrieved once from the same E5 index and uses the original automated judge. [Preflight evidence](../../results/healthcare_date_validation_20261121/preflight.json) · [Frozen question list](../../results/healthcare_date_validation_20261121/selection_uids.json) · [Run manifest](../../results/healthcare_date_validation_20261121/run_manifest.json)
+
+These commands reproduce the run protocol. For a repeat, replace the directory with a new path. The original local MLX serving configuration and weight checks must pass before inference. To rebuild the Healthcare analysis from the archived answers alone, run only the final command, with a fresh `--output-dir`. [Local model setup](../../docs/MODELS_AND_ENVIRONMENT.md)
+
+```bash
+python3 scripts/manage_mlx_server.py status
+.venv/bin/python -B scripts/run_healthcare_date_validation.py preflight --run-dir results/healthcare_date_validation_20261121
+.venv/bin/python -B scripts/run_healthcare_date_validation.py prepare --run-dir results/healthcare_date_validation_20261121
+.venv/bin/python -B scripts/run_healthcare_date_validation.py qa --run-dir results/healthcare_date_validation_20261121
+.venv/bin/python -B scripts/verify_date_answers.py --run-dir results/healthcare_date_validation_20261121 --output-dir results/healthcare_date_validation_20261121/date_verification
+```
+
+The completed comparison scored **40/130 → 50/130** under the original judge (+7.69 percentage points, paired 95% CI [−0.77, +16.15]). The interval includes zero. Temporal accuracy moved from 8/37 to 16/37 and abstention moved from 12/19 to 10/19. The calendar-only paired result was **9/31 → 16/31**, where both dates parsed. The QA stage took 43 minutes 13 seconds. It kept two answer generations that reached the output budget among the 260 saved predictions. [Per-type results and date check](../../results/healthcare_date_validation_20261121/date_verification/REPORT.md) · [QA resource measurements](../../results/healthcare_date_validation_20261121/qa_resources.json)
+
 ## Main findings
 
 - **Development baselines.** With the same 128 questions and Top 10 budget, BM25 scored 41/128, E5 44/128 and full metadata reranking 41/128. The reranking results include all six categories and the matching content-fusion control. [Baseline summary](../../results/dev128_20261116/analysis/baseline_summary.json) · [Controlled reranking results](../../results/soft_rerank_20261118/analysis/summary.json)
@@ -31,3 +62,12 @@ Search each question ID in the paired predictions, then search for the message I
 | Costs | [Held-out resource report](../../results/final_eval299_20261119_210500/report.md) · [Development reranker measurements](../../results/soft_rerank_20261118/analysis/resource_accuracy_table.csv) · [Backfill QA measurements](../../results/dev128_conditional_backfill_20261120_153145/qa_run.json) |
 
 Use a fresh run directory for new inference. The figures in the report and demo come from the archived outputs.
+
+Use an environment with ReportLab to rebuild the English report, SVG and poster:
+
+```bash
+python reports/submission_20261120/render_report.py
+python reports/submission_20261120/render_poster.py
+```
+
+Append `--check` to the report command for its page-fit check. The offline demo guide gives the HTML and backup PDF replay commands. [Demo build and browser checks](../defense_20261120/README.md)

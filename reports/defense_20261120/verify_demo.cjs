@@ -7,6 +7,9 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require(process.env.P12_PLAYWRIGHT || "playwright");
 const chromePath = process.env.P12_CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const folder = __dirname;
+const rootFolder = path.resolve(folder,"../..");
+const crossPath = path.join(rootFolder,"results","healthcare_date_validation_20261121","date_verification","summary.json");
+const crossArchive = fs.existsSync(crossPath) ? JSON.parse(fs.readFileSync(crossPath,"utf8")) : null;
 
 async function printDeck(page) {
   await page.evaluate(() => {
@@ -19,7 +22,7 @@ async function printDeck(page) {
       const slide = document.createElement("div");
       slide.className = "print-card";
       const footer = document.createElement("div");
-      footer.textContent = "AIAA4051 NLP  /  PROJECT 12　·　" + name + "　·　" + (root.children.length + 1) + " / 7";
+      footer.textContent = "AIAA4051 NLP  /  PROJECT 12　·　" + name + "　·　" + (root.children.length + 1);
       footer.className = "print-footer";
       slide.append(chapter,footer);
       root.append(slide);
@@ -38,6 +41,9 @@ async function printDeck(page) {
     });
     drawDimension("overall");
     add("results","Held-out results");
+    add("validation","Date check and Healthcare", chapter => {
+      chapter.querySelector("#date-check-case").open = true;
+    });
     for (let i = 0; i < data.cases.length; i++) {
       showCase(i);
       const item = data.cases[i];
@@ -65,6 +71,9 @@ async function printDeck(page) {
       });
     }
     add("conclusion","Conclusion");
+    for (const footer of root.querySelectorAll(".print-footer")) {
+      footer.textContent += " / " + root.children.length;
+    }
     document.body.replaceChildren(root);
   });
   await page.emulateMedia({media:"print"});
@@ -161,6 +170,29 @@ async function run() {
     await page.locator('[data-dimension="overall"]').click();
     await counts("84/299","111/299");
     await page.keyboard.press("PageDown");
+    await chapter("validation");
+    await includes("#calendar-score","23/63 → 36/63");
+    await includes("#calendar-coverage","94/299");
+    await page.locator("#date-check-case summary").click();
+    await includes("#calendar-example","Reference 2025-07-29 · Raw 2025-07-27 · Annotated 2025-07-29");
+    await page.locator("#date-dispute summary").click();
+    await includes("#calendar-dispute","verdicts withheld");
+    await includes("#calendar-dispute","Msg_19477");
+    if (crossArchive) {
+      assert.equal(await page.locator("#healthcare-panel").isVisible(),true);
+      const scopes = [crossArchive.official_automated_judge,
+        crossArchive.automated_by_type.temporal, crossArchive.automated_by_type.abstention];
+      for (const [index, stats] of scopes.entries()) {
+        const cells = page.locator("#healthcare-rows tr").nth(index).locator("td");
+        assert.deepEqual(await cells.allTextContents(), [stats.raw + "/" + stats.n, stats.annotation + "/" + stats.n]);
+      }
+      await includes("#healthcare-interval",crossArchive.annotation.questions_with_insertions + "/" + scopes[0].n);
+      await includes("#healthcare-calendar",crossArchive.date_paired.n + "/" + crossArchive.eligible);
+    } else {
+      assert.equal(await page.locator("#healthcare-panel").isVisible(),false);
+    }
+    await screenshot("html-validation");
+    await page.keyboard.press("ArrowRight");
     await chapter("cases");
     for (const [i, uid, id, slot, rank, quote, raw, revised] of [
       [0,"Finance/multi_hop/multi_hop_1","Msg_3651",8,26,"Reporting can validate fit against the same standard before July 18","2025-07-27","2025-07-18"],
@@ -201,14 +233,16 @@ async function run() {
     await chapter("results");
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
-    await page.locator('[data-chapter="3"]').click();
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    for (const index of [3,4]) {
+      await page.locator('[data-chapter="'+index+'"]').click();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    }
     await page.setViewportSize({width:1280,height:720});
     assert.deepEqual(errors,[]);
     assert.deepEqual(requests,[url]);
     if (process.argv.includes("--pdf")) await printDeck(page);
     console.log(JSON.stringify({chrome:browser.version(),offline:true,files_copied:1,remote_requests:0,
-      chapters:5,result_views:9,insert_cases:3,viewports:["1280×720","390×844"],
+      chapters:6,result_views:9,insert_cases:3,calendar_examples:2,healthcare_table:!!crossArchive,viewports:["1280×720","390×844"],
       keyboard:"p, Escape, ArrowLeft, ArrowRight, PageDown, Home, End",
       checked:"date views and original answers, message expansion and overflow, subgroup totals, original source IDs and ranks, reference intervals",
       errors},null,2));
