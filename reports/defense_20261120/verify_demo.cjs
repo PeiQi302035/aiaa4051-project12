@@ -24,24 +24,24 @@ async function printDeck(page) {
       slide.append(chapter,footer);
       root.append(slide);
     }
-    add("problem","问题");
+    add("problem","Problem");
     showDate("annotated");
-    add("method","方法", chapter => {
+    add("method","Method", chapter => {
       const before = document.createElement("p");
       before.className = "print-fragment";
       const dateHeading = chapter.querySelector("#date-exp");
-      before.textContent = "原消息　by Tuesday EOD";
+      before.textContent = "Original: by Tuesday EOD";
       dateHeading.before(before);
       chapter.querySelector("#date-answer-raw").open = true;
       chapter.querySelector("#date-answer-annotated").open = true;
       chapter.querySelector("#date-body").closest("details").remove();
     });
     drawDimension("overall");
-    add("results","正式结果");
+    add("results","Held-out results");
     for (let i = 0; i < data.cases.length; i++) {
       showCase(i);
       const item = data.cases[i];
-      add("cases","开发诊断", chapter => {
+      add("cases","Development diagnostic", chapter => {
         chapter.querySelector(".title").textContent = item.title;
         chapter.querySelector(".case-head h2").remove();
         chapter.querySelector(".case-head .uid").className = "uid print-fragment";
@@ -53,10 +53,10 @@ async function printDeck(page) {
             const point = document.createElement("div");
             point.className="print-fragment";
             const relevant = {
-              Msg_3651:item.quote, Msg_13857:"政策冻结日期", Msg_25711:"客户披露验证", Msg_13355:"数据提供商风险",
+              Msg_3651:item.quote, Msg_13857:"Policy freeze date", Msg_25711:"Customer disclosure validation", Msg_13355:"Data provider risk",
               Msg_1926:"Duplicate-delivery idempotency … first pass … After that, reordered replay",
-              Msg_2324:"duplicate first, reordered second … still a guess", Msg_4094:"edit/delete 冲突规则，未给顺序",
-              Msg_9071:"pilot flow 的备选", Msg_485:"AML reason-code 事项", Msg_19653:item.quote
+              Msg_2324:"duplicate first, reordered second … still a guess", Msg_4094:"Edit/delete conflict rule without the playback order",
+              Msg_9071:"Competing pilot-flow suggestion", Msg_485:"AML reason-code task", Msg_19653:item.quote
             }[id];
             point.textContent = detail.querySelector("summary").textContent + " / " + relevant;
             detail.replaceWith(point);
@@ -64,7 +64,7 @@ async function printDeck(page) {
         }
       });
     }
-    add("conclusion","结论");
+    add("conclusion","Conclusion");
     document.body.replaceChildren(root);
   });
   await page.emulateMedia({media:"print"});
@@ -112,7 +112,7 @@ async function run() {
     await page.keyboard.press("ArrowRight");
     await chapter("method");
     await text("#timestamp","2025-07-27 18:14:07");
-    await text("#absolute","原文未写");
+    await text("#absolute","Not explicit");
     await text("#date-exp mark","by Tuesday");
     await page.locator('[data-date="annotated"]').click();
     await text("#absolute","2025-07-29");
@@ -131,17 +131,17 @@ async function run() {
     await text("#date-out-annotated","2025-07-29");
     await screenshot("html-2");
     await page.locator('[data-date="raw"]').click();
-    await text("#absolute","原文未写");
+    await text("#absolute","Not explicit");
     await page.keyboard.press("ArrowRight");
     await chapter("results");
     const counts = async (a,b)=>{await text("#count-a",a);await text("#count-b",b);};
     await counts("84/299","111/299");
-    await text("#delta","+9.03 个百分点");
+    await text("#delta","+9.03 percentage points");
     await includes("#ci","[+4.01, +14.05]");
-    for (const label of ["67两组都对","171两组都错","17仅原文对","44仅标注对"]) await includes("#cells",label);
-    await includes("#audit-summary","Codex AI 证据复核");
-    await includes("#audit-summary","全部 61 道自动分歧题");
-    await includes("#audit-summary","确认 24 道");
+    for (const label of ["67Both correct","171Both wrong","17Raw only","44Annotated only"]) await includes("#cells",label);
+    await includes("#audit-summary","Codex AI evidence review");
+    await includes("#audit-summary","all 61 grading disagreements");
+    await includes("#audit-summary","Confirmed 24 of 44");
     await screenshot("html-3");
     await page.locator('[data-dimension="domain"]').click();
     for (const [key,a,b] of [["Finance","47/149","64/149"],["Technology","37/150","47/150"]]) {
@@ -169,10 +169,10 @@ async function run() {
     ]) {
       await page.locator(`[data-case="${i}"]`).click();
       await includes("#case-card .uid",uid);
-      await includes('[aria-label="A 组真实回答"]',raw);
-      await includes('[aria-label="C 组真实回答"]',revised);
-      await page.getByText(`${id} · 入模 #${slot} · E5 原排 #${rank}`,{exact:true}).click();
-      const message = page.getByRole("region",{name:id+" 原文",exact:true});
+      await includes('[aria-label="A recorded answer"]',raw);
+      await includes('[aria-label="C recorded answer"]',revised);
+      await page.getByText(`${id} · Context rank #${slot} · Original E5 rank #${rank}`,{exact:true}).click();
+      const message = page.getByRole("region",{name:id+" message",exact:true});
       assert.equal(await message.count(),1);
       assert.equal(await message.isVisible(),true);
       assert.ok((await message.textContent()).includes(quote));

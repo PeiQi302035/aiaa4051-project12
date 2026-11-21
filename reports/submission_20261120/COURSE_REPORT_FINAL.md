@@ -1,180 +1,164 @@
-# 多人多群组对话记忆中的日期绑定与证据选择
+# Evidence Selection and Date Grounding in Multi-Party Conversation Memory
 
-AIAA 4051 NLP · 第 12 题 · 课程交付修订版 · 2026 年 11 月 20 日
+AIAA 4051 NLP · Project 12 · Group report · 21 November 2026
 
-## 摘要
+## Abstract
 
-多人协作聊天中的任务期限常以“今天”或“周五”表达。回答者既要找到正确的项目、角色和动作，也要以对应消息的时间戳解释日期。我们在 GroupMemBench 的 Finance 和 Technology 领域复现了 BM25 与 E5 检索，并评估角色、群组、阶段重排，选择性父回复，以及检索后的程序日期标注。128 道开发题上，BM25 和 E5 分别答对 41 和 44 题，完整结构软重排答对 41 题。299 道留出题中，E5 加日期标注从 84/299（28.09%）升至 111/299（37.12%），为四组最高分。父回复与日期证据优先的检索也因标注从 81/299 升至 107/299。逐题复核显示，标注能直接修复发帖日与截止日混淆，但仍依赖模型选对事件和指令。父回复能补全条件，同时受 10 条上下文预算约束，会替换已有证据。冻结单条补位在未参与其开发的 88 题上从 34 道升至 35 道，配对 95% 区间跨零，且有一例挤掉必要证据。我们采用 E5＋程序日期标注作为最终方案。
+Answering a question about a long group conversation requires finding the relevant speaker, channel and action, then interpreting the evidence in its original context. We reproduced BM25 and dense E5 retrieval on GroupMemBench and tested a reranker that uses speaker, group, phase and responsibility cues during selection. On 128 development questions, the reranker scored 41/128, compared with 41/128 for BM25 and 44/128 for E5. A separate comparison kept the same ten E5 messages in the same order and appended absolute dates to relative expressions. On 299 held-out questions, the automated score rose from 84/299 (28.09%) to 111/299 (37.12%), a gain of 9.03 percentage points (paired 95% CI [4.01, 14.05]). Evidence review identified date-grounding improvements and failures caused by selecting the wrong event. We recommend E5 with deterministic date annotation for the evaluated setting.
 
-## 1 问题与动机
+## 1. Motivation and research questions
 
-设输入为提问者、问题和本领域的历史消息，输出为根据消息生成的答案。有效证据通常要匹配被问及的人、群组和阶段，来自仍然有效的指令，并给出所问动作的日期。例如，项目负责人要求 IT 当天发布快照，而另一条消息说周五由 SRE 完成签核。两条都可能与“截止日期”高度相关，回答时却需要保留各自的角色与动作。
+A retrieval-based memory system takes a question, its asking-user ID and the historical messages from one domain. It returns a short answer or abstains when the evidence is insufficient. In group chat, two messages can mention the same milestone while assigning it to different teams or setting different dates for the request, delivery and approval. An accurate answer needs both the right evidence and the right interpretation of it.
 
-我们分别检验两个问题。
+- Can speaker, group, phase and reply information help select evidence under a fixed ten-message budget?
+- With retrieval held fixed, can resolving relative date expressions before generation help the model use the selected evidence?
 
-- 在固定 10 条消息的预算下，利用人物、群组、阶段和回复结构，能否选到对问题更有用的历史消息？
-- 当 10 条消息及顺序保持一致时，用程序换算其中的相对日期，能否减少回答模型的日历错误？
+The first question tests a change to memory selection. The second tests a change to the representation of selected memories. We evaluate each with a matched comparison.
 
-第一个对照检验证据选择，第二个对照检验模型能否利用已选证据。两者分开控制，才能判断分数变化来自哪一步。
+## 2. Related work
 
-## 2 相关工作与项目定位
-
-GroupMemBench 用带回复关系和角色条件的多群组模拟聊天评估长期记忆，覆盖多跳、知识更新、时间推理、隐含用户指代、术语歧义和拒答。EverMemBench 同样面向跨群组、长期协作场景，强调交错话题与随时间变化的决策，作为相关基准讨论。BM25 提供词项匹配基线，E5 提供基于稠密向量的内容检索基线。本项目保留统一的本地回答模型，在这两类内容检索之上考察结构选择与日期表示。 [GroupMemBench 论文](https://arxiv.org/abs/2605.14498) · [EverMemBench 论文](https://arxiv.org/abs/2602.01313) · [E5 论文](https://arxiv.org/abs/2212.03533)
+GroupMemBench models multi-channel conversations with participant roles, reply relationships and questions spanning six reasoning categories [1]. EverMemBench studies long-horizon memory in interleaved, collaborative conversations [2]. We use GroupMemBench as our primary benchmark. BM25 provides a lexical baseline and E5 provides a dense retrieval baseline [3]. Our experiments distinguish whether evidence entered the model context from whether the model used it to answer the question.
 
 <!-- pagebreak -->
 
-## 3 数据、方法与评测协议
+## 3. Data, methods and evaluation
 
-| 领域 | 共享历史消息 | 开发题 | 最终留出题 |
+| Domain | Historical messages | Development | Held out |
 | --- | ---: | ---: | ---: |
 | Finance | 30,000 | 65 | 149 |
 | Technology | 30,000 | 63 | 150 |
-| 合计 | 60,000 | 128 | 299 |
+| Total | 60,000 | 128 | 299 |
 
-按领域与六个题型分层，使用种子 42 将 427 个问题分为项目自设的开发集与留出集。两套问题互斥，共享固定历史语料。32 题是 128 道开发题中的分层子集。正式评测前冻结四组实现、配置和问题 ID，并重建核对 32 题的 128 份有序输入。参考答案在判分阶段使用。 [数据划分](../../data/splits/split_ids.json) · [最终运行清单](../../results/final_eval299_20261119_210500/run_manifest.json)
+We split 427 questions by domain and category with seed 42. Development and held-out question IDs are disjoint and use the same historical message collections. The 32-question pilot came from the development split. We froze the four formal conditions and checked 128 ordered inputs from the pilot before running the held-out set. [Split IDs](../../data/splits/split_ids.json) · [Run manifest](../../results/final_eval299_20261119_210500/run_manifest.json)
 
-### 3.1 两种内容检索基线
+### 3.1 Content-based baselines
 
-BM25 用官方分词器按消息正文匹配问题。E5-small-v2 分别用 `query:` 和 `passage:` 前缀编码查询与正文，最多 512 tokens，经掩码均值池化和 L2 归一化后，按余弦相似度排序。每个领域各建一次索引，检索全量 30,000 条消息。选中消息后，以统一格式附上作者、角色、群组、阶段、时间戳、消息 ID 和有记录的回复 ID。 [官方代码](https://github.com/UCSB-NLP-Chang/GroupMemBench/tree/461f00c3e8a1a4a3a2ed5814b729014502c4702f) · [E5 模型卡](https://huggingface.co/intfloat/e5-small-v2)
+BM25 uses the official tokenizer and searches message text. The dense baseline uses E5-small-v2 with query and passage prefixes, a 512-token limit, masked mean pooling, L2 normalization and cosine similarity. Each condition returns ten messages. The shared formatter adds speaker, role, channel, phase, timestamp, message ID and reply ID where available. [Pinned GroupMemBench code](https://github.com/UCSB-NLP-Chang/GroupMemBench/tree/461f00c3e8a1a4a3a2ed5814b729014502c4702f)
 
-### 3.2 结构感知检索对照
+### 3.2 Speaker- and group-aware memory selection
 
-软重排融合 BM25 与 E5 的候选，保持 100 条候选和 10 条输出。在内容融合分上加入角色、群组、阶段及职责线索，配合重复惩罚。人物消融一并去掉说话者与职责分，群组消融保留阶段分，另有同时去掉群组与阶段的条件。
+We represent a message with its speaker, group, timestamp, reply target and content, together with its project phase. We fuse BM25 and E5 rankings using reciprocal rank fusion to form 100 candidates. Soft reranking adds weighted matches for group (0.10), phase (0.25), speaker (0.15) and responsibility (0.15) to the normalized fusion score, with a 0.10 redundancy penalty. The content-fusion control keeps the penalty and sets the metadata weights to zero. We remove person features, group features, and group plus phase features in separate ablations. These features affect which memories reach the model. [Configuration](../../configs/soft_rerank_v1.json) · [Implementation](../../src/group_memory/soft_rerank.py)
 
-父回复方案从 E5 的 100 条候选出发，保护前 5 条，允许最多替换 2 个尾位。只有通过依赖筛选的父消息能被加入，入选父消息需保留关联子消息。低位锚点重点检查同群、同阶段和子消息是否缺失具体条件。父消息的余弦分加 0.03。对问题明确指出阶段并问日期的情况，再在同阶段且同句段匹配动作、对象和日期证据时优先选择，可保留相互竞争的日期。这个方案实际改变送入模型的消息。 [结构软重排配置](../../configs/soft_rerank_v1.json) · [父回复与日期证据配置](../../configs/reply_phase_action_date.json)
+A second variant starts from E5 Top 100, protects the first five results and uses up to two later slots for selected reply parents or matching date evidence. A parent must pass a dependency check and its child stays in context. For questions with an explicit phase and a date target, the selector favors evidence that also matches the action and object. [Reply and date configuration](../../configs/reply_phase_action_date.json)
 
-### 3.3 最终方案的程序日期标注
+### 3.3 Date annotation and shared QA protocol
 
-E5 选出 10 条消息后，逐条以原消息时间戳的日历日为锚点。匹配 `today`、`tomorrow`、`by + 星期`，分别取当天、次日、当日或之后最近的该星期，把 ISO 日期附在原短语后。例如 2025-07-27 发出的 `by Tuesday EOD` 变为 `by Tuesday (2025-07-29) EOD`。该过程保持消息 ID、顺序、元数据和原文，跳过 URL 与未匹配的写法。 [日期标注实现](../../scripts/prepare_date_annotation_qa.py)
+After retrieval, a deterministic rule resolves “today,” “tomorrow” and “by + weekday” using each message's calendar date. For a Sunday 27 July message, “by Tuesday” becomes “by Tuesday (2025-07-29).” The original expression, IDs and order are preserved. The weekday rule selects the next matching day, inclusive of the message date. [Annotation implementation](../../scripts/prepare_date_annotation_qa.py)
 
-四组均用本机 MLX 运行 4-bit Qwen3-4B 进行回答与判分，沿用原系统提示词、温度 0.2、512／256 token 的回答／判分上限及按题和角色固定的种子。正式评测判分前统一去除答案首末成对尖括号，保留原输出。该设置采用课程允许的本地模型，所报分数对应这一配置。 [冻结配置](../../results/final_eval299_20261119_210500/baseline_config.json)
-
-<!-- pagebreak -->
-
-## 4 开发集实验与误差分布
-
-| 题型 | 题数 | BM25 判对 | E5 判对 |
-| --- | ---: | ---: | ---: |
-| 时间推理 | 25 | 5 | 3 |
-| 术语歧义 | 27 | 0 | 2 |
-| 多跳 | 26 | 11 | 14 |
-| 知识更新 | 21 | 7 | 9 |
-| 信息不足时拒答 | 17 | 10 | 9 |
-| 隐含用户指代 | 12 | 8 | 7 |
-| 合计 | 128 | 41（32.03%） | 44（34.38%） |
-
-两组均错 72 题。在全部 171 条自动判错的题目×方法记录中，按可观察表现分类如下。另对 54 道题的 96 条错例回看原文，区分证据未选中、取回后选错人物或群组、误用旧决策、未换算相对日期和裁判争议。这批错例是诊断样本，根因分布只描述已复核案例。 [开发基线及错题分布](../DEV128_BASELINES.md)
-
-| 自动判错的表现 | BM25 | E5 |
-| --- | ---: | ---: |
-| 日期答案不匹配 | 28 | 34 |
-| 有参考答案却拒答 | 13 | 2 |
-| 无答案题被判错 | 7 | 8 |
-| 其他不匹配，多为职责、范围或条件 | 39 | 39 |
-| 回答截断 | 0 | 1 |
-
-### 4.1 结构信息的效果
-
-在同 128 道题上，内容融合控制、完整软重排、去人物、去群组、去群组和阶段分别为 41、41、41、40、41 题。完整软重排相对融合各有 4 题改善与退步。之后的父回复依赖筛选在 128 题中改变了相对 E5 的 86 份上下文。在固定 32 题上，旧父回复 9/32，允许合格低位锚点的父回复 11/32，加上同阶段同动作日期证据优先后 12/32。 [软重排与消融](../SOFT_RERANK_DEV128.md) · [父回复 32 题诊断](../../results/reply_dependent_tail_20261119_164104/status.md) · [日期证据优先对照](../../results/reply_phase_action_date_20261119_173607/QA32_REPORT.md)
-
-### 4.2 回答侧日期实验
-
-四道典型开发题的提示词实验要求模型列 ID、换算日期、解释冲突。它修复了证据包日期，但让原本有直接证据的快照题退步，还引入两次答案截断。改由程序标注后，日期规则组在这个小样本里从 1/4 到 2/4，保住了快照题。冻结配置题的 7/28 与 8/01 冲突仍存在。 [提示词对照](../../results/phase_date_answer_prompt_20261119_181110/report.md) · [四题程序标注对照](../../results/phase_date_inline_20261119_191000/report.md)
-
-| 固定 32 题的检索 | 原文 | 加程序日期标注 | 加标注的判分变化 |
-| --- | ---: | ---: | --- |
-| E5 | 10/32 | 11/32 | 4 转对，3 转错 |
-| 父回复＋日期规则 | 12/32 | 13/32 | 3 转对，2 转错 |
-
-继而在这四组已存答案上统一去外层尖括号，只重判受影响的 57 条。两标注组都把一条正确日期由错转对，同时把同义的 Booking flow 由对转错，总分均维持。正式评测沿用该规则，并区分原始自动分和证据复核。 [开发集 2×2 对照](../../results/phase_date_inline_qa32_20261119_201750/report.md) · [格式重判记录](../../results/qa32_outer_bracket_judge_20261119_205145/report.md)
+Comparisons share local 4-bit Qwen3-4B for answering and judging, the upstream prompts and parsing protocol, temperature 0.2, fixed per-question and per-role seeds, and 512/256 output-token budgets. The frozen formal judge input strips one outer pair of angle brackets and preserves the original output. Gold answers and category labels are kept outside retrieval, with gold answers used by the judge. Qwen and E5 are course-permitted alternatives. [Frozen configuration](../../results/final_eval299_20261119_210500/baseline_config.json)
 
 <!-- pagebreak -->
 
-## 5 最终留出集结果和计算成本
+## 4. Development results and failure analysis
 
-| 299 题自动判分 | 判对 | 准确率 | Finance/149 | Technology/150 |
-| --- | ---: | ---: | ---: | ---: |
-| E5 原文 | 84 | 28.09% | 47 | 37 |
-| E5＋程序日期标注 | **111** | **37.12%** | **64** | **47** |
-| 父回复＋日期规则 原文 | 81 | 27.09% | 43 | 38 |
-| 父回复＋日期规则＋程序日期标注 | 107 | 35.79% | 60 | 47 |
-
-| 题型 | 题数 | E5 原文 | E5 标注 | 父回复＋日期规则 原文 | 父回复＋日期规则 标注 |
+| Question type | N | BM25 | E5 | Fusion | Full rerank |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 时间推理 | 57 | 12 | 24 | 12 | 24 |
-| 术语歧义 | 61 | 13 | 20 | 11 | 16 |
-| 多跳 | 63 | 19 | 29 | 22 | 28 |
-| 知识更新 | 47 | 7 | 8 | 8 | 6 |
-| 信息不足时拒答 | 40 | 22 | 19 | 17 | 19 |
-| 隐含用户指代 | 31 | 11 | 11 | 11 | 14 |
+| Multi-hop reasoning | 26 | 11 (42.3%) | 14 (53.8%) | 8 (30.8%) | 8 (30.8%) |
+| Knowledge update | 21 | 7 (33.3%) | 9 (42.9%) | 8 (38.1%) | 8 (38.1%) |
+| Temporal reasoning | 25 | 5 (20.0%) | 3 (12.0%) | 6 (24.0%) | 6 (24.0%) |
+| Implicit user reference | 12 | 8 (66.7%) | 7 (58.3%) | 8 (66.7%) | 7 (58.3%) |
+| Term ambiguity | 27 | 0 (0.0%) | 2 (7.4%) | 0 (0.0%) | 1 (3.7%) |
+| Abstention | 17 | 10 (58.8%) | 9 (52.9%) | 11 (64.7%) | 11 (64.7%) |
+| Total correct | 128 | 41 (32.0%) | 44 (34.4%) | 41 (32.0%) | 41 (32.0%) |
 
-同题配对中，E5 加标注 44 题转对、17 题转错，净增 27 题（+9.03 个百分点）。父回复＋日期规则加标注 37 题转对、11 题转错，净增 26 题（+8.70 个百分点）。两组加标注的时间推理均由 12/57 升到 24/57。E5 的拒答题从 22/40 降到 19/40，说明新增日期也可能使模型在材料不足时作出更确定的判断。
+Parentheses show accuracy within each row. Overall accuracy was 32.03% for BM25, fusion and full reranking and 34.38% for E5. The no-person, no-group and no-group/phase ablations scored 41, 40 and 41. Full reranking changed 48 of 128 message sets relative to fusion, with four answers changing in each direction. Against E5 it gained 12 questions and lost 15. [Category results and ablations](../../results/soft_rerank_20261118/analysis/summary.json)
 
-固定标注后，从 E5 换到父回复与日期证据优先检索，14 题转对、18 题转错，净少 4 题。对应双侧精确配对检验 p≈0.60。两条标注对照的 p 值分别约为 0.00073 和 0.00022，描述的是本地裁判的自动结果。最终集未出现开发子集上的父回复领先。 [逐题配对统计与原始分数](../../results/final_eval299_20261119_210500/comparison.json)
+### 4.1 What went wrong
 
-| 条件 | 实际新增回答／判分 | 新增请求耗时 | 逻辑请求耗时 | MLX 峰值 |
-| --- | ---: | ---: | ---: | ---: |
-| E5 原文 | 299／299 | 68.19 分钟 | 68.19 分钟 | 2.817 GiB |
-| E5 标注 | 277／190 | 60.46 分钟 | 69.43 分钟 | 2.817 GiB |
-| 父回复＋日期规则 原文 | 196／116 | 41.05 分钟 | 68.02 分钟 | 2.817 GiB |
-| 父回复＋日期规则 标注 | 192／82 | 38.79 分钟 | 68.01 分钟 | 2.832 GiB |
+The 171 automatically incorrect method-question records were labeled by observable output. For BM25/E5, date mismatches were 28/34, refusals on answerable questions 13/2, incorrect responses on abstention questions 7/8, other mismatches 39/39 and truncations 0/1. A separate, purposive AI evidence review inspected 96 of those errors from 54 questions. Its root-cause counts describe that reviewed subset. [Baseline analysis](../DEV128_BASELINES.md) · [Review counts](../../results/dev128_20261116/analysis/review_summary.json)
 
-程序标注在 E5 的 277 道题中插入 1,394 处日期，无额外模型调用或重建索引。E5 标注的 299 题逻辑输入约增加 2.55%（含回答和判分）。表中逻辑耗时把复用请求按其首次实测计入，新增耗时反映本次实际工作量。四组合计实际生成 964 条、判分 687 次，复用回答 232 次和判分 509 次。整个问答与判分流程耗时 3 小时 28 分 35 秒，协调进程峰值 RSS 为 178.6 MiB。共享检索和预检 12.56 秒、峰值 RSS 1.22 GiB。表中的 MLX 峰值衡量模型内存分配。 [最终实验与资源记录](../../results/final_eval299_20261119_210500/report.md)
+| Evidence-review category | BM25 | E5 |
+| --- | ---: | ---: |
+| Verified supporting message absent / suspected evidence gap | 28 / 7 | 1 / 29 |
+| Update or necessary-condition error | 5 | 3 |
+| Speaker, role or event selection error | 3 | 1 |
+| Relative-date error / disputed temporal anchor | 1 / 2 | 0 / 3 |
+| Strict or borderline judge / ambiguous reference | 4 / 2 | 3 / 1 |
+| Unsupported answer on unanswerable question / truncation | 1 / 0 | 1 / 1 |
 
+### 4.2 How structure helped or failed
 
-**日期与动作的区分。** 7 月 27 日发出的 Msg_17526 要采购在周二结束前交供应商包，标注修复了把发帖日当截止日的错误。Msg_17440 同时含 7 月 27 日的请求和 7 月 28 日的交付期限，标注后仍有模型选错所问时间。父回复组补到 Msg_8800 可回答 7 月 15 日，却在另题挤出 Msg_25017 的 7 月 27 日直接指令。 [最终逐题证据复核](../../results/final_eval299_20261119_210500/evidence_audit.md)
-
-<!-- pagebreak -->
-
-## 6 开发诊断与代表案例
-
-### 6.1 日期绑定短提示
-
-固定 E5 Top 10 与程序日期标注，B 只加一条短指令，要求区分所问动作、发帖日、截止日或生效日，并检查替代关系。40 题自动分从 14/40 升到 16/40，时间题两组均为 3/16。AI 逐份复核 80 个答案后，两组各确认 13/40，另有 2 道共同未决。真正转对的两道都属非时间对照，另有两道转错。短提示保持关闭。 [短提示对照](../../results/dev_date_binding_20261120_140848/report.md) · [AI 复核](../../results/dev_date_binding_ai_audit_20261120_145849/paired_summary.md)
-
-### 6.2 冻结条件式单条补位
-
-A 为最终配置，C 复用 E5 Top 100，在原第 11–100 名按动作、对象、文本日期及显式群组或阶段筛选。找不到有明显优势的候选就回退。保留前 5 条，只换一条尾位，预算仍为 10。29 题离线试验中，7 道候选池内缺证据题有 3 道补齐，按同位置补原第 11 名的控制补齐 1 道。冻结后在 dev128 验证，主分析排除曾参与补位开发的 40 道题。
-
-| 补位对照样本 | A 原自动分 | C 原自动分 | C−A（百分点） | 配对 95% 区间 |
-| --- | ---: | ---: | ---: | ---: |
-| 主分析 88 题 | 34/88 | 35/88 | +1.14 | [−3.41, +5.68] |
-| 完整 dev128 | 48/128 | 51/128 | +2.34 | [−2.34, +7.03] |
-| 已参与开发 40 题 | 14/40 | 16/40 | +5.00 | [−5.00, +15.00] |
-
-主分析实际换位 17/88，按题配对 bootstrap 20,000 次。自动分为 3 道仅 C 对、2 道仅 A 对，净增 1。AI 复核确认 3 道转对、1 道转错，另 1 道 Finance multi_hop_39 的 A 遗漏报告时点，裁判仍给通过；C 仍遗漏控制映射所有权，按证据两答均错。五道自动翻转均有归因，未决为 0；全部原分保留。完整 128 题有 26 道换位，154 次实际模型请求，墙钟 15 分 13 秒，模型峰值 2.82 GiB。 [逐题对账](RESULTS_AND_REPRODUCTION.md) · [六类题型及复用](../../results/dev128_conditional_backfill_20261120_153145/paired_summary.md)
-
-### 6.3 三个补位案例
-
-| 开发案例 | 关键消息与答案变化 | 发生在哪一环 |
-| --- | --- | --- |
-| Finance multi_hop_1 | 补入 Msg_3651，Reporting 核验企业标准的截止日从错答 7/27 改为 7/18。 | 检索补回了所问动作的直接期限。 |
-| Technology multi_hop_13 | 移出 Msg_1926，替入 Msg_4094；C 漏答先处理重复、再处理乱序的步骤。 | 排序把跨句顺序证据当作弱尾位并挤出。 |
-| Finance multi_hop_17 | 补入 Msg_19653，明写 feedback schema，C 仍答 pilot flow。 | 回答选择了共有 Msg_9071 的另一项建议。 |
-
-主分析区间跨零，且有一例明确挤出必要证据后答错。C 作为开发诊断暂缓跨域；正式 299 题结果采用冻结的 E5＋程序日期标注。 [26 道换位逐题复核](../../results/dev128_conditional_backfill_20261120_153145/ai_changed_case_review.md)
+- **Group and speaker cues can resolve ambiguity.** Group scoring replaced AML messages with Regulatory Compliance Program evidence including Msg_15937, moving the Finance temporal_31 answer from July 16 to July 17. Speaker and phase cues brought Msg_9070 into context for Technology user_implicit_26, resolving the asker's own gating item.
+- **A higher evidence rank can still lead to the wrong action.** Msg_18926 moved from seventh to third for Finance temporal_34, yet the new answer selected July 25 instead of July 5. In Technology multi_hop_13, fusion and full reranking both dropped Msg_1926, which stated the ordering rule. Their identical context isolates this loss to the shared selection stage.
+- **Reply context competes for slots.** In a fixed 32-question pilot, the original reply method scored 9/32. Allowing eligible lower-ranked children as anchors yielded 11/32, and adding phase/action date selection yielded 12/32. Held-out results test whether that benefit persists. [Reranking cases](../SOFT_RERANK_DEV128.md) · [Reply pilot](../../results/reply_phase_action_date_20261119_173607/QA32_REPORT.md)
 
 <!-- pagebreak -->
 
-## 7 局限
+## 5. Held-out results and computational cost
 
-**结构信息的外推范围。** 结论来自两个领域的模拟企业对话及一套本地模型。实验展示了当前软重排和父回复规则在固定预算下的得失。其他领域、语言、真实企业通信及不同的父回复筛选规则需要另有证据才能判断。父回复与同阶段日期优先在最终集作为一个组合检索因子，组合造成的净差无法拆成各组件的独立贡献。
+| Condition | Correct / 299 | Accuracy | Finance / 149 | Technology / 150 |
+| --- | ---: | ---: | ---: | ---: |
+| E5 raw | 84 | 28.09% | 47 | 37 |
+| E5 + date annotation | **111** | **37.12%** | **64** | **47** |
+| Reply + date selection, raw | 81 | 27.09% | 43 | 38 |
+| Reply + date selection, annotated | 107 | 35.79% | 60 | 47 |
 
-**时间上下文与冲突。** 程序使用消息时间戳的日历日，标注少数显式英文模式。它未推断引用中的叙述时间、时区或工作日历。Technology term_ambiguity_2 中，直接点名 QA/support 的 `Msg_19477` 发于 7 月 28 日 00:00，按 tomorrow 应为 7 月 29 日，与参考日期有冲突。模型也仍可能混用已发生事件、条件性提议与后续里程碑。 [82 道分歧题的日期与证据轨迹](../../results/final_eval299_20261119_210500/evidence_audit.md)
+| Question type | N | E5 raw | E5 annotated | Reply raw | Reply annotated |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Multi-hop reasoning | 63 | 19 (30.2%) | 29 (46.0%) | 22 (34.9%) | 28 (44.4%) |
+| Knowledge update | 47 | 7 (14.9%) | 8 (17.0%) | 8 (17.0%) | 6 (12.8%) |
+| Temporal reasoning | 57 | 12 (21.1%) | 24 (42.1%) | 12 (21.1%) | 24 (42.1%) |
+| Implicit user reference | 31 | 11 (35.5%) | 11 (35.5%) | 11 (35.5%) | 14 (45.2%) |
+| Term ambiguity | 61 | 13 (21.3%) | 20 (32.8%) | 11 (18.0%) | 16 (26.2%) |
+| Abstention | 40 | 22 (55.0%) | 19 (47.5%) | 17 (42.5%) | 19 (47.5%) |
 
-**判分可靠性。** 回答和裁判使用同一量化模型。最终集有 82 道题出现组间自动判分差异，已按原文、角色、动作和日期另行复核。Technology multi_hop_38 的两种措辞都表达“任何混合回复触发继续冻结”，裁判只给其中一种通过。字面去尖括号规则还在一条 XML 样式答案中留下了部分标签文字。所有自动分均保留。分歧题复核无法估计全体人工准确率。 [原始裁判输出与复核](../../results/final_eval299_20261119_210500/verdict_disagreements.json)
+For fixed E5 retrieval, 44 questions improved, 17 regressed, 67 were correct in both conditions and 171 were incorrect in both. The 95% paired bootstrap interval for the 9.03-point gain was [4.01, 14.05] (50,000 question-level replicates, seed 299211). The reply-based condition also gained 26 questions with annotation. At fixed annotation, switching from E5 to reply-based retrieval gained 14 and lost 18. Temporal reasoning improved in both retrieval conditions. E5 abstention accuracy fell from 22/40 to 19/40. [Paired results](../../results/final_eval299_20261119_210500/comparison.json) · [Interval data](../defense_20261120/reliability/paired_stats.json)
 
-**比较边界。** BM25 与初始角色软重排在全部 128 道开发题上比较。短提示与单条补位的结果来自开发题。299 题正式评测仅覆盖已冻结的四个 E5 条件。最终方案依据这份留出集上的相对表现选定，因此对这套最终方案的独立泛化评估仍需要另一批问题。
+| Condition | New answer / judge calls | New request min | Logical request min | MLX peak GiB |
+| --- | ---: | ---: | ---: | ---: |
+| E5 raw | 299 / 299 | 68.19 | 68.19 | 2.817 |
+| E5 annotated | 277 / 190 | 60.46 | 69.43 | 2.817 |
+| Reply raw | 196 / 116 | 41.05 | 68.02 | 2.817 |
+| Reply annotated | 192 / 82 | 38.79 | 68.01 | 2.832 |
 
-## 8 结论
+Annotation inserted 1,394 dates across 277 E5 inputs, adding about 2.55% logical input tokens across answer and judge requests without an additional model or index rebuild. Logical request time includes replayed calls at their original measured cost. The four conditions ran for 3 h 28 min 35 s with 178.6 MiB peak coordinator RSS. Shared retrieval and prechecks took 12.56 s at 1.22 GiB peak RSS. The E5 comparison shows a 9.03-point gain with the same measured peak model allocation and 1.24 additional logical request minutes. [Resource and reuse records](../../results/final_eval299_20261119_210500/report.md)
 
-在固定的多人对话检索任务中，把日期计算交给确定性程序能改善已取回证据的使用，E5 时间推理题答对数由 12/57 到 24/57。最终采用 **E5＋程序日期标注**，在 299 道留出题上保留原自动分 **111/299（37.12%）**。结构检索实验说明，父消息能补足上下文，也会与直接证据竞争有限的检索位置。对这个项目而言，保留 E5 的现有证据集合并降低日期换算负担，是在相同模型与检索预算下观察到收益较稳定的做法。
+<!-- pagebreak -->
 
-## 参考文献与复现材料
+## 6. Evidence trajectories and follow-up diagnostics
 
-- Yang 等，2026。[GroupMemBench: Benchmarking LLM Agent Memory in Multi-Party Conversations](https://arxiv.org/abs/2605.14498)。
-- Hu 等，2026。[Evaluating Long-Horizon Memory for Multi-Party Collaborative Dialogues](https://arxiv.org/abs/2602.01313)。
-- Wang 等，2022。[Text Embeddings by Weakly-Supervised Contrastive Pre-training](https://arxiv.org/abs/2212.03533)。
-- 项目材料。[课程第 12 题说明](../../../AIAA4051_26Fall_Final_Research_Projects.pdf) · [课程报告评分](../../../AIAA4051_Project_Evaluation.pdf) · [最终实验入口](../../scripts/prepare_final_eval299.py) · [最终推理与复用](../../scripts/run_final_eval299.py) · [结果和哈希清单](../../results/final_eval299_20261119_210500/run_manifest.json)。
-- 299 题原答案和自动分。[E5 原文](../../results/final_eval299_20261119_210500/qa_dense.jsonl) · [E5 标注](../../results/final_eval299_20261119_210500/qa_dense_inline.jsonl) · [父回复＋日期规则原文](../../results/final_eval299_20261119_210500/qa_reply_phase_action_date.jsonl) · [父回复＋日期规则标注](../../results/final_eval299_20261119_210500/qa_reply_phase_action_date_inline.jsonl)。
-- 课程交付复核。[逐题对账、配置和执行入口](RESULTS_AND_REPRODUCTION.md) · [三人答辩稿](DEFENSE_SCRIPT.md)。
+### 6.1 Date grounding and judge reliability
+
+**Correct deadline.** Finance temporal_8 asks when Procurement must deliver the vendor pack. Msg_17526 was posted on July 27 and says “by Tuesday EOD.” E5 raw answered July 27, while E5 annotated answered the July 29 deadline. [Formal evidence audit](../../results/final_eval299_20261119_210500/evidence_audit.md)
+
+**Correct calendar date, wrong event.** Technology temporal_14 asks when feedback was requested. Msg_17440 was posted on July 27 and says feedback is due tomorrow. E5 annotated selected July 28, the delivery deadline. The model still needs to identify which event the question asks about.
+
+The AI evidence review examined all 61 formal E5 automatic verdict disagreements and eight sampled agreements (four from each agreement stratum). It confirmed 24 of the 44 automated gains and eight of the 17 regressions as substantive. Nine of the 69 reviewed questions had at least one unresolved answer. For Technology multi_hop_38, both answers expressed the same freeze condition from Msg_20857, but the judge accepted only one. We retain automated scores and report the audit separately. [Audit protocol and counts](../defense_20261120/reliability/CONCLUSION.md)
+
+### 6.2 Conditional single-message backfill
+
+Condition A uses E5 plus date annotation. C searches ranks 11 to 100 for evidence matching the action, object, date and any explicit group or phase. It can replace one of ranks 6 to 10 and falls back when there is no clear candidate. We froze the rule after the pilot and used the 88 development questions outside the 40 used to develop it as the primary diagnostic set.
+
+| Development sample | A correct | C correct | Difference, pp | Paired 95% CI, pp |
+| --- | ---: | ---: | ---: | ---: |
+| Primary set | 34/88 | 35/88 | +1.14 | [-3.41, +5.68] |
+| All development | 48/128 | 51/128 | +2.34 | [-2.34, +7.03] |
+| Previously used for this rule | 14/40 | 16/40 | +5.00 | [-5.00, +15.00] |
+
+- **Evidence recovered.** Finance multi_hop_1 gained Msg_3651, which set the reporting check against the same standard for July 18. C corrected the July 27 answer.
+- **Evidence displaced.** Technology multi_hop_13 lost Msg_1926, the only explicit first-duplicate-then-replay instruction. C omitted the order.
+- **Evidence present but overlooked.** Finance multi_hop_17 gained Msg_19653, which specifies the feedback schema. C still gave the competing pilot-flow suggestion from Msg_9071.
+
+The primary set had 17 changed contexts. The three automated gains and two losses include one apparent loss where both answers missed necessary details under AI review. C remains a development diagnostic. A separate short-prompt test scored 14/40 and 16/40, with temporal accuracy unchanged at 3/16 and AI review confirming 13 correct answers per condition. [Backfill trajectories](RESULTS_AND_REPRODUCTION.md) · [Short-prompt audit](../../results/dev_date_binding_ai_audit_20261120_145849/paired_summary.md)
+
+<!-- pagebreak -->
+
+## 7. Limitations and conclusions
+
+**Retrieval and interpretation.** Metadata can help distinguish similar speakers, teams and phases, but soft matching can also favor generic discussion at the expense of a decisive instruction. Reply selection competes for the same ten-message budget. The held-out reply condition combines reply expansion and date-evidence selection, so its result does not isolate those components. The cases show both better evidence selection and errors after correct evidence entered the context. Group and speaker cues fired on 6 and 19 development questions, respectively, under our candidate matching rules. The purposive evidence review does not estimate an overall reduction in speaker or group errors.
+
+**Date expressions and updates.** Annotation covers a narrow set of explicit English expressions anchored to the message calendar date. It does not model time zones, quoted dates, business calendars or which of two conflicting decisions is authoritative. Msg_19477, posted at midnight on July 28, implies July 29 for “tomorrow,” while the reference gives July 28. The gains refer to the measured intervention and the evaluated corpus.
+
+**Judging and generalization.** The same quantized model answers and grades. The confidence interval measures variation across questions under this automated judge. The AI audit concentrates on disagreements and cannot estimate human-scored accuracy for all 299 questions. The evaluation uses two synthetic GroupMemBench domains. An independent test could use a different domain or EverMemBench. The final configuration was selected using the formal comparison, so independent post-selection generalization remains unmeasured.
+
+**Conclusion.** E5 plus deterministic date annotation was the strongest evaluated configuration at 111/299. The metadata-aware reranker is a controlled negative result. It improved selected speaker and group cases without producing a higher aggregate score under a fixed budget. Date annotation improved the use of existing evidence, while event selection, uncertain references and abstention remain important sources of error.
+
+## 8. Reproducibility
+
+The course repository contains code, configurations, question splits, saved per-question outputs, original judge verdicts and representative trajectories. The setup script retrieves the pinned upstream snapshot. The result verifier reproduces the saved counts without calling a model. [Repository and setup](../../README.md) · [Reproduction and case index](RESULTS_AND_REPRODUCTION.md) · [English demonstration](../defense_20261120/demo/index.html)
+
+## References
+
+- [1] Yang, J., Lai, K.-H., Wang, X., Chang, S., Harari, Y., and Gabrilovich, E. (2026). [GroupMemBench: Benchmarking LLM Agent Memory in Multi-Party Conversations](https://arxiv.org/abs/2605.14498).
+- [2] Hu et al. (2026). [Evaluating Long-Horizon Memory for Multi-Party Collaborative Dialogues](https://arxiv.org/abs/2602.01313).
+- [3] Wang et al. (2022). [Text Embeddings by Weakly-Supervised Contrastive Pre-training](https://arxiv.org/abs/2212.03533).

@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-16T13:36:18.661780+08:00",
+  "reviewer": "Codex assistant evidence review; not independent human annotation",
+  "reviewed_unique_questions": 54,
+  "reviewed_method_errors": 96,
+  "total_automatic_method_errors": 171,
+  "all_errors_have_observable_pattern_label": true,
+  "by_method": {
+    "bm25": {
+      "reviewed_errors": 53,
+      "unreviewed_root_causes": 34,
+      "primary_counts_within_reviewed_sample": {
+        "reference_or_confirmation_ambiguity": 1,
+        "unsupported_answer_on_unanswerable": 1,
+        "retrieval_missing_support": 28,
+        "answer_incomplete": 1,
+        "answer_update_resolution": 4,
+        "answer_relative_date_resolution": 1,
+        "answer_scope_selection": 1,
+        "judge_borderline": 2,
+        "retrieval_support_gap_candidate": 7,
+        "reference_scope_ambiguity": 1,
+        "date_anchor_ambiguity": 2,
+        "judge_false_negative": 2,
+        "answer_speaker_scope": 1,
+        "answer_role_attribution": 1
+      }
+    },
+    "dense": {
+      "reviewed_errors": 43,
+      "unreviewed_root_causes": 41,
+      "primary_counts_within_reviewed_sample": {
+        "judge_false_negative": 3,
+        "unsupported_answer_on_unanswerable": 1,
+        "retrieval_support_gap_candidate": 29,
+        "answer_update_resolution": 2,
+        "answer_budget_truncation": 1,
+        "reference_scope_ambiguity": 1,
+        "date_anchor_ambiguity": 3,
+        "answer_speaker_scope": 1,
+        "retrieval_missing_support": 1,
+        "answer_incomplete": 1
+      }
+    }
+  },
+  "limitations": [
+    "Purposeful cases selected to inspect mechanisms; root-cause proportions cannot be extrapolated to all errors.",
+    "Assistant review is not independent human annotation; medium-confidence cases require teammate adjudication.",
+    "Verified support lists are partial, not exhaustive official supporting-message labels.",
+    "Raw automated verdicts are retained, including disputed ones."
+  ]
+}

@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:">
-<title>日期绑定与证据选择｜AIAA4051 Project 12</title>
+<title>Evidence Selection and Date Grounding | AIAA4051 Project 12</title>
 <style>
-:root{--paper:#f5f4ef;--white:#fff;--ink:#152c27;--muted:#455d55;--green:#095a48;--mint:#dcece1;--line:#b9cbc1;--orange:#863613;--cream:#f5e3d5;--round:17px;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:18px}
+:root{--paper:#f5f4ef;--white:#fff;--ink:#152c27;--muted:#455d55;--green:#095a48;--mint:#dcece1;--line:#b9cbc1;--orange:#863613;--cream:#f5e3d5;--round:17px;font-family:system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:18px}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit}button,summary{cursor:pointer}button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #a34b16;outline-offset:4px}
 [hidden]{display:none!important}button:disabled{opacity:.42;cursor:default}.shell{max-width:1440px;margin:auto;padding-inline:clamp(20px,4vw,64px)}
 .top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:2}.top-row{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px}.brand{font-weight:740;letter-spacing:.08em;font-size:.86rem}.mode{color:#fff;background:transparent;border:1px solid #b3d1c3;border-radius:999px;padding:7px 16px;white-space:nowrap}
 .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-bottom:8px}.nav button{color:#deebe4;background:transparent;border:0;border-bottom:3px solid transparent;padding:7px 4px;text-align:left;font-weight:650;min-width:0}.nav button[aria-current="step"]{color:#fff;border-bottom-color:#b7e7c9}.nav .index{font-variant-numeric:tabular-nums;color:#b7cfbf;margin-right:7px;font-size:.8rem}.nav button:hover,.mode:hover{background:#24443b}
-.chapter{padding-block:clamp(27px,5vh,67px) 32px;scroll-margin-top:130px}.eyebrow{font-weight:750;letter-spacing:.09em;color:var(--green);font-size:.87rem;margin:0 0 8px}.title{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-size:clamp(2.3rem,5.35vw,4.9rem);letter-spacing:-.045em;line-height:1.06;margin:0 0 .32em;font-weight:800;text-wrap:balance}.chapter:not(#problem) .title{font-size:clamp(1.85rem,3.6vw,3.4rem)}h2,h3,p{margin-top:0}h2{font-size:1.25rem;margin-bottom:10px}h3{font-size:1rem;margin-bottom:6px}.lead{font-size:clamp(1rem,1.65vw,1.42rem);line-height:1.55;color:var(--muted);max-width:55em}.uid,.source,code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}.source{font-size:.73rem;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}.source ul{margin-bottom:9px;padding-left:1.3em}code{font-size:.85em}.grid{display:grid;gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chapter{padding-block:clamp(27px,5vh,67px) 32px;scroll-margin-top:130px}.eyebrow{font-weight:750;letter-spacing:.09em;color:var(--green);font-size:.87rem;margin:0 0 8px}.title{font-family:Georgia,serif;font-size:clamp(2.3rem,4.8vw,4.4rem);letter-spacing:-.04em;line-height:1.06;margin:0 0 .32em;font-weight:800;text-wrap:balance}.chapter:not(#problem) .title{font-size:clamp(1.85rem,3.45vw,3.3rem)}h2,h3,p{margin-top:0}h2{font-size:1.25rem;margin-bottom:10px}h3{font-size:1rem;margin-bottom:6px}.lead{font-size:clamp(1rem,1.65vw,1.42rem);line-height:1.55;color:var(--muted);max-width:55em}.uid,.source,code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}.source{font-size:.73rem;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}.source ul{margin-bottom:9px;padding-left:1.3em}code{font-size:.85em}.grid{display:grid;gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .panel{padding:clamp(15px,2vw,28px);border:1px solid var(--line);border-radius:var(--round);background:var(--white);min-width:0}.mint{background:var(--mint)}.cream{background:var(--cream);border-color:#ddbdab}.panel p:last-child,.panel blockquote:last-child{margin-bottom:0}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:start}.hero .title{margin-top:17px}.hero-quote{margin:24px 0 0;background:var(--green);color:#fff;border:0;border-radius:var(--round);padding:clamp(24px,4vw,50px)}.hero-quote strong{display:block;font:700 clamp(1.8rem,3.9vw,3rem)/1.1 ui-monospace,monospace;margin:12px 0 20px;color:#d1efdc}.hero-quote p{line-height:1.5}.hero-quote p:last-child{margin-bottom:0}.hero-sub{margin-top:23px}.hero-sub .panel{line-height:1.55}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px}.step{padding:12px 14px;border-top:3px solid var(--green);background:#e8eee8;color:var(--ink)}.step strong{display:block;margin-bottom:3px}.step small{display:block;color:var(--muted);line-height:1.4}
 .switch{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.switch button{min-height:38px;padding:6px 13px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:720;font-size:.9rem}.switch button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}.switch button:hover:not([aria-pressed="true"]){background:#e0ede4}
@@ -20,7 +20,7 @@
 .data-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:16px;align-items:start}.metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:3px 0 12px}.metric b{font-size:clamp(2rem,4.3vw,4.1rem);font-weight:800;line-height:1.08;letter-spacing:-.06em;white-space:nowrap}.metric .arrow{color:var(--green);font-size:1.5rem}.delta{font-size:1.25rem;font-weight:770;color:var(--green);margin:0 0 12px}.delta.loss{color:var(--orange)}.detail-label{font-size:.88rem;color:var(--muted);line-height:1.45}.bars{padding-top:4px}.bar-row{display:grid;grid-template-columns:minmax(100px,.85fr) 1fr 94px;gap:10px;align-items:center;margin:8px 0;font-size:.84rem}.bar-track{height:14px;border-radius:999px;background:#e2e8e2;overflow:hidden}.bar-fill{width:var(--w);height:100%;background:#5e8576;border-radius:inherit}.bar-fill.annotation{background:var(--green)}.bar-value{text-align:right;font-variant-numeric:tabular-nums}.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}.cells div{background:#ebefeb;border-radius:8px;padding:6px 10px;font-size:.85rem}.cells strong{font-size:1.24rem;margin-right:5px}.review-panel h2{margin-bottom:8px}.review-panel p{margin:0 0 10px;line-height:1.47}.review-panel .number{font-size:1.08rem;font-weight:790}.review-panel .separator{border-top:1px solid var(--line);padding-top:10px}
 .case-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}.case-head h2{margin:0}.case-segment .panel{padding:17px}.case-kicker{font-size:.82rem;color:var(--muted);margin-bottom:8px}.case-delta{background:#e8eee8;padding:7px 12px;border-radius:8px;font-size:.88rem;margin:6px 0 10px}.case-conclusion{margin:12px 0 0;border-left:4px solid var(--green);padding:7px 12px;font-weight:700;line-height:1.43}.case-source{margin-top:12px}
 .big-note{font-size:clamp(1.03rem,1.65vw,1.3rem);line-height:1.55}.outcome-pair{margin-top:16px}.outcome-pair b{font-size:clamp(1.4rem,2.6vw,2.25rem);letter-spacing:-.02em}.closing-line{margin:24px 0 0;border-top:2px solid var(--green);padding:13px 0;font-size:1.17rem;font-weight:700}
-.controlbar{border-top:1px solid var(--line);margin:6px auto 18px}.control-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px}.controls button{border:1px solid var(--green);background:#fff;border-radius:7px;color:var(--green);padding:5px 12px}.controls button:last-child:not(:disabled){background:var(--green);color:white}.kbd-help{color:var(--muted);font-size:.77rem}.present .shell{max-width:1600px}.present .chapter{padding-top:clamp(18px,3.4vh,45px)}.present .title{font-size:clamp(2.25rem,4.8vw,4.1rem)}.present .hero .title{font-size:clamp(2.7rem,6.4vw,5.75rem)}.present .lead{font-size:clamp(1.12rem,2vw,1.5rem)}.present .answer,.present .passage{font-size:1rem}
+.controlbar{border-top:1px solid var(--line);margin:6px auto 18px}.control-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px}.controls button{border:1px solid var(--green);background:#fff;border-radius:7px;color:var(--green);padding:5px 12px}.controls button:last-child:not(:disabled){background:var(--green);color:white}.kbd-help{color:var(--muted);font-size:.77rem}.present .shell{max-width:1600px}.present .chapter{padding-top:clamp(18px,3.4vh,45px)}.present .title{font-size:clamp(2.25rem,4.8vw,4.1rem)}.present .hero .title{font-size:clamp(2.5rem,5.05vw,4.6rem)}.present .lead{font-size:clamp(1.12rem,2vw,1.5rem)}.present .answer,.present .passage{font-size:1rem}
 noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:root{font-size:16px}.hero,.data-grid,.date-layout{grid-template-columns:1fr}.hero-quote{margin-top:0}.hero-sub{margin-top:13px}.chapter{padding-top:25px}}@media(max-width:600px){.nav .index{display:none}.nav button{font-size:.83rem;text-align:center}.two,.three,.steps{grid-template-columns:1fr}.case-head{display:block}.top-row{min-height:52px}.bar-row{grid-template-columns:100px 1fr 72px}.control-row{align-items:flex-start;flex-direction:column;padding-block:10px}.source{font-size:.7rem}}
 @media(max-height:800px) and (min-width:881px){
 .present .top-row{min-height:49px}.present .nav{padding-bottom:5px}.present .nav button{padding-block:5px}
@@ -37,122 +37,122 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
 <div class="shell">
   <div class="top-row">
     <div class="brand">AIAA4051 NLP &nbsp;/&nbsp; PROJECT 12</div>
-    <button id="mode" class="mode" type="button" aria-pressed="false">演示模式</button>
+    <button id="mode" class="mode" type="button" aria-pressed="false">Presentation mode</button>
   </div>
-  <nav class="nav" aria-label="答辩章节">
-    <button data-chapter="0" type="button"><span class="index">01</span>问题</button>
-    <button data-chapter="1" type="button"><span class="index">02</span>方法</button>
-    <button data-chapter="2" type="button"><span class="index">03</span>299 题结果</button>
-    <button data-chapter="3" type="button"><span class="index">04</span>三个案例</button>
-    <button data-chapter="4" type="button"><span class="index">05</span>结论</button>
+  <nav class="nav" aria-label="Presentation sections">
+    <button data-chapter="0" type="button"><span class="index">01</span>Problem</button>
+    <button data-chapter="1" type="button"><span class="index">02</span>Method</button>
+    <button data-chapter="2" type="button"><span class="index">03</span>Results</button>
+    <button data-chapter="3" type="button"><span class="index">04</span>Cases</button>
+    <button data-chapter="4" type="button"><span class="index">05</span>Conclusion</button>
   </nav>
 </div>
 </header>
-<noscript>请在浏览器中启用 JavaScript。此演示的所有数据都已保存在本文件中。</noscript>
+<noscript>Enable JavaScript in your browser. All demo data is embedded in this file.</noscript>
 <main class="shell" id="deck">
 <section class="chapter" id="problem" aria-labelledby="problem-title">
   <div class="hero">
     <div>
-      <p class="eyebrow">问题 · 多群组对话记忆</p>
-      <h1 class="title" id="problem-title">日期绑定与<br>证据选择</h1>
-      <p class="lead">群聊里的「周二」需要一个时间锚点。模型还要判断是哪组、谁、对哪个动作说的。</p>
+      <p class="eyebrow">Problem · Multi-party conversation memory</p>
+      <h1 class="title" id="problem-title">Evidence selection<br>and date grounding</h1>
+      <p class="lead">In a group chat, “Tuesday” needs a date anchor. The answer also depends on the team, speaker and action.</p>
     </div>
     <div class="hero-quote">
-      <p>采购什么时候交供应商材料？</p>
+      <p>When must Procurement submit the vendor pack?</p>
       <strong>by Tuesday</strong>
-      <p>检索先找到相关对话，回答还得从同一条消息算出截止日期。</p>
+      <p>Retrieve the relevant message, then use its date to resolve the deadline.</p>
     </div>
   </div>
   <div class="grid two hero-sub">
-    <div class="panel"><h2>证据选择</h2><p>固定 10 条消息预算，补充一条相关信息也会占用一个位置。</p></div>
-    <div class="panel mint"><h2>日期绑定</h2><p>相对日期以原消息的时间戳为基准，对应消息中明确的动作。</p></div>
+    <div class="panel"><h2>Evidence selection</h2><p>The model sees ten messages. Every new piece of context takes one of those slots.</p></div>
+    <div class="panel mint"><h2>Date grounding</h2><p>Use the message timestamp to resolve relative dates for the relevant action.</p></div>
   </div>
 </section>
 <section class="chapter" id="method" aria-labelledby="method-title" hidden>
-  <p class="eyebrow">方法 · 299 题中的真实样例</p>
-  <h1 class="title" id="method-title">把日期换算交给程序</h1>
+  <p class="eyebrow">Method · Held-out example</p>
+  <h1 class="title" id="method-title">Resolve dates before answering</h1>
   <div class="steps">
-    <div class="step"><strong>E5 取 Top 10</strong><small>两组的消息 ID 和顺序一致</small></div>
-    <div class="step"><strong>逐消息加日期</strong><small>today / tomorrow / by + 星期</small></div>
-    <div class="step"><strong>保持回答配置</strong><small>同一 Qwen3-4B、回答提示和裁判</small></div>
+    <div class="step"><strong>Retrieve ten messages</strong><small>Both conditions keep the same message IDs and order.</small></div>
+    <div class="step"><strong>Annotate relative dates</strong><small>today / tomorrow / by + weekday</small></div>
+    <div class="step"><strong>Keep QA fixed</strong><small>Same Qwen3-4B, answer prompt and judge.</small></div>
   </div>
   <p class="case-question" id="date-question"></p>
   <div class="date-layout">
     <div class="panel">
-      <div class="switch" aria-label="日期样例显示">
-        <button type="button" data-date="raw" aria-pressed="true">原消息</button>
-        <button type="button" data-date="annotated" aria-pressed="false">日期标注</button>
+      <div class="switch" aria-label="Date example display">
+        <button type="button" data-date="raw" aria-pressed="true">Original</button>
+        <button type="button" data-date="annotated" aria-pressed="false">Date annotation</button>
       </div>
       <div class="timeline">
-        <div><b>发帖时间</b><span id="timestamp"></span></div>
-        <div><b>原相对表达</b><span id="relative"></span></div>
-        <div id="converted"><b>绝对截止日</b><span id="absolute"></span></div>
+        <div><b>Posted at</b><span id="timestamp"></span></div>
+        <div><b>Relative phrase</b><span id="relative"></span></div>
+        <div id="converted"><b>Resolved deadline</b><span id="absolute"></span></div>
       </div>
       <h3 class="uid" id="date-id"></h3>
       <p id="date-exp" class="passage"></p>
-      <details><summary>查看完整消息</summary><div id="date-body" class="well passage" tabindex="0" role="region" aria-label="完整日期样例消息"></div></details>
+      <details><summary>Read full message</summary><div id="date-body" class="well passage" tabindex="0" role="region" aria-label="Full date example message"></div></details>
     </div>
     <div class="panel mint">
-      <h2>两组真实回答</h2>
-      <p class="detail-label">同一问题和检索结果。模型输出如下。</p>
-      <details id="date-answer-raw"><summary>E5 原文回答</summary><div class="answer" id="date-out-raw"></div></details>
-      <details id="date-answer-annotated"><summary>E5＋程序日期标注回答</summary><div class="answer" id="date-out-annotated"></div></details>
-      <p class="date-result">原文取发帖日。<br><strong>日期标注将截止绑定到周二。</strong></p>
+      <h2>Recorded answers</h2>
+      <p class="detail-label">Same question and retrieved evidence.</p>
+      <details id="date-answer-raw"><summary>E5 raw answer</summary><div class="answer" id="date-out-raw"></div></details>
+      <details id="date-answer-annotated"><summary>E5 annotated answer</summary><div class="answer" id="date-out-annotated"></div></details>
+      <p class="date-result">Raw E5 returned the posting date.<br><strong>Annotation grounds the deadline in Tuesday, July 29.</strong></p>
     </div>
   </div>
-  <details class="source"><summary>来源 · 问题 UID 与存档</summary><div id="date-source"></div></details>
+  <details class="source"><summary>Sources · Question ID and saved inputs</summary><div id="date-source"></div></details>
 </section>
 <section class="chapter" id="results" aria-labelledby="results-title" hidden>
-  <p class="eyebrow">正式结果 · 299 道留出题 · 原自动分</p>
-  <h1 class="title" id="results-title">同一批题，逐题配对</h1>
-  <div class="switch" id="dimension" aria-label="结果分层">
-    <button type="button" data-dimension="overall" aria-pressed="true">总体</button>
-    <button type="button" data-dimension="domain" aria-pressed="false">领域</button>
-    <button type="button" data-dimension="question_type" aria-pressed="false">题型</button>
+  <p class="eyebrow">Held-out results · 299 questions · Automated scores</p>
+  <h1 class="title" id="results-title">Paired results on the same questions</h1>
+  <div class="switch" id="dimension" aria-label="View results by">
+    <button type="button" data-dimension="overall" aria-pressed="true">Overall</button>
+    <button type="button" data-dimension="domain" aria-pressed="false">Domain</button>
+    <button type="button" data-dimension="question_type" aria-pressed="false">Question type</button>
   </div>
-  <div class="switch" id="subgroup" aria-label="选择领域或题型" hidden></div>
+  <div class="switch" id="subgroup" aria-label="Choose a domain or question type" hidden></div>
   <div class="data-grid">
     <div class="panel" id="metrics" aria-live="polite">
       <h2 id="scope"></h2>
       <div class="metric"><b id="count-a"></b><span class="arrow" aria-hidden="true">→</span><b id="count-b"></b></div>
       <p class="delta" id="delta"></p>
       <p class="detail-label" id="ci"></p>
-      <div class="bars" aria-label="两组自动准确率">
-        <div class="bar-row"><span>E5 原文</span><div class="bar-track"><div class="bar-fill" id="bar-a"></div></div><span class="bar-value" id="percent-a"></span></div>
-        <div class="bar-row"><span>E5＋标注</span><div class="bar-track"><div class="bar-fill annotation" id="bar-b"></div></div><span class="bar-value" id="percent-b"></span></div>
+      <div class="bars" aria-label="Automated accuracy by condition">
+        <div class="bar-row"><span>E5 raw</span><div class="bar-track"><div class="bar-fill" id="bar-a"></div></div><span class="bar-value" id="percent-a"></span></div>
+        <div class="bar-row"><span>E5 annotated</span><div class="bar-track"><div class="bar-fill annotation" id="bar-b"></div></div><span class="bar-value" id="percent-b"></span></div>
       </div>
       <div class="cells" id="cells"></div>
     </div>
     <div class="panel mint review-panel" id="audit-summary">
-      <h2>判分可靠性</h2>
-      <p class="detail-label">全体范围 · Codex AI 证据复核</p>
+      <h2>Judge reliability</h2>
+      <p class="detail-label">Codex AI evidence review of selected questions</p>
       <p id="audit-scope"></p>
       <p id="audit-outcomes"></p>
       <p class="separator" id="audit-flags"></p>
-      <p class="detail-label">按消息证据复核。正式表保留冻结的自动分。</p>
+      <p class="detail-label">The formal comparison reports the original automated scores.</p>
     </div>
   </div>
-  <details class="source"><summary>来源 · 原答案、配对统计与复核</summary><div id="result-source"></div></details>
+  <details class="source"><summary>Sources · Raw answers, paired statistics and evidence review</summary><div id="result-source"></div></details>
 </section>
 <section class="chapter" id="cases" aria-labelledby="cases-title" hidden>
-  <p class="eyebrow">开发诊断 · dev128 · A/C 冻结对照</p>
-  <h1 class="title" id="cases-title">一条消息，三种结果</h1>
-  <div class="switch" id="case-picks" aria-label="补位案例"></div>
+  <p class="eyebrow">Development diagnostic · Frozen A/C comparison</p>
+  <h1 class="title" id="cases-title">Three outcomes of a single swap</h1>
+  <div class="switch" id="case-picks" aria-label="Backfill cases"></div>
   <div id="case-card"></div>
-  <details class="source case-source"><summary>来源 · 冻结检索轨迹、原回答和 AI 复核</summary><div id="case-source"></div></details>
+  <details class="source case-source"><summary>Sources · Retrieval traces, raw answers and AI evidence review</summary><div id="case-source"></div></details>
 </section>
 <section class="chapter" id="conclusion" aria-labelledby="conclusion-title" hidden>
-  <p class="eyebrow">结论 · 课程正式方案与开发诊断</p>
-  <h1 class="title" id="conclusion-title">采用 E5＋程序日期标注</h1>
-  <p class="lead">固定证据集合后，标注日期的收益能追到原消息。模型仍可能选错事件或把截止日当成发帖日。</p>
+  <p class="eyebrow">Conclusion · Final method and development diagnostic</p>
+  <h1 class="title" id="conclusion-title">Use E5 with date annotation</h1>
+  <p class="lead">With evidence held fixed, date annotation helps recover some deadlines. The model can still confuse a deadline with the date of the request.</p>
   <div class="grid two outcome-pair">
-    <div class="panel mint"><h2>299 题正式结果</h2><p class="big-note" id="final-note"></p></div>
-    <div class="panel cream"><h2>88 道未参与补位开发的题</h2><p class="big-note" id="dev-note"></p></div>
+    <div class="panel mint"><h2>299 held-out questions</h2><p class="big-note" id="final-note"></p></div>
+    <div class="panel cream"><h2>88 questions outside backfill development</h2><p class="big-note" id="dev-note"></p></div>
   </div>
-  <p class="closing-line">单条补位能补证据，也会挤掉必要顺序。区间跨零，C 暂缓跨域。</p>
+  <p class="closing-line">A swap can recover or displace crucial evidence. The interval includes zero, so backfill remains a development diagnostic.</p>
 </section>
 </main>
-<footer class="controlbar shell"><div class="control-row"><span class="kbd-help">← / → 切换章节　·　P 切换演示模式</span><span id="step-label" aria-live="polite"></span><div class="controls"><button id="prev" type="button">← 上一页</button> <button id="next" type="button">下一页 →</button></div></div></footer>
+<footer class="controlbar shell"><div class="control-row"><span class="kbd-help">← / → Sections · P Presentation mode</span><span id="step-label" aria-live="polite"></span><div class="controls"><button id="prev" type="button">← Previous</button> <button id="next" type="button">Next →</button></div></div></footer>
 <script id="frozen-data" type="application/json">{{FROZEN_DATA}}</script>
 <script>
 "use strict";
@@ -195,7 +195,7 @@ function showChapter(value, scroll = true) {
 function toggleMode() {
   const active = document.body.classList.toggle("present");
   by("mode").setAttribute("aria-pressed", String(active));
-  set("mode", active ? "退出演示模式" : "演示模式");
+  set("mode", active ? "Exit presentation mode" : "Presentation mode");
 }
 stageButtons.forEach(btn => btn.addEventListener("click", () => showChapter(Number(btn.dataset.chapter))));
 by("prev").addEventListener("click", () => showChapter(chapter - 1));
@@ -222,7 +222,7 @@ function showDate(version) {
   const message = dateSample[version];
   const active = version === "annotated";
   press(all("[data-date]"), btn => btn.dataset.date === version);
-  set("absolute", active ? dateSample.annotation.date : "原文未写");
+  set("absolute", active ? dateSample.annotation.date : "Not explicit");
   set("date-id", message.id + " · E5 #" + message.rank);
   const expression = dateSample.annotation.expression;
   const token = active ? expression + " (" + dateSample.annotation.date + ")" : expression;
@@ -243,27 +243,27 @@ set("relative", dateSample.annotation.expression);
 set("date-out-raw", dateSample.answer_raw);
 set("date-out-annotated", dateSample.answer_annotated);
 
-const names = {overall:"总体", Finance:"Finance", Technology:"Technology", temporal:"时间推理",
-  term_ambiguity:"术语歧义", multi_hop:"多跳", knowledge_update:"知识更新",
-  abstention:"信息不足时拒答", user_implicit:"隐含用户指代"};
+const names = {overall:"Overall", Finance:"Finance", Technology:"Technology", temporal:"Temporal reasoning",
+  term_ambiguity:"Term ambiguity", multi_hop:"Multi-hop reasoning", knowledge_update:"Knowledge updates",
+  abstention:"Abstention", user_implicit:"Implicit user reference"};
 const resultData = data.stats.breakdown;
 function drawStats() {
   const s = resultData[dimension][subgroup];
-  set("scope", names[subgroup] + " · " + s.n + " 题");
+  set("scope", names[subgroup] + " · " + s.n + " questions");
   set("count-a", pair(s.raw,s.n));
   set("count-b", pair(s.annotation,s.n));
-  set("delta", pp(s.delta_pp) + " 个百分点");
+  set("delta", pp(s.delta_pp) + " percentage points");
   by("delta").classList.toggle("loss", s.delta_pp < 0);
   by("ci").hidden = dimension !== "overall";
-  set("ci", "按题配对 95% 区间 " + interval(data.stats.confidence_interval_pp) + " 个百分点");
+  set("ci", "Paired 95% CI " + interval(data.stats.confidence_interval_pp) + " percentage points");
   for (const [id, correct] of [["a",s.raw],["b",s.annotation]]) {
     const percent = correct / s.n * 100;
     set("percent-"+id, percent.toFixed(2) + "%");
     by("bar-"+id).style.setProperty("--w", percent + "%");
   }
   by("cells").replaceChildren(...[
-    ["两组都对",s.both_correct],["两组都错",s.both_wrong],
-    ["仅原文对",s.raw_only],["仅标注对",s.annotation_only]
+    ["Both correct",s.both_correct],["Both wrong",s.both_wrong],
+    ["Raw only",s.raw_only],["Annotated only",s.annotation_only]
   ].map(([label, value]) => {
     const badge = element("div");
     badge.append(element("strong", String(value)), label);
@@ -298,29 +298,34 @@ const loss = audited.raw_only.raw_only;
 const unresolved = Object.values(audited).reduce((total, cell) => total + (cell.unresolved ?? 0), 0);
 const oldStats = resultData.overall.overall;
 const reviewDisagreements = oldStats.annotation_only + oldStats.raw_only;
-set("audit-scope", "全部 " + reviewDisagreements + " 道自动分歧题，加抽 " + (audit.reviewed_pairs-reviewDisagreements) + " 道同判题。共 " + audit.reviewed_pairs + " 题、" + audit.reviewed_answers + " 份回答。");
-set("audit-outcomes", oldStats.annotation_only + " 道自动转对中确认 " + gain + " 道，" + oldStats.raw_only + " 道自动转错中确认 " + loss + " 道。");
-set("audit-flags", "裁判过严 " + audit.answer_flags["原裁判过严"] + " 份、过宽 " + audit.answer_flags["原裁判过宽"] + " 份。仍有 " + unresolved + " 题未决。");
+set("audit-scope", "Reviewed all " + reviewDisagreements + " grading disagreements and "
+  + (audit.reviewed_pairs - reviewDisagreements) + " sampled agreements ("
+  + audit.reviewed_pairs + " questions and " + audit.reviewed_answers + " answers).");
+set("audit-outcomes", "Confirmed " + gain + " of " + oldStats.annotation_only + " automated gains and "
+  + loss + " of " + oldStats.raw_only + " automated regressions.");
+set("audit-flags", "The judge was too strict for " + audit.answer_flags.too_strict
+  + " answers and too lenient for " + audit.answer_flags.too_lenient
+  + ". " + unresolved + " questions have an unresolved answer.");
 
 function evidence(item) {
   const node = element("details");
-  const heading = element("summary", item.id + " · 入模 #" + item.rank + " · E5 原排 #" + item.original_rank);
+  const heading = element("summary", item.id + " · Context rank #" + item.rank + " · Original E5 rank #" + item.original_rank);
   const text = element("div", item.meta + "\n" + item.text, "well passage");
   text.tabIndex = 0;
   text.setAttribute("role", "region");
-  text.setAttribute("aria-label", item.id + " 原文");
+  text.setAttribute("aria-label", item.id + " message");
   node.append(heading, text);
   return node;
 }
 function caseSide(c, key) {
   const side = c[key];
   const section = element("div", "", "panel" + (key === "C" ? " mint" : ""));
-  section.append(element("h3", key === "A" ? "A · E5＋标注" : "C · 同设置＋单条补位"));
-  section.append(element("p","原自动" + (side.auto ? "对" : "错") + " · AI 复核" + (side.ai === "C" ? "对" : "错"),"case-kicker"));
+  section.append(element("h3", key === "A" ? "A · E5 annotated" : "C · Single-message backfill"));
+  section.append(element("p","Automated: " + (side.auto ? "correct" : "incorrect") + " · Review: " + (side.ai === "C" ? "correct" : "incorrect"),"case-kicker"));
   const answer = element("div", side.answer, "well answer");
   answer.tabIndex = 0;
   answer.setAttribute("role", "region");
-  answer.setAttribute("aria-label", key + " 组真实回答");
+  answer.setAttribute("aria-label", key + " recorded answer");
   section.append(answer);
   side.evidence.forEach(item => section.append(evidence(item)));
   return section;
@@ -334,13 +339,13 @@ function showCase(index) {
   head.append(element("h2", c.title), element("span", c.uid + " · " + c.group, "source uid"));
   const panes = element("div", "", "grid two");
   panes.append(caseSide(c,"A"), caseSide(c,"C"));
-  const move = "第 " + c.slot + " 位　移出 " + c.drop + "（E5 #" + c.drop_rank + "），补入 " + c.add + "（E5 #" + c.add_rank + "）";
+  const move = "Slot " + c.slot + ": removed " + c.drop + " (E5 #" + c.drop_rank + "); added " + c.add + " (E5 #" + c.add_rank + ")";
   wrap.append(head, element("p",c.question,"case-question"),
               element("p",move,"case-delta"), panes,
               element("p",c.explanation,"case-conclusion"));
   by("case-card").replaceChildren(wrap);
 }
-const caseLabels = ["补回后答对", "挤出后答错", "补回后仍答错"];
+const caseLabels = ["Evidence recovered", "Evidence displaced", "Evidence overlooked"];
 data.cases.forEach((item, i) => {
   const btn = element("button",caseLabels[i]);
   btn.type = "button";
@@ -356,15 +361,15 @@ function sources(node, descriptor, paths) {
   node.append(list);
 }
 sources(by("date-source"),dateSample.uid,dateSample.sources);
-sources(by("result-source"),"按 UID 配对 · bootstrap 50,000 次，seed 299211",
+sources(by("result-source"),"Paired by question ID · 50,000 bootstrap draws, seed 299211",
   [data.paired_source+"/qa_dense.jsonl",data.paired_source+"/qa_dense_inline.jsonl",data.review_source]);
-sources(by("case-source"),"以当前案例的完整 UID 搜索",
+sources(by("case-source"),"Find the case by its full question ID",
   ["per_question.md", "context_A.jsonl", "context_C.jsonl", "paired_per_question.jsonl","ai_changed_case_review.md"].map(x=>data.dev_source+"/"+x));
 const mainDev = data.development;
 by("final-note").append(element("b",pair(oldStats.raw,oldStats.n)+" → "+pair(oldStats.annotation,oldStats.n)),element("br"),
-  pp(oldStats.delta_pp)+" 个百分点。用原自动分作正式结果。");
+  pp(oldStats.delta_pp)+" percentage points on the automated judge.");
 by("dev-note").append(element("b",pair(mainDev.A_correct,mainDev.n)+" → "+pair(mainDev.C_correct,mainDev.n)),element("br"),
-  pp(mainDev.delta_pp)+" 个百分点，配对 95% 区间 "+interval(mainDev.paired_bootstrap_95_pp)+"。");
+  pp(mainDev.delta_pp)+" percentage points, paired 95% CI "+interval(mainDev.paired_bootstrap_95_pp)+".");
 showChapter(0, false);
 showDate("raw");
 drawDimension("overall");

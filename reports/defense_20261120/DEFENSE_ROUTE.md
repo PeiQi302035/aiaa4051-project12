@@ -1,18 +1,13 @@
-# Project 12｜三人演示路线
+# Project 12 Presentation Running Order
 
-本地双击 [index.html](demo/index.html)；把这一份文件复制到现场电脑即可。点击「演示模式」或按 `P`，用左右箭头换章节。查看长消息时，可在展开框内滚动。 [备用 PDF](demo/DEFENSE_BACKUP.pdf) 的七页按同一路线排列，第 4–6 页对应三道补位案例。
+Download and open [index.html](demo/index.html) locally. Use **Presentation mode** or press P, then use the arrow keys to navigate. Expand and scroll the source messages when useful. The [seven-page backup PDF](demo/DEFENSE_BACKUP.pdf) follows the same order. Pages 4 to 6 show the three backfill cases.
 
-| 主讲 | 页面与操作 | 讲什么 |
+| Speaker | Open or show | Explain |
 | --- | --- | --- |
-| 成员 A · 约 70 秒 | 第 1–2 章「问题、方法」。先看原消息，切到「日期标注」，展开两组真实回答。 | E5 两组取到同一 Top 10。Msg_17526 于 7/27 18:14 发出，采购需要 by Tuesday EOD 完成材料。程序得到 7/29，模型由答发帖日改成答截止日。 |
-| 成员 B · 约 80 秒 | 第 3 章「299 题结果」。先讲总体，再切到「题型」中的时间推理和拒答。 | 原自动分 84/299 到 111/299，+9.03 个百分点，配对 95% 区间 [4.01, 14.05]。时间题 12/57 到 24/57，拒答题 22/40 到 19/40。Codex AI 复核 61 道分歧和 8 道抽样同判，确认 24 转对、8 转错。 |
-| 成员 C · 约 100 秒 | 第 4–5 章。依次切三个补位案例，至少打开 Msg_1926 和 Msg_19653。最后切换「结论」。 | Msg_3651 补足同一标准的截止日，C 答对。挤出 Msg_1926 后，C 漏答先重复再乱序。Msg_19653 中正确的 feedback schema 已入模，C 仍选 Msg_9071 的 pilot flow。开发 88 题 34 到 35，区间跨零且有证据挤出的真实退步，C 暂缓跨域。 |
+| 1 · About 70 s | Problem and Method. Show the original Procurement message, switch to annotation and expand both recorded answers. | Both E5 conditions retrieve the same messages. Msg_17526 was posted on July 27 and asks for the vendor pack by Tuesday EOD. Annotation resolves July 29 and the answer moves from the posting date to the deadline. |
+| 2 · About 80 s | Results. Present Overall, then compare Temporal reasoning and Abstention under Question type. | The automated score rises from 84/299 to 111/299, a gain of 9.03 points with a paired 95% interval of [4.01, 14.05]. Temporal accuracy rises from 12/57 to 24/57 and abstention accuracy falls from 22/40 to 19/40. AI review covered 61 grading disagreements and eight sampled agreements. |
+| 3 · About 100 s | Cases and Conclusion. Open Msg_1926 and Msg_19653. | Msg_3651 recovered the deadline. Removing Msg_1926 lost the order. Adding Msg_19653 put the feedback schema into context, but the answer still chose pilot flow. The 88-question diagnostic was 34/88 versus 35/88. Evidence displacement and an interval spanning zero motivate keeping backfill at the development stage. |
 
-**常见追问**　“AI 复核后的成绩是多少？”答：“正式 299 题成绩是同一个冻结裁判的自动分。证据复核覆盖全部分歧，但只抽查了八道同判，用来解释已观察到的变化。裁判和参考有争议的例子单列。”
+If asked about the 299-question score, distinguish the original automated numbers from the selected evidence review. The audit confirmed 24 substantive gains and eight regressions, with nine reviewed questions containing an unresolved answer.
 
-## 现场前核对
-
-- **成员 A**　在实际投影或备用电脑预演一次，确认键盘布局、显示缩放和开合消息的顺序。独立核对 J027 中 Tuesday 的发帖日与截止日。
-- **成员 B**　对照原始答案核对 J042 的等义判罚及 J013 的漏条件。展示时把 24/44、8/17 的审查口径和 84/299、111/299 的正式口径讲清楚。
-- **成员 C**　核对补位三道案例的消息与原排名，协调 J066、J058 等未决题。可先领匿名包，保存独立判断后再看 AI 复核。
-- **全组**　确认署名和 poster 打印规格。正式交付使用 [课程报告](../submission_20261120/COURSE_REPORT_FINAL.pdf) 和 [poster](../submission_20261120/POSTER_FINAL.pdf)，现场使用本文件及演示。 [原提交清单](../submission_20261120/HANDOFF_CHECKLIST.md)
+Rehearse on the classroom display and check the group byline and print settings before submission. [Poster](../submission_20261120/POSTER_FINAL.pdf) · [Report](../submission_20261120/COURSE_REPORT_FINAL.pdf) · [Poster script](../submission_20261120/DEFENSE_SCRIPT.md)

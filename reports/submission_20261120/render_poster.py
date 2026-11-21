@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the editable-source A1 poster using ReportLab on macOS."""
+"""Render the editable-source A1 poster using ReportLab."""
 import argparse
 from pathlib import Path
 
@@ -7,12 +7,11 @@ from reportlab.lib.colors import HexColor, white
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 
-TEAM = "第 12 题小组"
+TEAM = "PROJECT 12 TEAM"
 PAPER = (841 * mm, 594 * mm)
 W, H = PAPER
 EDGE = 78
@@ -29,11 +28,8 @@ LINE = HexColor("#CDDAD8")
 LIGHT = HexColor("#F2F6F4")
 CANVAS_BG = HexColor("#FBFCF9")
 PALE = HexColor("#C0D8D4")
-REGULAR = "PosterRegular"
-BOLD = "PosterBold"
-pdfmetrics.registerFont(TTFont(REGULAR, "/System/Library/Fonts/STHeiti Light.ttc", subfontIndex=1))
-pdfmetrics.registerFont(TTFont(BOLD, "/System/Library/Fonts/STHeiti Medium.ttc", subfontIndex=1))
-pdfmetrics.registerFontFamily(REGULAR, normal=REGULAR, bold=BOLD, italic=REGULAR, boldItalic=BOLD)
+REGULAR = "Helvetica"
+BOLD = "Helvetica-Bold"
 
 
 def rect(pdf, x, y, w, h, fill, radius=0):
@@ -52,7 +48,7 @@ def text(pdf, text, x, y, size=28, color=INK, bold=False, right=False):
 
 def paragraph(pdf, message, x, top, width, size=27, leading=39, color=INK):
     fmt = ParagraphStyle("poster", fontName=REGULAR, fontSize=size, leading=leading,
-                         textColor=color, wordWrap="CJK")
+                         textColor=color)
     item = Paragraph(message, fmt)
     _, height = item.wrap(width, H)
     item.drawOn(pdf, x, top - height)
@@ -80,30 +76,38 @@ def pipeline_item(pdf, x, y, label, detail, fill):
 
 
 def left(pdf, x, y):
-    y = section(pdf, x, y, "问题与方法")
-    y = paragraph(pdf, "群聊里同一个日期可能对应发帖、交付或批准。回答要同时对齐项目、角色和动作，还要识别哪个决定仍有效。", x,y,COLUMN)
-    y -= 31
-    y = pipeline_item(pdf,x,y,"取证 · E5 Top 10","按问题检索。消息带角色、群组、阶段和时间戳。",LIGHT)
-    y = pipeline_item(pdf,x,y,"日期标注 · 只处理相对日期","结合本条消息时间戳，为 today、tomorrow 和 by Friday 追加绝对日期。",MINT)
-    y = pipeline_item(pdf,x,y,"问答与判分 · 固定配置","本机 4-bit Qwen3-4B，统一提示、预算和裁判。",LIGHT)
-    y -= 43
-    text(pdf,"开发基线与结构消融",x,y,34,INK,True)
-    y-=26
-    y=paragraph(pdf,"<b>128 题</b> · BM25 41/128，E5 原文 44/128。内容融合与完整结构软重排均为 41/128，去人物 41，去群组 40。",x,y,COLUMN,25,36)
-    y-=18
-    y=paragraph(pdf,"父回复能还原被省略的条件，也会和直接证据争用 10 个位置。两种检索分别有、无日期标注，区分取证与日期换算。",x,y,COLUMN,25,36)
-    y -= 31
-    text(pdf,"计算成本",x,y,32,INK,True)
-    y-=25
-    y=paragraph(pdf,"程序标注无需额外模型调用。最终四组问答与判分实际墙钟约 3 小时 29 分，E5 两组模型分配峰值约 2.82 GiB。",x,y,COLUMN,24,34)
-    return y
+    y = section(pdf, x, y, "Question and method")
+    y = paragraph(pdf, "A date in a group chat can refer to a request, an action or a deadline. "
+                  "Answering requires the right speaker, channel, event and date anchor.", x, y, COLUMN)
+    y -= 25
+    y = pipeline_item(pdf, x, y, "Retrieve ten messages",
+                      "E5 ranks message text. The model receives speaker, group, phase and timestamp.", LIGHT)
+    y = pipeline_item(pdf, x, y, "Resolve relative dates",
+                      "Use the timestamp of each message to annotate today, tomorrow and by a weekday.", MINT)
+    y = pipeline_item(pdf, x, y, "Answer and judge",
+                      "Keep the 4-bit Qwen3-4B backbone, prompts and output budgets fixed.", LIGHT)
+    y -= 36
+    text(pdf, "Baselines and ablations", x, y, 33, INK, True)
+    y = paragraph(pdf, "On 128 development questions, BM25 scored <b>41</b>, E5 <b>44</b>, "
+                  "content fusion <b>41</b> and metadata reranking <b>41</b>. "
+                  "Removing person or group cues yielded <b>41</b> or <b>40</b>.", x, y-21, COLUMN, 25, 34)
+    y -= 21
+    y = paragraph(pdf, "Soft reranking adds speaker, group and phase matches to reciprocal-rank fusion. A channel match can distinguish projects that share vocabulary. "
+                  "Date annotation keeps retrieval fixed. A July 27 message saying "
+                  "<b>by Tuesday</b> specifies July 29 under the calendar rule (Msg_17526).",
+                  x, y, COLUMN, 25, 34)
+    y -= 29
+    text(pdf, "Cost", x, y, 32, INK, True)
+    return paragraph(pdf, "Date annotation adds no model calls. The four held-out conditions took "
+                     "about 3 h 29 min together. E5 model memory peaked at 2.82 GiB in both settings.",
+                     x, y-21, COLUMN, 24, 33)
 
 
 def official_chart(pdf,x,y):
     scale=(COLUMN-246)/45
     start=x+229
-    for label, pct, count, color in (("E5 原文",28.09,"84/299",PALE),
-                                     ("E5＋日期标注",37.12,"111/299",TEAL)):
+    for label, pct, count, color in (("E5 raw",28.09,"84/299",PALE),
+                                     ("E5 annotated",37.12,"111/299",TEAL)):
         text(pdf,label,x,y-35,27,INK,True)
         rect(pdf,start,y-49,45*scale,58,LIGHT,8)
         rect(pdf,start,y-49,pct*scale,58,color,8)
@@ -129,35 +133,38 @@ def interval_graph(pdf,x,top):
     rule(pdf,convert(-3.41),y,convert(5.68)-convert(-3.41),TEAL,8)
     pdf.setFillColor(TEAL)
     pdf.circle(convert(1.14),y,10,stroke=0,fill=1)
-    text(pdf,"−3.41",convert(-3.41)-26,y-45,22,MUTED)
+    text(pdf,"-3.41",convert(-3.41)-26,y-45,22,MUTED)
     text(pdf,"0",convert(0)-6,y-57,20,MUTED)
     text(pdf,"+5.68",convert(5.68)-24,y-45,22,MUTED)
     text(pdf,"+1.14",convert(1.14)-28,y+26,26,TEAL,True)
     return y-86
 
 
-def middle(pdf,x,y):
-    y=section(pdf,x,y,"正式结果 · 299 题",TEAL)
-    y=official_chart(pdf,x,y)
-    text(pdf,"+9.03 个百分点",x,y,45,TEAL,True)
-    y-=24
-    y=paragraph(pdf,"时间题 12/57 → 24/57。父回复＋日期规则在加标注后为 107/299。本项目采用 <b>E5＋程序日期标注</b>。",x,y,COLUMN,25,36)
-    y-=62
-    y=section(pdf,x,y,"开发诊断 · 主分析 88 题")
-    text(pdf,"34/88 → 35/88",x,y-10,49,INK,True)
-    y-=46
-    text(pdf,"C−A 配对 95% 区间（百分点）",x,y-14,23,MUTED)
-    y=interval_graph(pdf,x,y-35)
-    y=paragraph(pdf,"冻结 C 在 E5 第 11–100 名寻找更匹配的消息，最多替换 1 条尾位。主分析实际换位 17/88。完整 dev128 为 48/128 → 51/128，已参与开发 40 题为 14/40 → 16/40。",x,y,COLUMN,24,34)
-    y-=22
-    y=paragraph(pdf,"<b>原自动分</b> 3 转对、2 转错。<b>AI 证据复核</b> 3 转对、1 转错。另 1 道 A 漏报报告时点，原裁判仍给通过。",x,y,COLUMN,24,34)
-    y-=24
-    y=paragraph(pdf,"<b>短提示诊断</b> 40 题自动分 14→16，AI 两组各确认 13 道。时间题 3/16→3/16。",x,y,COLUMN,24,34,MUTED)
-    return y
+def middle(pdf, x, y):
+    y = section(pdf, x, y, "Held-out results", TEAL)
+    y = official_chart(pdf, x, y)
+    text(pdf, "+9.03 percentage points", x, y, 41, TEAL, True)
+    y = paragraph(pdf, "299 questions. Paired 95% CI [4.01, 14.05]. Temporal reasoning doubled from "
+                  "12/57 to 24/57. The reply-aware variant reached 107/299 with annotation.",
+                  x, y-21, COLUMN, 25, 34)
+    y -= 45
+    y = section(pdf, x, y, "Backfill diagnostic")
+    text(pdf, "34/88 to 35/88", x, y-6, 48, INK, True)
+    y -= 45
+    text(pdf, "Paired 95% CI for C vs. A (percentage points)", x, y-11, 22, MUTED)
+    y = interval_graph(pdf, x, y-28)
+    y = paragraph(pdf, "Search E5 ranks 11-100 and replace at most one result in slots 6-10. "
+                  "Seventeen of 88 primary development contexts changed. The interval includes zero.",
+                  x, y, COLUMN, 24, 33)
+    y -= 29
+    text(pdf, "Evidence review", x, y, 32, INK, True)
+    return paragraph(pdf, "AI review covered all 61 formal E5 grading disagreements and 8 sampled agreements. "
+                     "It confirmed 24 substantive gains and 8 regressions. Nine questions have an unresolved answer.",
+                     x, y-20, COLUMN, 24, 33)
 
 
 def case_card(pdf, x, y, label, identifier, body, footer, tone, fill):
-    h=193
+    h=214
     rect(pdf,x,y-h,COLUMN,h,fill,12)
     text(pdf,label,x+22,y-38,30,tone,True)
     text(pdf,identifier,x+22,y-72,20,MUTED)
@@ -167,44 +174,46 @@ def case_card(pdf, x, y, label, identifier, body, footer, tone, fill):
     return y-h-18
 
 
-def right(pdf,x,y):
-    y=section(pdf,x,y,"三道题看清失败环节")
-    y=case_card(pdf,x,y,"补回证据后答对","Finance · multi_hop_1  /  Msg_3651",
-                "检索补回 Reporting 核验企业 ESG 标准的期限，答案从 7/27 改为 7/18。",
-                "证据补回 · 槽位 8",TEAL,MINT)
-    y=case_card(pdf,x,y,"挤掉顺序证据后答错","Technology · multi_hop_13  /  Msg_1926",
-                "排序挤出唯一正面给出先处理重复、再处理乱序的消息，答案随之漏掉顺序。",
-                "排序挤出 · 槽位 7",AMBER,AMBER_BG)
-    y=case_card(pdf,x,y,"补回证据后仍答错","Finance · multi_hop_17  /  Msg_19653",
-                "正确的 feedback schema 已经入模，回答仍采用 Msg_9071 的 pilot flow 备选。",
-                "回答选错依据 · 槽位 10",INK,LIGHT)
-    y-=34
-    text(pdf,"C 的去留",x,y,39,AMBER,True)
-    y-=27
-    y=paragraph(pdf,"主分析有新收益，配对区间跨零，且原本证据充分的一题实际转错。<b>C 留作开发诊断，暂缓跨域。</b>",x,y,COLUMN,28,39)
-    y-=33
-    text(pdf,"评测边界",x,y,30,MUTED,True)
-    y-=22
-    y=paragraph(pdf,"两个模拟领域、同一量化模型与本地裁判。证据审查由 AI 完成。表中分数保留原自动判分。",x,y,COLUMN,23,33,MUTED)
-    return y
+def right(pdf, x, y):
+    y = section(pdf, x, y, "Three retrieval cases")
+    y = case_card(pdf, x, y, "Evidence recovered", "Finance multi_hop_1  /  Msg_3651",
+                  "The new message states the reporting deadline. The answer changes from July 27 to July 18.",
+                  "Direct support recovered", TEAL, MINT)
+    y = case_card(pdf, x, y, "Evidence displaced", "Technology multi_hop_13  /  Msg_1926",
+                  "One swap removes the only explicit first-duplicate-then-replay instruction. The answer loses the order.",
+                  "Essential ordering lost", AMBER, AMBER_BG)
+    y = case_card(pdf, x, y, "Evidence overlooked", "Finance multi_hop_17  /  Msg_19653",
+                  "The context now includes the feedback schema. The model still selects the pilot-flow suggestion in Msg_9071.",
+                  "Competing evidence selected", INK, LIGHT)
+    y -= 30
+    text(pdf, "Decision", x, y, 35, AMBER, True)
+    y = paragraph(pdf, "<b>Use E5 with date annotation.</b> Keep backfill as a development diagnostic. "
+                  "It recovered evidence in some cases and displaced essential evidence in another.",
+                  x, y-23, COLUMN, 27, 36)
+    y -= 26
+    return paragraph(pdf, "The evaluation covers two synthetic domains and uses one quantized model for automated judging.",
+                     x, y, COLUMN, 24, 32, MUTED)
 
 
 def render(path):
     pdf=Canvas(str(path), pagesize=PAPER, pageCompression=1)
-    pdf.setTitle("多人多群组对话记忆中的日期绑定与证据选择")
-    pdf.setSubject("AIAA 4051 Project 12 学术海报")
+    pdf.setTitle("Evidence Selection and Date Grounding in Multi-Party Conversation Memory")
+    pdf.setSubject("AIAA 4051 Project 12 poster")
     rect(pdf,0,0,W,H,CANVAS_BG)
     rect(pdf,0,H-300,W,300,NAVY)
     text(pdf,"AIAA 4051 NLP   /   PROJECT 12",EDGE,H-62,26,PALE,True)
     text(pdf,TEAM,W-EDGE,H-62,24,PALE,False,True)
-    text(pdf,"多人多群组对话记忆中的日期绑定与证据选择",EDGE,H-161,75,white,True)
-    text(pdf,"GroupMemBench  ·  Finance & Technology  ·  60,000 条消息  ·  128 道开发题 / 299 道留出题",
+    title = "Evidence Selection and Date Grounding in Multi-Party Conversation Memory"
+    size = 56
+    assert pdfmetrics.stringWidth(title, BOLD, size) < W - 2 * EDGE
+    text(pdf, title, EDGE, H-159, size, white, True)
+    text(pdf,"GroupMemBench  /  Finance and Technology  /  60,000 messages  /  128 development and 299 held-out questions",
          EDGE,H-243,32,PALE)
     body=H-375
     ends=[fn(pdf,EDGE+i*(COLUMN+GAP),body) for i,fn in enumerate((left,middle,right))]
     assert min(ends)>105, ends
     rule(pdf,EDGE,98,W-2*EDGE)
-    paragraph(pdf,"来源 · Yang 等，GroupMemBench（2026） · Wang 等，E5（2022） · Project 12 冻结配置、逐题结果与证据复核",
+    paragraph(pdf,"Yang et al., GroupMemBench (2026)  /  Wang et al., E5 (2022)  /  Project 12 frozen results and evidence audit",
               EDGE,75,W-2*EDGE,20,28,MUTED)
     pdf.showPage()
     pdf.save()

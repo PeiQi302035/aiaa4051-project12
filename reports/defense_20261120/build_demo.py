@@ -8,13 +8,13 @@ DEV = ROOT / "results/dev128_conditional_backfill_20261120_153145"
 DATE_UID = "Finance/temporal/temporal_8"
 DATE_MESSAGE = "Msg_17526"
 CASE_CONFIG = [
-    ("Finance/multi_hop/multi_hop_1", "补回证据后答对", "主分析题", "检索补回了 Reporting 核验同一企业标准的直接期限。",
+    ("Finance/multi_hop/multi_hop_1", "Evidence recovered", "Primary set", "Retrieval recovered the deadline for Reporting to validate against the same standard.",
      ("Msg_13857","Msg_25711","Msg_13355"), ("Msg_3651","Msg_25711"),
      ("Msg_3651","Reporting can validate fit against the same standard before July 18")),
-    ("Technology/multi_hop/multi_hop_13", "挤掉唯一顺序证据后答错", "主分析题", "重排挤掉唯一肯定顺序的消息。C 只给冲突处理方式，漏掉先后。",
+    ("Technology/multi_hop/multi_hop_13", "Evidence displaced", "Primary set", "The swap removed the only explicit ordering instruction. C described conflict handling but omitted the order.",
      ("Msg_1926","Msg_2324"), ("Msg_4094","Msg_2324"),
      ("Msg_1926","After that, reordered replay")),
-    ("Finance/multi_hop/multi_hop_17", "已经补回，仍选错证据", "已参与开发", "正确的 feedback schema 已入模，回答仍选共有消息的 pilot flow。",
+    ("Finance/multi_hop/multi_hop_17", "Evidence overlooked", "Used in backfill development", "The feedback schema entered the context, yet the model selected the pilot-flow suggestion.",
      ("Msg_9071","Msg_485"), ("Msg_19653","Msg_9071"),
      ("Msg_19653","harden the feedback schema in the spec thread first")),
 ]
@@ -64,6 +64,10 @@ def build():
     assert development["A_correct"]==34 and development["C_correct"]==35 and development["n"]==88
     stats = json.loads((AUDIT/"paired_stats.json").read_text())
     review = json.loads((AUDIT/"review_summary.json").read_text())
+    review["answer_flags"] = {
+        "too_strict": review["answer_flags"]["原裁判过严"],
+        "too_lenient": review["answer_flags"]["原裁判过宽"],
+    }
     payload = dict(date=saved_date,cases=cases,stats=stats,review=review,development=development,
                    dev_source=str(DEV.relative_to(ROOT)), paired_source=str(FINAL.relative_to(ROOT)),
                    review_source=str((AUDIT/"CONCLUSION.md").relative_to(ROOT)))
