@@ -39,6 +39,20 @@ The completed comparison scored **40/130 → 50/130** under the original judge (
 - **Held-out comparison.** E5 raw, E5 date-annotated, reply raw and reply date-annotated scored 84, 111, 81 and 107 out of 299. The E5 comparison pairs the same questions and retrieved messages. The paired 95% bootstrap interval for the +9.03-point gain is [4.01, 14.05], based on 50,000 draws at seed 299211. [Paired statistics](../defense_20261120/reliability/paired_stats.json) · [AI review notes (Chinese)](../defense_20261120/reliability/CONCLUSION.md)
 - **Backfill diagnostic.** A is E5 with date annotation. C can replace one later message. The primary analysis covers the 88 development cases outside the 40 used for rule design, piloting or case review. It contains 17 changed contexts and moves from 34 to 35 correct, with a paired 95% interval of [-3.41, 5.68] percentage points. The original judge gave three gains and two losses. AI evidence review judged one of the apparent losses incorrect in both conditions, leaving three substantive gains and one loss. [Paired backfill summary](../../results/dev128_conditional_backfill_20261120_153145/paired_summary.md)
 
+## Event and version retrieval diagnostic
+
+The closeout independently replays the teammate's committed method on the 128 development questions. It preserves the original E5-plus-dates baseline through exact request hashes and uses the same expanded pool for content fusion and version scoring. The review includes every question whose three automatic verdicts differ and two prespecified evidence probes, with probe priorities recorded before QA. The expanded repository suite passed all 49 tests. [Method and original run notes](../../docs/EVENT_MEMORY_EXPERIMENT.md) · [Replay manifest](../../results/event_memory_closeout_20261125/manifest.json) · [Frozen review rule](../../results/event_memory_closeout_20261125/review_plan.json) · [Paired results and evidence review](../../results/event_memory_closeout_20261125/EVIDENCE_REVIEW.md)
+
+```bash
+run=results/event_memory_replay
+.venv/bin/python -B scripts/run_event_memory.py prepare --full-dev --run-dir "$run"
+.venv/bin/python -B scripts/run_event_memory.py verify --run-dir "$run"
+.venv/bin/python -B scripts/plan_event_memory.py --run-dir "$run"
+.venv/bin/python -B scripts/run_event_memory.py qa --run-dir "$run"
+```
+
+For a review without inference, use the saved QA files from both runs alongside the archived retrieval and selection traces. The two archives contain byte-identical prepared inputs. The reconciliation traces three changes in grades to different answers generated for identical requests. The QA step requires the original loopback MLX server and pinned model. [Reconciliation and original files](../../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md)
+
 ## Trace representative examples
 
 Search each question ID in the paired predictions, then search for the message ID in the actual prompt context. The backfill field `original_e5_rank` records the pre-swap rank and `rank` records the position shown to the model. [Held-out evidence review](../../results/final_eval299_20261119_210500/evidence_audit.md) · [Backfill paired predictions](../../results/dev128_conditional_backfill_20261120_153145/paired_per_question.jsonl) · [Context A](../../results/dev128_conditional_backfill_20261120_153145/context_A.jsonl) · [Context C](../../results/dev128_conditional_backfill_20261120_153145/context_C.jsonl)

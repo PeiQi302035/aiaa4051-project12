@@ -37,9 +37,10 @@ BOLD = "Helvetica-Bold"
 def read_results():
     formal = ROOT / "results/date_verification_20261121/summary.json"
     healthcare = ROOT / "results/healthcare_date_validation_20261121/date_verification/summary.json"
+    event = ROOT / "results/event_memory_closeout_20261125/reconciliation_20261126/comparison.json"
     dev = Path(__file__).with_name("verified_counts.json")
     return (json.loads(formal.read_text()), json.loads(healthcare.read_text()),
-            json.loads(dev.read_text())["dev_main_full_exposed"][0])
+            json.loads(dev.read_text())["dev_main_full_exposed"][0], json.loads(event.read_text()))
 
 
 def paired_text(row):
@@ -138,7 +139,7 @@ def official_chart(pdf,x,y,stats):
     return y-37
 
 
-def middle(pdf, x, y, formal, healthcare, dev):
+def middle(pdf, x, y, formal, healthcare, dev, event):
     held_out = formal["official_automated_judge"]
     y = section(pdf, x, y, "Formal results", TEAL)
     y = official_chart(pdf, x, y, held_out)
@@ -161,10 +162,24 @@ def middle(pdf, x, y, formal, healthcare, dev):
     y = paragraph(pdf, f"Single-date matches where both answers parsed. Formal: <b>{paired_text(formal['date_paired'])}</b>. "
                   f"Healthcare: <b>{paired_text(healthcare['date_paired'])}</b>.", x, y, COLUMN, 24, 33)
     y -= 17
-    return paragraph(pdf, f"Single-message backfill moved from {dev['A_correct']}/{dev['n']} to "
+    y = paragraph(pdf, f"Single-message backfill moved from {dev['A_correct']}/{dev['n']} to "
                      f"{dev['C_correct']}/{dev['n']} on the primary development set. Paired 95% CI "
                      f"{interval_text(dev['paired_bootstrap_95_pp'])} percentage points.",
                      x, y, COLUMN, 24, 33)
+    y -= 50
+    y = section(pdf, x, y, "Event and version retrieval")
+    scores = event["by_condition"]
+    modes = ("dense_inline", "event_pool", "event_version")
+    score_lines = ["E5 + dates / Expanded pool / Version cues"]
+    for source, label in (("original", "Original"), ("replay", "Replay")):
+        values = " · ".join(f"{scores[mode][source]['overall']}/{event['questions']}" for mode in modes)
+        score_lines.append(f"{label} <b>{values}</b>")
+    y = paragraph(pdf, "<br/>".join(score_lines), x, y, COLUMN, 24, 33)
+    paired = event["replay_paired_results"]["dense_inline__event_version"]
+    return paragraph(pdf, "Same ordered context and 384 answer requests. Three verdicts changed after "
+                     "answers changed. Replay version cues vs. E5 + dates had a paired 95% CI of "
+                     f"{interval_text(paired['descriptive_paired_95_pp'])} points.",
+                     x, y-17, COLUMN, 24, 33, MUTED)
 
 
 def case_card(pdf, x, y, label, identifier, body, footer, tone, fill):
@@ -200,7 +215,7 @@ def right(pdf, x, y):
 
 
 def render(path):
-    formal, healthcare, dev = read_results()
+    formal, healthcare, dev, event = read_results()
     pdf=Canvas(str(path), pagesize=PAPER, pageCompression=1, invariant=1)
     pdf.setTitle("Evidence Selection and Date Grounding in Multi-Party Conversation Memory")
     pdf.setSubject("AIAA 4051 Project 12 poster")
@@ -215,7 +230,7 @@ def render(path):
     text(pdf,"GroupMemBench  /  Finance and Technology  /  60,000 messages  /  128 development and 299 held-out questions",
          EDGE,H-243,32,PALE)
     body=H-375
-    ends = [left(pdf, EDGE, body), middle(pdf, EDGE + COLUMN + GAP, body, formal, healthcare, dev),
+    ends = [left(pdf, EDGE, body), middle(pdf, EDGE + COLUMN + GAP, body, formal, healthcare, dev, event),
             right(pdf, EDGE + 2 * (COLUMN + GAP), body)]
     assert min(ends)>105, ends
     rule(pdf,EDGE,98,W-2*EDGE)

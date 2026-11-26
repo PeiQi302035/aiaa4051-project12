@@ -1,0 +1,361 @@
+{
+  "reviewer": "Codex AI",
+  "human_review": "not performed",
+  "condition_names": {
+    "A": "dense_inline",
+    "B": "event_pool",
+    "V": "event_version"
+  },
+  "automatic_discordances": 6,
+  "probes": 2,
+  "cases": [
+    {
+      "uid": "Finance/knowledge_update/knowledge_update_9",
+      "selection": "automatic_disagreement",
+      "question": "What is the current approach for stamping compliance metadata on holdings?",
+      "reference": "Instead, stamp those three fields only on holdings that affect disclosures, labels, or controls, and add decision log entries with legal rationale and exception status for anything borderline or unresolved.",
+      "support": [
+        {
+          "msg_node": "Msg_7010",
+          "quote": "on holdings affecting disclosures, labels, or controls",
+          "role": "direct revision",
+          "candidate_a_e5_rank": 1,
+          "candidate_bv_pool_position": 1,
+          "top10": {
+            "A": 1,
+            "B": 1,
+            "V": 1
+          }
+        },
+        {
+          "msg_node": "Msg_17711",
+          "quote": "Legal stamps owner, expiry, and clause citation in one record",
+          "role": "competing policy in the context",
+          "candidate_a_e5_rank": 2,
+          "candidate_bv_pool_position": 2,
+          "top10": {
+            "A": 2,
+            "B": 2,
+            "V": 2
+          }
+        }
+      ],
+      "auto": {
+        "A": true,
+        "B": true,
+        "V": false
+      },
+      "answer": {
+        "A": "The current approach for stamping compliance metadata on holdings involves stamping interpretation date, source version, and decision owner only on holdings affecting disclosures, labels, or controls, with decision log entries for borderline or unresolved cases including legal rationale and exception status.",
+        "B": "The current approach for stamping compliance metadata on holdings involves stamping interpretation date, source version, and decision owner only on holdings affecting disclosures, labels, or controls. For borderline or unresolved cases, a decision log entry with legal rationale and exception status is added.",
+        "V": "The current approach for stamping compliance metadata on holdings involves stamping interpretation date, source version, and decision owner only on holdings affecting disclosures, labels, or controls, with decision log entries for borderline or unresolved cases. Legal stamps owner, expiry, and clause citation in one record, and Compliance holds the exception log. Metadata is stamped in a centralized record, with a sweep to ensure consistency and defensibility."
+      },
+      "ai": {
+        "A": "Supported",
+        "B": "Supported",
+        "V": "Incorrect · mixes policies"
+      },
+      "diagnosis": "Synthesis regression. Msg_7010 remains #1 in all three inputs. V drops the legal rationale and exception status and adds a separate centralized stamping policy from Msg_17711 and related messages."
+    },
+    {
+      "uid": "Finance/user_implicit/user_implicit_1",
+      "selection": "automatic_disagreement",
+      "question": "Which teams am I asking to pressure-test the current assumptions for the decision criteria in the Risk: Misalignment with Sustainability Targets phase?",
+      "reference": "Finance, ESG, Ops, and Analytics are being asked to pressure-test the current assumptions against the spec.",
+      "support": [
+        {
+          "msg_node": "Msg_20416",
+          "quote": "I’m asking Finance, ESG, Ops, and Analytics to pressure-test the current assumptions",
+          "role": "direct request",
+          "candidate_a_e5_rank": 4,
+          "candidate_bv_pool_position": 4,
+          "top10": {
+            "A": 4,
+            "B": 4,
+            "V": 4
+          }
+        }
+      ],
+      "auto": {
+        "A": false,
+        "B": false,
+        "V": true
+      },
+      "answer": {
+        "A": "Finance, ESG, and Operations.",
+        "B": "Finance, ESG, Ops, Analytics, Sustainability, Portfolio",
+        "V": "Finance, ESG, Operations, and Analytics"
+      },
+      "ai": {
+        "A": "Incorrect · omits Analytics",
+        "B": "Incorrect · includes extra teams",
+        "V": "Supported"
+      },
+      "diagnosis": "Genuine gain in answer use. Msg_20416 is #4 throughout. A omits Analytics, B adds Sustainability and Portfolio, and V returns exactly the four teams."
+    },
+    {
+      "uid": "Technology/knowledge_update/knowledge_update_10",
+      "selection": "automatic_disagreement",
+      "question": "What is the current approach for handling the template structure in the report generation engine?",
+      "reference": "Instead of freezing the whole template, lock only the fixed fields and conditional shapes that are proven stable, while allowing late content changes in the remaining sections and targeting the identified binding/fetch hotspots directly.",
+      "support": [
+        {
+          "msg_node": "Msg_4334",
+          "quote": "freeze fixed fields + proven-stable conditional shapes",
+          "role": "direct revision",
+          "candidate_a_e5_rank": null,
+          "candidate_bv_pool_position": null,
+          "top10": {
+            "A": null,
+            "B": null,
+            "V": null
+          }
+        }
+      ],
+      "auto": {
+        "A": false,
+        "B": false,
+        "V": true
+      },
+      "answer": {
+        "A": "The current approach for handling the template structure in the report generation engine involves a balance between structural flexibility and stability. The team is considering a guarded schema with explicit extension points to reduce downstream surprises while allowing for flexibility. They are also evaluating the need for role-specific summaries versus a broader layout. The decision is pending final alignment on these details before proceeding.",
+        "B": "The current approach for handling the template structure in the report generation engine involves a balance between maintaining a structured template schema and allowing for some flexibility, with a focus on ensuring that the report generation engine can handle the complexity of real data and edge cases. The team is leaning towards a \"guarded schema with explicit extension points\" to reduce downstream surprises without slowing down the development process.",
+        "V": "The current approach for handling the template structure in the report generation engine involves a balance between flexibility and structural constraints, with a leaning towards a guarded schema with explicit extension points to reduce downstream surprises while allowing for controlled changes."
+      },
+      "ai": {
+        "A": "Incorrect",
+        "B": "Incorrect",
+        "V": "Partial · judge over-accepts"
+      },
+      "diagnosis": "Candidate recall gap and judge over-acceptance. Msg_4334 is outside all three pools. The accepted V answer omits the locked fixed fields and stable shapes, the late content allowance and the binding/fetch fix."
+    },
+    {
+      "uid": "Technology/knowledge_update/knowledge_update_27",
+      "selection": "automatic_disagreement",
+      "question": "What is the team's current approach to freezing the release sequence?",
+      "reference": "Instead of freezing the gate order now, keep the sequence open and only freeze the UX copy until the dependency window and rollback decision point are explicitly confirmed in-thread.",
+      "support": [
+        {
+          "msg_node": "Msg_4703",
+          "quote": "hold the sequence open and only lock the UX copy until the rollback point and dependency window are confirmed",
+          "role": "complete revision",
+          "candidate_a_e5_rank": null,
+          "candidate_bv_pool_position": null,
+          "top10": {
+            "A": null,
+            "B": null,
+            "V": null
+          }
+        },
+        {
+          "msg_node": "Msg_3829",
+          "quote": "We should not freeze the sequence yet",
+          "role": "partly corroborating anti-freeze passage",
+          "candidate_a_e5_rank": 9,
+          "candidate_bv_pool_position": 9,
+          "top10": {
+            "A": 9,
+            "B": null,
+            "V": null
+          }
+        }
+      ],
+      "auto": {
+        "A": true,
+        "B": false,
+        "V": false
+      },
+      "answer": {
+        "A": "The team's current approach to freezing the release sequence involves confirming the exact version and rollback ownership from @Platform and @QA, along with validation from @Infra and @ReleaseEngineering on environment constraints and fallback behavior. The sequence is held open until these confirmations are in-thread and the gate order is explicit.",
+        "B": "The team's current approach to freezing the release sequence involves confirming QA's test window and hard blockers, Infra's environment constraints, and explicit confirmations from Platform and QA on deployment sequence and rollback ownership, along with SRE and CI/CD confirmations on rollback timing and promotion behavior, before locking the sequence.",
+        "V": "The team's current approach to freezing the release sequence involves confirming QA's test window and hard blockers by Friday (2025-07-18), Infra's environment constraints, and explicit confirmation from Platform and QA on deployment sequence and rollback ownership. The release sequence is to be frozen once these confirmations are received, with specific deadlines for each task."
+      },
+      "ai": {
+        "A": "Partial · judge over-accepts",
+        "B": "Incorrect · omits copy-only scope",
+        "V": "Incorrect · omits copy-only scope"
+      },
+      "diagnosis": "B and V displace A's anti-freeze passage Msg_3829 at #9. The complete update Msg_4703 is outside all three pools. A retains the hold but misses the UX-copy exception, so its accepted grade is too generous."
+    },
+    {
+      "uid": "Technology/knowledge_update/knowledge_update_3",
+      "selection": "automatic_disagreement",
+      "question": "What is the current plan for handling convention tagging in the QA process?",
+      "reference": "Move convention tagging into the primary QA checklist for the flagged rule family only, while keeping broader channel-wide convention tagging deferred until recall stabilizes.",
+      "support": [
+        {
+          "msg_node": "Msg_4055",
+          "quote": "keep broader channel-wide convention tagging deferred until recall stabilizes",
+          "role": "direct update",
+          "candidate_a_e5_rank": 3,
+          "candidate_bv_pool_position": 3,
+          "top10": {
+            "A": 3,
+            "B": 3,
+            "V": 3
+          }
+        },
+        {
+          "msg_node": "Msg_5251",
+          "quote": "Convention becomes a primary signal for that flagged family only",
+          "role": "later confirmation",
+          "candidate_a_e5_rank": 38,
+          "candidate_bv_pool_position": 38,
+          "top10": {
+            "A": null,
+            "B": null,
+            "V": 8
+          }
+        }
+      ],
+      "auto": {
+        "A": false,
+        "B": false,
+        "V": true
+      },
+      "answer": {
+        "A": "The current plan is to hold convention tags until the matcher versus parser-path split lands, with QA keeping file-level examples and severity as metadata and engineering returning the split by rule family and failure mode first.",
+        "B": "The current plan is to hold convention tags until the matcher versus parser-path split lands, with QA focusing on file-level examples and severity as metadata. Once the split lands, QA will reattach convention and severity metadata. Additionally, convention tagging is being moved into the primary QA checklist for the affected rule family.",
+        "V": "The current plan is to hold convention tags until the matcher versus parser-path split lands, with QA focusing on file-level examples and severity as metadata. Once the split lands, QA can reattach convention and severity metadata. Convention tagging is also being moved into the primary QA checklist for the affected rule family, while broader channel-wide convention tagging is deferred until recall stabilizes."
+      },
+      "ai": {
+        "A": "Incorrect · old rule",
+        "B": "Partial · conflicting rules",
+        "V": "Partial · judge over-accepts"
+      },
+      "diagnosis": "All contexts retain the new decision at #3. V adds a confirmation at #8 and gives the scoped update and deferral condition, yet also tells QA to hold convention tags until the old engineering split. This is a partial improvement with a material contradiction."
+    },
+    {
+      "uid": "Technology/knowledge_update/knowledge_update_5",
+      "selection": "automatic_disagreement",
+      "question": "What is the current plan for handling `missing_location` and `needs_triage` in v1?",
+      "reference": "Freeze v1 with `missing_location` and `needs_triage` in logs only, keep the reviewer UI to a single generic low-confidence badge, and defer explicit UI surfacing until v1.1 after the audit-field and reviewer-behavior questions are validated.",
+      "support": [
+        {
+          "msg_node": "Msg_5030",
+          "quote": "reviewer UI gets one generic low-confidence badge",
+          "role": "direct v1 revision",
+          "candidate_a_e5_rank": 3,
+          "candidate_bv_pool_position": 3,
+          "top10": {
+            "A": 3,
+            "B": 3,
+            "V": 3
+          }
+        },
+        {
+          "msg_node": "Msg_4434",
+          "quote": "For audit and eval, logs are mandatory",
+          "role": "earlier design question, not a final decision",
+          "candidate_a_e5_rank": 29,
+          "candidate_bv_pool_position": 29,
+          "top10": {
+            "A": null,
+            "B": 7,
+            "V": null
+          }
+        }
+      ],
+      "auto": {
+        "A": false,
+        "B": false,
+        "V": true
+      },
+      "answer": {
+        "A": "The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only, with no explicit UI surfacing. They will be present in logs but not in the reviewer UI, and the v1 scope is frozen with the final copy locked for the July 28 handoff.",
+        "B": "The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only and include them in logs, with no extra workflow polish.",
+        "V": "The current plan for handling `missing_location` and `needs_triage` in v1 is to treat them as UI badges only and in logs, with no extra workflow polish. The UI contract is frozen as minimal, and these states are part of the v1 contract with explicit handling in UI and logs."
+      },
+      "ai": {
+        "A": "Incorrect · internally inconsistent",
+        "B": "Incorrect · named UI badges",
+        "V": "Incorrect · judge over-accepts"
+      },
+      "diagnosis": "All three retain Msg_5030 at #3. V asserts named UI handling despite the logs-only rule and misses the generic badge and v1.1 deferral. The replay's accepted answer is V; the teammate notes describe an accepted B answer, which cannot be matched without the original artifacts."
+    },
+    {
+      "uid": "Finance/knowledge_update/knowledge_update_22",
+      "selection": "preselected_probe",
+      "question": "What is the current approach for first-pass triage in the pilot process?",
+      "reference": "Move to a joint Ops/Support first-pass triage for anything touching handoffs, training effort, or coverage, with Product still only pulled in for scope changes or unresolved tradeoffs.",
+      "support": [
+        {
+          "msg_node": "Msg_5454",
+          "quote": "for anything touching handoffs, training effort, or coverage",
+          "role": "complete update",
+          "candidate_a_e5_rank": 18,
+          "candidate_bv_pool_position": 18,
+          "top10": {
+            "A": null,
+            "B": 9,
+            "V": 6
+          }
+        },
+        {
+          "msg_node": "Msg_5476",
+          "quote": "Ops + Support first-pass triage",
+          "role": "partial confirmation",
+          "candidate_a_e5_rank": 6,
+          "candidate_bv_pool_position": 6,
+          "top10": {
+            "A": 6,
+            "B": 6,
+            "V": 7
+          }
+        }
+      ],
+      "auto": {
+        "A": true,
+        "B": true,
+        "V": true
+      },
+      "answer": {
+        "A": "The current approach for first-pass triage in the pilot process involves Ops and Support owning the initial triage, with only scope changes or pilot-signal risks routed to Product for sign-off. This ensures that the team can focus on critical issues while maintaining a clear lane for the July 18 deadline.",
+        "B": "The current approach for first-pass triage in the pilot process involves Ops and Support owning the initial triage, with Product only stepping in for scope changes or exceptions that could affect the pilot signal. This ensures efficient decision-making and keeps the workflow moving, with specific emphasis on catching issues related to training readiness, handoff timing, and support coverage before the July 18 deadline.",
+        "V": "Ops and Support take the lead in first-pass triage, with Product only stepping in for scope changes or unresolved tradeoffs"
+      },
+      "ai": {
+        "A": "Partial",
+        "B": "Partial · richer scope",
+        "V": "Partial"
+      },
+      "diagnosis": "Known evidence moved from E5 rank 18 to B #9 and V #6, while a shorter confirmation was already present in all inputs. All three automated labels agree. Missing or paraphrased conditions still distinguish the answers."
+    },
+    {
+      "uid": "Finance/knowledge_update/knowledge_update_30",
+      "selection": "preselected_probe",
+      "question": "What is the current approach for handling merges when Finance signoff is pending?",
+      "reference": "Instead of blocking the merge until live Finance signoff, proceed with a conditional merge into the branch using the frozen contract and archived lineage snapshot, then require Finance to approve the rerun results before release.",
+      "support": [
+        {
+          "msg_node": "Msg_3163",
+          "quote": "conditional merge into the branch, validate the diff against the frozen snapshot",
+          "role": "direct update",
+          "candidate_a_e5_rank": null,
+          "candidate_bv_pool_position": 86,
+          "top10": {
+            "A": null,
+            "B": null,
+            "V": null
+          }
+        }
+      ],
+      "auto": {
+        "A": false,
+        "B": false,
+        "V": false
+      },
+      "answer": {
+        "A": "The current approach for handling merges when Finance signoff is pending involves freezing the current mappings and handling exceptions through a controlled process, such as a delta log or bounded exception list, to avoid carrying known defects into operations. This approach is supported by multiple team members' discussions in the retrieved passages.",
+        "B": "The current approach for handling merges when Finance signoff is pending involves freezing the current mappings and handling exceptions through a controlled process, with Finance sign-off being considered as part of this process.",
+        "V": "The current approach for handling merges when Finance signoff is pending involves freezing the current mappings and handling exceptions through a controlled process, with Finance sign-off being considered as part of this process."
+      },
+      "ai": {
+        "A": "Incorrect",
+        "B": "Incorrect",
+        "V": "Incorrect"
+      },
+      "diagnosis": "Expansion finds Msg_3163 at shared-pool position #86 but neither reranker selects it for Top 10. All answers miss the conditional merge before Finance approval of the rerun."
+    }
+  ]
+}

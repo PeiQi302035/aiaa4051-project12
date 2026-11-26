@@ -1,0 +1,168 @@
+{
+  "stage": "development_full",
+  "selection_note": "All 128 development questions; no original held-out queries",
+  "questions": 128,
+  "held_out_questions_run": 0,
+  "limitation": "All development questions; method was developed using this split; not an untouched test estimate",
+  "retrieval": {
+    "event_pool": {
+      "gated": 24,
+      "changed_contexts": 24,
+      "mean_new_messages": 0.6953125,
+      "mean_expanded_candidates": 3.75
+    },
+    "event_version": {
+      "gated": 24,
+      "changed_contexts": 24,
+      "mean_new_messages": 0.7890625,
+      "mean_expanded_candidates": 3.75
+    }
+  },
+  "automatic_scores": {
+    "dense_inline": {
+      "correct": 48,
+      "total": 128,
+      "by_type": {
+        "abstention": {
+          "n": 17,
+          "correct": 11
+        },
+        "knowledge_update": {
+          "n": 21,
+          "correct": 7
+        },
+        "multi_hop": {
+          "n": 26,
+          "correct": 13
+        },
+        "temporal": {
+          "n": 25,
+          "correct": 5
+        },
+        "term_ambiguity": {
+          "n": 27,
+          "correct": 5
+        },
+        "user_implicit": {
+          "n": 12,
+          "correct": 7
+        }
+      },
+      "truncated_answers": 0,
+      "logical_input_tokens": 273160,
+      "logical_request_seconds": 1325.849925124552
+    },
+    "event_pool": {
+      "correct": 49,
+      "total": 128,
+      "by_type": {
+        "abstention": {
+          "n": 17,
+          "correct": 11
+        },
+        "knowledge_update": {
+          "n": 21,
+          "correct": 8
+        },
+        "multi_hop": {
+          "n": 26,
+          "correct": 13
+        },
+        "temporal": {
+          "n": 25,
+          "correct": 5
+        },
+        "term_ambiguity": {
+          "n": 27,
+          "correct": 5
+        },
+        "user_implicit": {
+          "n": 12,
+          "correct": 7
+        }
+      },
+      "truncated_answers": 0,
+      "logical_input_tokens": 272621,
+      "logical_request_seconds": 1396.7147549567744
+    },
+    "event_version": {
+      "correct": 49,
+      "total": 128,
+      "by_type": {
+        "abstention": {
+          "n": 17,
+          "correct": 11
+        },
+        "knowledge_update": {
+          "n": 21,
+          "correct": 7
+        },
+        "multi_hop": {
+          "n": 26,
+          "correct": 13
+        },
+        "temporal": {
+          "n": 25,
+          "correct": 5
+        },
+        "term_ambiguity": {
+          "n": 27,
+          "correct": 5
+        },
+        "user_implicit": {
+          "n": 12,
+          "correct": 8
+        }
+      },
+      "truncated_answers": 0,
+      "logical_input_tokens": 272865,
+      "logical_request_seconds": 1390.9092347057885
+    }
+  },
+  "paired": {
+    "dense_inline__event_pool": {
+      "n": 128,
+      "A_correct": 48,
+      "B_correct": 49,
+      "gains": 2,
+      "losses": 1,
+      "delta_pp": 0.78125,
+      "descriptive_paired_95_pp": [
+        -1.5625,
+        3.90625
+      ]
+    },
+    "dense_inline__event_version": {
+      "n": 128,
+      "A_correct": 48,
+      "B_correct": 49,
+      "gains": 3,
+      "losses": 2,
+      "delta_pp": 0.78125,
+      "descriptive_paired_95_pp": [
+        -2.34375,
+        4.6875
+      ]
+    },
+    "event_pool__event_version": {
+      "n": 128,
+      "A_correct": 49,
+      "B_correct": 49,
+      "gains": 2,
+      "losses": 2,
+      "delta_pp": 0.0,
+      "descriptive_paired_95_pp": [
+        -3.125,
+        3.125
+      ]
+    }
+  },
+  "resources": {
+    "actual_new_answer_calls": 46,
+    "actual_new_judge_calls": 45,
+    "actual_request_seconds": 615.7036864151014,
+    "actual_input_tokens": 100010,
+    "actual_peak_mlx_bytes": 3168313616,
+    "note": "Actual new work above; logical per-condition costs below include exact-input replay observations"
+  }
+}

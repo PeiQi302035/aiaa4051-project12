@@ -43,3 +43,9 @@ logs/*
 !/reports/submission_20261120/COURSE_REPORT_PRE_DATE_AUDIT.pdf
 !/reports/submission_20261120/CLOSEOUT.md
 /results/.date-audit-release.*/
+
+# Development-only event retrieval closeout. Checkpoints and console logs stay local.
+!/results/event_memory_closeout_20261125/
+/results/event_memory_closeout_20261125/*.log
+/results/event_memory_closeout_20261125/qa.lock
+/results/event_memory_closeout_20261125/qa.sqlite3*

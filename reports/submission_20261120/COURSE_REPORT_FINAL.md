@@ -1,6 +1,6 @@
 # Evidence Selection and Date Grounding in Multi-Party Conversation Memory
 
-AIAA 4051 NLP · Project 12 · Group report · 21 November 2026
+AIAA 4051 NLP · Project 12 · Group report · 26 November 2026
 
 ## Abstract
 
@@ -126,7 +126,7 @@ Of 299 questions, 94 explicitly ask for a single date with an unambiguous date-o
 
 **Correct calendar date, wrong event.** Technology temporal_14 asks when feedback was requested. Msg_17440 was posted on July 27 and says feedback is due tomorrow. E5 annotated selected July 28, the delivery deadline. The model still needs to identify which event the question asks about.
 
-The follow-up evidence review used OpenAI Codex. The audit records identify the agent as Codex AI and do not specify an underlying model ID. The review examined all 61 formal E5 automatic verdict disagreements and eight sampled agreements (four from each agreement stratum). It confirmed 24 of the 44 automated gains and eight of the 17 regressions as substantive. Nine of the 69 reviewed questions had at least one unresolved answer. For Technology multi_hop_38, both answers expressed the same freeze condition from Msg_20857, but the judge accepted only one. We retain automated scores and report the audit separately. [Audit protocol and counts](../defense_20261120/reliability/CONCLUSION.md)
+Codex AI reviewed all 61 formal E5 grading disagreements and eight sampled agreements. The model ID was unrecorded. Codex identified 24 substantive gains and eight regressions, with nine reviewed questions unresolved. In Technology multi_hop_38, both answers gave the freeze condition from Msg_20857, but the judge accepted only one. We retain the automatic scores. [Audit protocol and counts](../defense_20261120/reliability/CONCLUSION.md)
 
 ### 6.2 Conditional single-message backfill
 
@@ -142,7 +142,11 @@ Condition A uses E5 plus date annotation. C searches ranks 11 to 100 for evidenc
 - **Evidence displaced.** Technology multi_hop_13 lost Msg_1926, the only explicit first-duplicate-then-replay instruction. C omitted the order.
 - **Evidence present but overlooked.** Finance multi_hop_17 gained Msg_19653, which specifies the feedback schema. C still gave the competing pilot-flow suggestion from Msg_9071.
 
-The primary set had 17 changed contexts. The three automated gains and two losses include one apparent loss where both answers missed necessary details under AI review. C remains a development diagnostic. A separate short-prompt test scored 14/40 and 16/40, with temporal accuracy unchanged at 3/16 and AI review confirming 13 correct answers per condition. [Backfill trajectories](RESULTS_AND_REPRODUCTION.md) · [Short-prompt audit](../../results/dev_date_binding_ai_audit_20261120_145849/paired_summary.md)
+The primary set changed 17 contexts. One automatic loss was incorrect in both conditions under AI review. C remains a development diagnostic. A separate short-prompt test scored 14/40 and 16/40, with 13 confirmed by AI review for each condition. [Backfill trajectories](RESULTS_AND_REPRODUCTION.md) · [Short-prompt audit](../../results/dev_date_binding_ai_audit_20261120_145849/paired_summary.md)
+
+### 6.3 Event and version retrieval
+
+For E5 plus dates, expanded content retrieval and version scoring on the same pool, the original dev128 scores were 48/128, 49/128 and 49/128. The replay scored 48/128, 47/128 and 50/128. All 384 answer requests matched across runs. Three verdicts changed after the generated answer changed, while all identical judge requests kept the same verdict. The version replay gained 1.56 points over E5 plus dates (paired 95% CI [-2.34, +5.47]). In eight reviewed replay cases, Codex AI found one of four automatic version gains fully supported. The version method remains a development diagnostic. [Paired run reconciliation](../../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md)
 
 <!-- pagebreak -->
 

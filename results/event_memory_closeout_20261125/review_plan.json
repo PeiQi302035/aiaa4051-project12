@@ -1,0 +1,37 @@
+{
+  "version": "74f1aef4af336f509066d84b698a9f0358ba9541",
+  "selection": "All UIDs with different automatic grades across A, B and V in this replay, plus two previously reviewed evidence probes with unchanged automatic grades, in priority order below. Probe priority uses the 2026-11-20 AI evidence-rank archive and is frozen before new QA.",
+  "probes": [
+    {
+      "uid": "Finance/knowledge_update/knowledge_update_22",
+      "known_ids": [
+        "Msg_5454"
+      ]
+    },
+    {
+      "uid": "Technology/knowledge_update/knowledge_update_27",
+      "known_ids": [
+        "Msg_4703"
+      ]
+    },
+    {
+      "uid": "Finance/knowledge_update/knowledge_update_30",
+      "known_ids": [
+        "Msg_3163"
+      ]
+    },
+    {
+      "uid": "Finance/knowledge_update/knowledge_update_4",
+      "known_ids": [
+        "Msg_4571"
+      ]
+    }
+  ],
+  "designed_comparison": {
+    "A": "dense_inline",
+    "B": "event_pool",
+    "V": "event_version"
+  },
+  "access": "Only saved development references and known supports for review after retrieval. Never pass them to the selector or answering model.",
+  "human_review": "not performed"
+}
