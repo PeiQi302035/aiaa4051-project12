@@ -18,7 +18,7 @@ We investigated how language models find and use evidence in long multi-party co
 ## Course deliverables
 
 - [Final report (PDF)](reports/submission_20261120/COURSE_REPORT_FINAL.pdf) · [Report source](reports/submission_20261120/COURSE_REPORT_FINAL.md) · [Poster (PDF)](reports/submission_20261120/POSTER_FINAL.pdf)
-- [Offline presentation](reports/defense_20261120/demo/index.html) · [Backup PDF](reports/defense_20261120/demo/DEFENSE_BACKUP.pdf) · [Presentation running order](reports/defense_20261120/DEFENSE_ROUTE.md) · [Speaker notes](reports/submission_20261120/DEFENSE_SCRIPT.md). For the HTML, use **Download raw file** on GitHub and open the downloaded file in a browser.
+- [Offline presentation](reports/defense_20261120/demo/index.html) · [English defense script](reports/defense_20261120/OFFLINE_DEFENSE_SCRIPT.md) · [Backup PDF](reports/defense_20261120/demo/DEFENSE_BACKUP.pdf) · [Presentation running order](reports/defense_20261120/DEFENSE_ROUTE.md) · [Poster speaker notes](reports/submission_20261120/DEFENSE_SCRIPT.md). Use **Download raw file** on GitHub to save the HTML or the script. Open the downloaded HTML in a browser.
 - [Results and reproduction guide](reports/submission_20261120/RESULTS_AND_REPRODUCTION.md) · [Per-question AI audit notes (Chinese)](reports/defense_20261120/reliability/AI_REVIEW_TABLE.md) · [Paired statistics](reports/defense_20261120/reliability/paired_stats.json)
 
 ## Set up the project
