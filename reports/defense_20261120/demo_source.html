@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit}button,summary{cursor:pointer}button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #a34b16;outline-offset:4px}
 [hidden]{display:none!important}button:disabled{opacity:.42;cursor:default}.shell{max-width:1440px;margin:auto;padding-inline:clamp(20px,4vw,64px)}
 .top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:2}.top-row{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px}.brand{font-weight:740;letter-spacing:.08em;font-size:.86rem}.mode{color:#fff;background:transparent;border:1px solid #b3d1c3;border-radius:999px;padding:7px 16px;white-space:nowrap}
-.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding-bottom:8px}.nav button{color:#deebe4;background:transparent;border:0;border-bottom:3px solid transparent;padding:7px 4px;text-align:left;font-weight:650;min-width:0}.nav button[aria-current="step"]{color:#fff;border-bottom-color:#b7e7c9}.nav .index{font-variant-numeric:tabular-nums;color:#b7cfbf;margin-right:7px;font-size:.8rem}.nav button:hover,.mode:hover{background:#24443b}
+.nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-bottom:8px}.nav button{color:#deebe4;background:transparent;border:0;border-bottom:3px solid transparent;padding:7px 4px;text-align:left;font-weight:650;min-width:0}.nav button[aria-current="step"]{color:#fff;border-bottom-color:#b7e7c9}.nav .index{font-variant-numeric:tabular-nums;color:#b7cfbf;margin-right:7px;font-size:.8rem}.nav button:hover,.mode:hover{background:#24443b}
 .chapter{padding-block:clamp(27px,5vh,67px) 32px;scroll-margin-top:130px}.eyebrow{font-weight:750;letter-spacing:.09em;color:var(--green);font-size:.87rem;margin:0 0 8px}.title{font-family:Georgia,serif;font-size:clamp(2.3rem,4.8vw,4.4rem);letter-spacing:-.04em;line-height:1.06;margin:0 0 .32em;font-weight:800;text-wrap:balance}.chapter:not(#problem) .title{font-size:clamp(1.85rem,3.45vw,3.3rem)}h2,h3,p{margin-top:0}h2{font-size:1.25rem;margin-bottom:10px}h3{font-size:1rem;margin-bottom:6px}.lead{font-size:clamp(1rem,1.65vw,1.42rem);line-height:1.55;color:var(--muted);max-width:55em}.uid,.source,code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}.source{font-size:.73rem;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}.source ul{margin-bottom:9px;padding-left:1.3em}code{font-size:.85em}.grid{display:grid;gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .panel{padding:clamp(15px,2vw,28px);border:1px solid var(--line);border-radius:var(--round);background:var(--white);min-width:0}.mint{background:var(--mint)}.cream{background:var(--cream);border-color:#ddbdab}.panel p:last-child,.panel blockquote:last-child{margin-bottom:0}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:start}.hero .title{margin-top:17px}.hero-quote{margin:24px 0 0;background:var(--green);color:#fff;border:0;border-radius:var(--round);padding:clamp(24px,4vw,50px)}.hero-quote strong{display:block;font:700 clamp(1.8rem,3.9vw,3rem)/1.1 ui-monospace,monospace;margin:12px 0 20px;color:#d1efdc}.hero-quote p{line-height:1.5}.hero-quote p:last-child{margin-bottom:0}.hero-sub{margin-top:23px}.hero-sub .panel{line-height:1.55}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px}.step{padding:12px 14px;border-top:3px solid var(--green);background:#e8eee8;color:var(--ink)}.step strong{display:block;margin-bottom:3px}.step small{display:block;color:var(--muted);line-height:1.4}
@@ -21,7 +21,7 @@
 .case-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}.case-head h2{margin:0}.case-segment .panel{padding:17px}.case-kicker{font-size:.82rem;color:var(--muted);margin-bottom:8px}.case-delta{background:#e8eee8;padding:7px 12px;border-radius:8px;font-size:.88rem;margin:6px 0 10px}.case-conclusion{margin:12px 0 0;border-left:4px solid var(--green);padding:7px 12px;font-weight:700;line-height:1.43}.case-source{margin-top:12px}
 .big-note{font-size:clamp(1.03rem,1.65vw,1.3rem);line-height:1.55}.outcome-pair{margin-top:16px}.outcome-pair b{font-size:clamp(1.4rem,2.6vw,2.25rem);letter-spacing:-.02em}.closing-line{margin:24px 0 0;border-top:2px solid var(--green);padding:13px 0;font-size:1.17rem;font-weight:700}
 .controlbar{border-top:1px solid var(--line);margin:6px auto 18px}.control-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px}.controls button{border:1px solid var(--green);background:#fff;border-radius:7px;color:var(--green);padding:5px 12px}.controls button:last-child:not(:disabled){background:var(--green);color:white}.kbd-help{color:var(--muted);font-size:.77rem}.present .shell{max-width:1600px}.present .chapter{padding-top:clamp(18px,3.4vh,45px)}.present .title{font-size:clamp(2.25rem,4.8vw,4.1rem)}.present .hero .title{font-size:clamp(2.5rem,5.05vw,4.6rem)}.present .lead{font-size:clamp(1.12rem,2vw,1.5rem)}.present .answer,.present .passage{font-size:1rem}
-noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:root{font-size:16px}.hero,.data-grid,.date-layout{grid-template-columns:1fr}.hero-quote{margin-top:0}.hero-sub{margin-top:13px}.chapter{padding-top:25px}}@media(max-width:600px){.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav .index{display:none}.nav button{font-size:.83rem;text-align:center}.two,.three,.steps{grid-template-columns:1fr}.case-head{display:block}.top-row{min-height:52px}.bar-row{grid-template-columns:100px 1fr 72px}.control-row{align-items:flex-start;flex-direction:column;padding-block:10px}.source{font-size:.7rem}}
+noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:root{font-size:16px}.hero,.data-grid,.date-layout{grid-template-columns:1fr}.hero-quote{margin-top:0}.hero-sub{margin-top:13px}.chapter{padding-top:25px}}@media(max-width:600px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))}.nav .index{display:none}.nav button{font-size:.83rem;text-align:center}.two,.three,.steps{grid-template-columns:1fr}.case-head{display:block}.top-row{min-height:52px}.bar-row{grid-template-columns:100px 1fr 72px}.control-row{align-items:flex-start;flex-direction:column;padding-block:10px}.source{font-size:.7rem}}
 @media(max-height:800px) and (min-width:881px){
 .present .top-row{min-height:49px}.present .nav{padding-bottom:5px}.present .nav button{padding-block:5px}
 .present .chapter{padding-block:17px 16px}.present .chapter:not(#problem) .title{font-size:2.45rem}
@@ -31,10 +31,12 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
 }
 .validation-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .validation-grid p{line-height:1.45;margin-bottom:8px}
-.validation-grid .validation-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:.86rem}
+.validation-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:.86rem}
 .validation-table th,.validation-table td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left}
 .validation-table th:not(:first-child),.validation-table td:not(:first-child){text-align:right}
 .calendar-case{line-height:1.45;padding:8px 10px;background:#e8eee8;border-radius:8px;font-size:.87rem}
+.event-decision{margin-top:14px;border-left:4px solid var(--green);padding:9px 15px;background:#e8eee8;line-height:1.45}
+.event-decision h2{margin-bottom:5px}.event-decision p{margin:0 0 5px}.event-decision p:last-child{margin-bottom:0}
 @media(max-width:880px){.validation-grid{grid-template-columns:1fr}}
 @media print{ @page{size:320mm 180mm;margin:0}.top,.controlbar,.switch,.print-hide{display:none!important}body{background:var(--paper);-webkit-print-color-adjust:exact;print-color-adjust:exact}.shell{max-width:none;padding-inline:0}.print-card{height:179mm;padding:12mm 14mm 10mm;break-after:page;overflow:hidden;position:relative}.print-card:last-child{break-after:auto}.print-card .chapter{padding:0}.print-card .title{font-size:1.92rem;margin-bottom:.3em}.print-card .hero .title{font-size:2.85rem}.print-card .lead{font-size:1rem;margin-bottom:11px}.print-card .panel{padding:13px}.print-card .source{display:none}.print-card .hero{grid-template-columns:1.4fr 1fr}.print-card .hero-quote{margin:0}.print-card .date-layout,.print-card .data-grid{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:stretch}.print-card .steps{grid-template-columns:repeat(3,minmax(0,1fr))}.print-card .two{grid-template-columns:repeat(2,minmax(0,1fr))}.print-card .review-panel p{margin-bottom:7px}.print-card details{margin-top:5px}.print-card .passage,.print-card .answer{font-size:.86rem}.print-card .well{max-height:95px}.print-card .standalone-case{margin-bottom:10px}.print-card .print-fragment{margin:6px 0;line-height:1.34;font-family:ui-monospace,monospace;font-size:.83rem;overflow-wrap:anywhere}.print-card .print-footer{position:absolute;bottom:7mm;left:14mm;right:14mm;border-top:1px solid var(--line);padding-top:6px;color:var(--muted);font-size:.73rem}.print-card .steps{margin-bottom:10px}}
 </style>
@@ -52,7 +54,8 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
     <button data-chapter="2" type="button"><span class="index">03</span>Results</button>
     <button data-chapter="3" type="button"><span class="index">04</span>Checks</button>
     <button data-chapter="4" type="button"><span class="index">05</span>Cases</button>
-    <button data-chapter="5" type="button"><span class="index">06</span>Conclusion</button>
+    <button data-chapter="5" type="button"><span class="index">06</span>Dev Replay</button>
+    <button data-chapter="6" type="button"><span class="index">07</span>Conclusion</button>
   </nav>
 </div>
 </header>
@@ -172,6 +175,37 @@ noscript{display:block;margin:10px;text-align:center}@media(max-width:880px){:ro
   <div class="switch" id="case-picks" aria-label="Backfill cases"></div>
   <div id="case-card"></div>
   <details class="source case-source"><summary>Sources · Retrieval traces, raw answers and AI evidence review</summary><div id="case-source"></div></details>
+</section>
+<section class="chapter" id="event-replay" aria-labelledby="event-replay-title" hidden>
+  <p class="eyebrow">Development only · Original run and replay</p>
+  <h1 class="title" id="event-replay-title">Why the development scores moved</h1>
+  <div class="data-grid validation-grid">
+    <div class="panel">
+      <h2>Automatic scores on the same questions</h2>
+      <table class="validation-table" aria-label="Original and replayed development scores">
+        <thead><tr><th scope="col">Condition</th><th scope="col">Original</th><th scope="col">Replay</th></tr></thead>
+        <tbody id="event-replay-rows"></tbody>
+      </table>
+    </div>
+    <div class="panel mint">
+      <h2>Where the scores diverged</h2>
+      <p id="event-replay-requests"></p>
+      <p class="detail-label" id="event-replay-judge"></p>
+    </div>
+  </div>
+  <div class="event-decision">
+    <h2>Why we keep E5 + dates</h2>
+    <p id="event-replay-control"></p>
+    <p id="event-replay-decision"></p>
+  </div>
+  <details class="print-hide" id="event-replay-example">
+    <summary>Open a changed answer about v1 UI states</summary>
+    <p class="uid" id="event-replay-example-uid"></p>
+    <p class="detail-label" id="event-replay-reference"></p>
+    <p class="detail-label">The AI review found both answers put the named states in the UI. The automated judge accepted the replay answer.</p>
+    <div class="grid two" id="event-replay-answers"></div>
+  </details>
+  <details class="source"><summary>Sources · Original and replayed results</summary><div id="event-replay-source"></div></details>
 </section>
 <section class="chapter" id="conclusion" aria-labelledby="conclusion-title" hidden>
   <p class="eyebrow">Conclusion · Final method and development diagnostic</p>
@@ -437,6 +471,34 @@ sources(by("validation-source"), "Read the saved outputs and denominators",
   h ? [calendar.source, h.source] : [calendar.source]);
 sources(by("case-source"),"Find the case by its full question ID",
   ["per_question.md", "context_A.jsonl", "context_C.jsonl", "paired_per_question.jsonl","ai_changed_case_review.md"].map(x=>data.dev_source+"/"+x));
+const replay = data.event_replay;
+for (const score of replay.scores) {
+  const row = element("tr");
+  const name = element("th", score.name);
+  name.scope = "row";
+  row.append(name, element("td", pair(score.original, replay.n)), element("td", pair(score.replay, replay.n)));
+  by("event-replay-rows").append(row);
+}
+set("event-replay-requests", "Same ordered Top 10 and " + replay.answer_request_pairs
+  + " identical answer requests. The model gave different answers in " + replay.changed_answers
+  + " rows, and " + replay.changed_grades + " of those changes flipped the grade.");
+set("event-replay-judge", replay.identical_judge_requests + " identical judge requests, "
+  + replay.changed_grades_for_identical_judge_requests + " verdict changes. The cause of the generation differences is unresolved.");
+set("event-replay-control", "Version cues tied the expanded-pool control in the original run. "
+  + "In the replay, the paired 95% interval for adding the cues was " + interval(replay.version_vs_pool_ci)
+  + " percentage points, including zero.");
+set("event-replay-decision", "The formal date test kept the same messages and improved from "
+  + pair(oldStats.raw, oldStats.n) + " to " + pair(oldStats.annotation, oldStats.n)
+  + ". E5 + dates remains the final method.");
+set("event-replay-example-uid", replay.example.uid);
+set("event-replay-reference", "Reference: " + replay.example.reference);
+for (const [label, answer] of [["Original", replay.example.original], ["Replay", replay.example.replay]]) {
+  const card = element("div", "", "panel");
+  card.append(element("h3", label + " · Auto judge: " + (answer.correct ? "Correct" : "Incorrect")),
+    element("p", answer.answer, "answer"));
+  by("event-replay-answers").append(card);
+}
+sources(by("event-replay-source"), "Paired run audit and archived answers", [replay.source]);
 const mainDev = data.development;
 by("final-note").append(element("b",pair(oldStats.raw,oldStats.n)+" → "+pair(oldStats.annotation,oldStats.n)),element("br"),
   pp(oldStats.delta_pp)+" percentage points on the automated judge.");

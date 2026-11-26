@@ -7,6 +7,7 @@ from prepare import FINAL, ROOT, HERE, AUDIT, load_jsonl, load_pairs
 DEV = ROOT / "results/dev128_conditional_backfill_20261120_153145"
 DATE_AUDIT = ROOT / "results/date_verification_20261121"
 HEALTHCARE = ROOT / "results/healthcare_date_validation_20261121"
+EVENT_REPLAY = ROOT / "results/event_memory_closeout_20261125/reconciliation_20261126"
 DATE_UID = "Finance/temporal/temporal_8"
 DISPUTED_DATE_UID = "Technology/term_ambiguity/term_ambiguity_2"
 DATE_MESSAGE = "Msg_17526"
@@ -29,6 +30,32 @@ def message(row, id):
     timestamp = re.search(r"timestamp=([^ /\]]+)",meta).group(1)
     return dict(id=id, rank=entry["rank"], original_rank=entry.get("original_e5_rank",entry["rank"]),
                 meta=meta, text=passage, timestamp=timestamp)
+
+
+def event_replay():
+    archive = json.loads((EVENT_REPLAY / "comparison.json").read_text())
+    scores = archive["by_condition"]
+    modes = ("dense_inline", "event_pool", "event_version")
+    names = ("E5 + dates", "Expanded pool + content fusion", "Same pool + version cues")
+    example = next(row for row in archive["affected_scores"]
+                   if row["uid"] == "Technology/knowledge_update/knowledge_update_5"
+                   and row["condition"] == "event_version")
+    contrast = "event_pool__event_version"
+    assert archive["original_paired_results"][contrast]["delta_pp"] == 0
+    return {
+        "n": archive["questions"],
+        "scores": [{"name": name, "original": scores[mode]["original"]["overall"],
+                    "replay": scores[mode]["replay"]["overall"]} for mode, name in zip(modes, names, strict=True)],
+        "answer_request_pairs": archive["answer_request_pairs"],
+        "changed_answers": sum(row["changed_agent_answer_rows"] for row in scores.values()),
+        "changed_grades": len(archive["affected_scores"]),
+        "identical_judge_requests": sum(row["identical_judge_request_rows"] for row in scores.values()),
+        "changed_grades_for_identical_judge_requests": sum(
+            row["same_judge_request_changed_grade_rows"] for row in scores.values()),
+        "version_vs_pool_ci": archive["replay_paired_results"][contrast]["descriptive_paired_95_pp"],
+        "example": {key: example[key] for key in ("uid", "original", "replay", "reference")},
+        "source": str((EVENT_REPLAY / "RECONCILIATION.md").relative_to(ROOT)),
+    }
 
 
 def build():
@@ -90,7 +117,7 @@ def build():
         assert cross["official_automated_judge"]["n"] == manifest["question_count"]
         cross["source"] = str(cross_path.with_name("REPORT.md").relative_to(ROOT))
     payload = dict(date=saved_date,cases=cases,stats=stats,review=review,development=development,
-                   verification=verification, healthcare=cross,
+                   verification=verification, healthcare=cross, event_replay=event_replay(),
                    dev_source=str(DEV.relative_to(ROOT)), paired_source=str(FINAL.relative_to(ROOT)),
                    review_source=str((AUDIT/"CONCLUSION.md").relative_to(ROOT)))
     # Escape HTML syntax inside script data. No remote resources or fetch are needed.

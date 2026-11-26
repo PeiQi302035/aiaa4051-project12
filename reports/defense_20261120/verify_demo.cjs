@@ -10,6 +10,8 @@ const folder = __dirname;
 const rootFolder = path.resolve(folder,"../..");
 const crossPath = path.join(rootFolder,"results","healthcare_date_validation_20261121","date_verification","summary.json");
 const crossArchive = fs.existsSync(crossPath) ? JSON.parse(fs.readFileSync(crossPath,"utf8")) : null;
+const replayPath = path.join(rootFolder,"results","event_memory_closeout_20261125","reconciliation_20261126","comparison.json");
+const replayArchive = JSON.parse(fs.readFileSync(replayPath,"utf8"));
 
 async function printDeck(page) {
   await page.evaluate(() => {
@@ -70,6 +72,7 @@ async function printDeck(page) {
         }
       });
     }
+    add("event-replay","Development replay");
     add("conclusion","Conclusion");
     for (const footer of root.querySelectorAll(".print-footer")) {
       footer.textContent += " / " + root.children.length;
@@ -77,6 +80,7 @@ async function printDeck(page) {
     document.body.replaceChildren(root);
   });
   await page.emulateMedia({media:"print"});
+  assert.equal(await page.locator(".print-card").count(),9);
   const overflow = await page.locator(".print-card").evaluateAll(cards => cards.flatMap((card,index) => {
     const section = card.querySelector(".chapter").getBoundingClientRect();
     const footer = card.querySelector(".print-footer").getBoundingClientRect();
@@ -212,12 +216,49 @@ async function run() {
       if (i===1) await screenshot("html-4");
     }
     await page.keyboard.press("ArrowRight");
+    await chapter("event-replay");
+    await text("#step-label","6 / 7");
+    const replayModes = ["dense_inline","event_pool","event_version"];
+    for (const [i, mode] of replayModes.entries()) {
+      const stats = replayArchive.by_condition[mode];
+      const cells = page.locator("#event-replay-rows tr").nth(i).locator("td");
+      assert.deepEqual(await cells.allTextContents(),
+        [stats.original.overall + "/" + replayArchive.questions, stats.replay.overall + "/" + replayArchive.questions]);
+    }
+    await includes("#event-replay-requests",replayArchive.answer_request_pairs + " identical answer requests");
+    await includes("#event-replay-requests","different answers in 31 rows");
+    await includes("#event-replay-requests",replayArchive.affected_scores.length + " of those changes flipped the grade");
+    await includes("#event-replay-judge","354 identical judge requests, 0 verdict changes");
+    await includes("#event-replay-judge","generation differences is unresolved");
+    await includes("#event-replay-control","tied the expanded-pool control");
+    await includes("#event-replay-control","paired 95% interval for adding the cues was [−0.78, +6.25] percentage points, including zero");
+    await includes("#event-replay-decision","84/299 to 111/299");
+    await includes("#event-replay-decision","E5 + dates remains the final method");
+    await screenshot("html-event-replay");
+    const example = replayArchive.affected_scores.find(row =>
+      row.uid === "Technology/knowledge_update/knowledge_update_5" && row.condition === "event_version");
+    await page.locator("#event-replay-example summary").click();
+    assert.equal(await page.locator("#event-replay-example").evaluate(node => node.open),true);
+    await text("#event-replay-example-uid",example.uid);
+    await includes("#event-replay-reference",example.reference);
+    assert.deepEqual(await page.locator("#event-replay-answers h3").allTextContents(),
+      ["Original · Auto judge: Incorrect","Replay · Auto judge: Correct"]);
+    assert.deepEqual(await page.locator("#event-replay-answers .answer").allTextContents(),
+      [example.original.answer,example.replay.answer]);
+    await page.locator("#event-replay-example summary").click();
+    await page.locator("#event-replay .source summary").click();
+    await includes("#event-replay-source","reconciliation_20261126/RECONCILIATION.md");
+    await page.locator("#event-replay .source summary").click();
+    await page.keyboard.press("PageDown");
     await chapter("conclusion");
+    await text("#step-label","7 / 7");
     await includes("#dev-note","34/88 → 35/88");
     await includes("#dev-note","[−3.41, +5.68]");
     assert.equal(await page.locator("#next").isDisabled(),true);
     await screenshot("html-5");
     await page.keyboard.press("ArrowLeft");
+    await chapter("event-replay");
+    await page.keyboard.press("PageUp");
     await chapter("cases");
     await page.keyboard.press("Home");
     await chapter("problem");
@@ -226,14 +267,14 @@ async function run() {
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#mode").getAttribute("aria-pressed"),"false");
     await page.locator("#prev").click();
-    await chapter("cases");
+    await chapter("event-replay");
     await page.locator("#next").click();
     await chapter("conclusion");
     await page.locator('[data-chapter="2"]').click();
     await chapter("results");
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
-    for (const index of [3,4]) {
+    for (const index of [3,4,5]) {
       await page.locator('[data-chapter="'+index+'"]').click();
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
     }
@@ -241,10 +282,23 @@ async function run() {
     assert.deepEqual(errors,[]);
     assert.deepEqual(requests,[url]);
     if (process.argv.includes("--pdf")) await printDeck(page);
+    const backup = path.join(tmp,"DEFENSE_BACKUP.pdf");
+    fs.copyFileSync(path.join(folder,"demo","DEFENSE_BACKUP.pdf"),backup);
+    const backupUrl = pathToFileURL(backup).href;
+    const pdfPage = await context.newPage();
+    const pdfRequests = [];
+    pdfPage.on("request",request=>pdfRequests.push(request.url()));
+    const pdfResponse = await pdfPage.goto(backupUrl);
+    assert.ok(pdfResponse?.ok(),"Backup PDF opened from a local file");
+    assert.equal(await pdfResponse.headerValue("content-type"),"application/pdf");
+    assert.equal(await pdfPage.evaluate(()=>navigator.onLine),false);
+    assert.ok(pdfRequests.includes(backupUrl));
+    assert.ok(pdfRequests.every(request=>request===backupUrl || request.startsWith("chrome-extension:")));
     console.log(JSON.stringify({chrome:browser.version(),offline:true,files_copied:1,remote_requests:0,
-      chapters:6,result_views:9,insert_cases:3,calendar_examples:2,healthcare_table:!!crossArchive,viewports:["1280×720","390×844"],
-      keyboard:"p, Escape, ArrowLeft, ArrowRight, PageDown, Home, End",
-      checked:"date views and original answers, message expansion and overflow, subgroup totals, original source IDs and ranks, reference intervals",
+      chapters:7,result_views:9,insert_cases:3,calendar_examples:2,healthcare_table:!!crossArchive,event_replay:true,
+      backup_pdf_offline:true,viewports:["1280×720","390×844"],
+      keyboard:"p, Escape, ArrowLeft, ArrowRight, PageUp, PageDown, Home, End",
+      checked:"date views, saved answers and evidence, message expansion and overflow, subgroup totals, reference intervals, original and replayed development scores and one changed answer",
       errors},null,2));
   } finally {
     await browser.close();

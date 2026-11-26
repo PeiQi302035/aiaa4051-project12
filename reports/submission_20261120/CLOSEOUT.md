@@ -4,7 +4,7 @@
 
 - [English report, six pages](COURSE_REPORT_FINAL.pdf) · [Markdown](COURSE_REPORT_FINAL.md) · [Workflow](WORKFLOW.svg) · [Earlier English report](COURSE_REPORT_PRE_DATE_AUDIT.pdf)
 - [English A1 landscape poster](POSTER_FINAL.pdf) · [Poster source](render_poster.py)
-- [Offline HTML](../defense_20261120/demo/index.html) · [Eight-page backup](../defense_20261120/demo/DEFENSE_BACKUP.pdf) · [Browser verification](../defense_20261120/demo_verification.json)
+- [Offline HTML](../defense_20261120/demo/index.html) · [Nine-page backup](../defense_20261120/demo/DEFENSE_BACKUP.pdf) · [Current browser verification](../defense_20261120/demo_verification.json)
 - [Reproduction and source records](RESULTS_AND_REPRODUCTION.md) · [Course checklist](HANDOFF_CHECKLIST.md)
 
 ## Acceptance commands
@@ -28,7 +28,9 @@ ReportLab is required for the PDF renderers. Chrome and Playwright are required 
 
 ## Acceptance results
 
-The staged tree was exported to a clean directory, and the pinned upstream was fetched there. The replay used the existing Python 3.12 dependencies and imported project code from the clean checkout. All 32 tests passed. The original counts, both regenerated date summaries, and both per-question audits matched the archived files. The regenerated report PDF, poster PDF, workflow SVG and HTML matched byte for byte. The regenerated backup PDF had identical extracted page text. All three PDF layouts were inspected. Offline Chrome passed the six-chapter navigation, filtering and evidence checks with zero remote requests. No model weights or inference were used for this acceptance pass.
+The initial staged tree was exported to a clean directory, and the pinned upstream was fetched there. The replay used the existing Python 3.12 dependencies and imported project code from the clean checkout. All 32 tests passed. The original counts, both regenerated date summaries, and both per-question audits matched the archived files. The regenerated report PDF, poster PDF, workflow SVG and HTML matched byte for byte. The regenerated backup PDF had identical extracted page text. All three PDF layouts were inspected. Offline Chrome passed the initial six-chapter navigation, filtering and evidence checks with zero remote requests. No model weights or inference were used for this acceptance pass.
+
+The current demonstration adds a seventh chapter and a ninth backup page for the development replay. Its scores and answer pair are checked against the reconciled archive by the offline browser test.
 
 - Formal automated E5 comparison, 84/299 to 111/299. Forty-four gains, 17 losses. Paired difference +9.03 percentage points, 95% CI [+4.01, +14.05]. The calendar-only check was 23/63 to 36/63.
 - Frozen Healthcare comparison, 40/130 to 50/130 under the same automated judge. Paired difference +7.69 points, 95% CI [-0.77, +16.15]. Temporal scores improved from 8/37 to 16/37 and abstention fell from 12/19 to 10/19. Calendar-only matching moved from 9/31 to 16/31.
