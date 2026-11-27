@@ -7,9 +7,9 @@
 - [Release acceptance and open course details](CLOSEOUT.md)
 - [25 November development replay and eight-case AI evidence review](../../results/event_memory_closeout_20261125/EVIDENCE_REVIEW.md) · [26 November reconciliation with the original run](../../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md)
 
-The Project 12 brief calls for a report of approximately six pages, runnable code and representative trajectories. The assessment sheet lists a group poster, a group report and an individual code interview. The current files are a six-page report, a landscape A1 poster and a nine-page defense backup. Confirm the report template, poster and file specifications, whether HTML can substitute for slides, the submission location and deadline, and the code-interview arrangements with the course staff.
+The team confirmed the syllabus format applies: no more than eight pages and double spacing. The current report has eight pages including references; the poster remains landscape A1 and the defense backup has nine pages. The assessment sheet lists a group poster, group report and individual code interview. Confirm poster/file specifications, whether HTML can substitute for slides, the submission location and deadline, and interview arrangements with the course staff.
 
-The report and poster currently use a generic team byline. Add confirmed names and student IDs in the required format. Test the classroom projector and opening the local presentation on the classroom computer.
+The report and poster name Peidong Wang (50025488), Shing Yuet ZHANG (50030108) and Qibo Cai (50026717). The report includes the team-confirmed contribution allocation and AI assistance statement. Ten verified primary sources support the literature review; the poster uses matching selected references. Test the classroom projector and opening the local presentation on the classroom computer.
 
 The report and poster include the original and replayed event/version diagnostic, reconciled against the two archives. The formal 299-question and Healthcare archives retain their recorded scores.
 

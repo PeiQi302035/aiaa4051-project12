@@ -1,4 +1,4 @@
-"""Render the six-page Markdown course report. Use --check to test page fit."""
+"""Render the eight-page course report with double-spaced prose and references."""
 import re
 import sys
 from pathlib import Path
@@ -41,16 +41,20 @@ def style(name, size, leading, color=ink, **kwargs):
                           textColor=color, **kwargs)
 
 styles = {
-    'title': style('title', 29, 35, blue, spaceAfter=7),
-    'meta': style('meta', 10, 16, muted, spaceAfter=18),
-    'h2': style('h2', 18, 24, blue, spaceBefore=7, spaceAfter=12),
-    'h3': style('h3', 12.4, 17, blue, spaceBefore=5, spaceAfter=7),
-    'text': style('text', 10.3, 14.2, spaceAfter=7),
-    'list': style('list', 10.3, 14.2, leftIndent=13, bulletIndent=0, spaceAfter=5),
-    'cell': style('cell', 9.4, 13.6),
-    'number': style('number', 9.4, 13.6, alignment=TA_CENTER),
-    'th': style('th', 9.15, 13.2, white, alignment=TA_LEFT),
-    'th_center': style('th_center', 9.15, 13.2, white, alignment=TA_CENTER),
+    'title': style('title', 25, 30, blue, spaceAfter=8),
+    'meta': style('meta', 9, 18, muted, spaceAfter=6),
+    'authors': style('authors', 9.5, 19, blue, spaceAfter=8),
+    'h2': style('h2', 17, 24, blue, spaceBefore=4, spaceAfter=8),
+    'h3': style('h3', 12.4, 24.8, blue, spaceBefore=4, spaceAfter=6),
+    'text': style('text', 11, 22, spaceAfter=6),
+    'list': style('list', 11, 22, leftIndent=13, bulletIndent=0, spaceAfter=4),
+    'reference': style('reference', 9, 18, leftIndent=14, firstLineIndent=-14, spaceAfter=3),
+    'equation': style('equation', 9.5, 19, spaceAfter=6, leftIndent=10),
+    'caption': style('caption', 9.5, 19, spaceAfter=6),
+    'cell': style('cell', 9, 18),
+    'number': style('number', 9, 18, alignment=TA_CENTER),
+    'th': style('th', 9, 18, white, alignment=TA_LEFT),
+    'th_center': style('th_center', 9, 18, white, alignment=TA_CENTER),
 }
 syntax = re.compile(r'\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`')
 separator = re.compile(r':?-+:?')
@@ -191,25 +195,39 @@ def layout(source):
             flowables.append(paragraph(f'**{line[3:]}**', 'h2'))
         elif line.startswith('### '):
             flowables.append(paragraph(f'**{line[4:]}**', 'h3'))
+        elif re.match(r'^- \[\d+\] ', line):
+            flowables.append(paragraph(line[2:], 'reference'))
         elif line.startswith('- '):
             flowables.append(paragraph(line[2:], 'list', bullet=True))
+        elif line.startswith('Peidong Wang ('):
+            flowables.append(paragraph(line, 'authors'))
+        elif line.startswith('`') and line.endswith('`'):
+            flowables.append(paragraph(line, 'equation'))
+        elif line.startswith('**Figure '):
+            flowables.append(paragraph(line, 'caption'))
         else:
             flowables.append(paragraph(line, 'meta' if line.startswith('AIAA 4051') else 'text'))
     flush_table()
     return flowables
 
 bookmarks = [
-    'Abstract, motivation and related work',
+    'Abstract and motivation',
+    'Related work and positioning',
     'Data, methods and evaluation',
     'Development results and failure analysis',
     'Held-out results and computational cost',
-    'Evidence trajectories and follow-up diagnostics',
-    'Limitations, conclusions and reproducibility',
+    'Calendar checks and evaluation reliability',
+    'Follow-up diagnostics and conclusions',
+    'Contributions, AI assistance and references',
 ]
 assert len(sources) == len(bookmarks)
+assert len(sources) <= 8
+assert all(styles[key].leading == 2 * styles[key].fontSize for key in
+           ('text', 'list', 'reference', 'cell', 'number', 'th', 'th_center', 'caption', 'authors', 'meta', 'equation'))
 canvas = None if dry_run else Canvas(str(output), pagesize=A4, pageCompression=1, invariant=1)
 if canvas:
     canvas.setTitle('Evidence Selection and Date Grounding in Multi-Party Conversation Memory')
+    canvas.setAuthor('Peidong Wang; Shing Yuet ZHANG; Qibo Cai')
     canvas.setSubject('AIAA 4051 NLP Project 12 group report')
 for index, source in enumerate(sources):
     schedule = []

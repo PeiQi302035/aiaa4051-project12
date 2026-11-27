@@ -2,10 +2,16 @@
 
 ## Deliverables
 
-- [English report, six pages](COURSE_REPORT_FINAL.pdf) · [Markdown](COURSE_REPORT_FINAL.md) · [Workflow](WORKFLOW.svg) · [Earlier English report](COURSE_REPORT_PRE_DATE_AUDIT.pdf)
+- [English report, eight pages and double-spaced](COURSE_REPORT_FINAL.pdf) · [Markdown](COURSE_REPORT_FINAL.md) · [Workflow](WORKFLOW.svg) · [Earlier English report](COURSE_REPORT_PRE_DATE_AUDIT.pdf)
 - [English A1 landscape poster](POSTER_FINAL.pdf) · [Poster source](render_poster.py)
 - [Offline HTML](../defense_20261120/demo/index.html) · [Nine-page backup](../defense_20261120/demo/DEFENSE_BACKUP.pdf) · [Current browser verification](../defense_20261120/demo_verification.json)
 - [Reproduction and source records](RESULTS_AND_REPRODUCTION.md) · [Course checklist](HANDOFF_CHECKLIST.md)
+
+## Literature and format edition, 27 November 2026
+
+The current report follows the supplied syllabus: eight pages including references, with double-spaced prose, tables and reference entries. Ten primary-source references now support the positioning and method. It names Peidong Wang (50025488), Shing Yuet ZHANG (50030108) and Qibo Cai (50026717), includes the team-confirmed contribution allocation, and acknowledges AI assistance. The A1 poster uses the same author order and reference numbering. [Source and claim ledger](../../docs/literature_sources.json)
+
+This edition changes writing and rendering, not frozen experiments or raw grades. The earlier release-acceptance paragraph below describes its historical snapshot.
 
 ## Acceptance commands
 
@@ -38,6 +44,6 @@ The current demonstration adds a seventh chapter and a ninth backup page for the
 
 ## Course and correspondence status
 
-The overall assessment sheet specifies a group poster, a group report and an individual code interview. The Project 12 brief calls for an approximately six-page report. Confirm the exact TA template, poster or presentation specifications, whether HTML can substitute for slides, the submission portal and deadline, and the interview arrangements. The confirmed team member names and student IDs are still needed for the byline. Projection on the classroom device needs an in-person check.
+The overall assessment sheet specifies a group poster, a group report and an individual code interview. The team confirmed there is no newer report template, so the current edition follows the syllabus limit of eight pages and double spacing. The author names, student IDs and contribution allocation have been confirmed. Poster or presentation specifications, whether HTML can substitute for slides, the submission portal and deadline, and interview arrangements still need course-level confirmation. Projection on the classroom device needs an in-person check.
 
 Repository synchronization is separate from course submission. The course submission is pending confirmation of the course requirements. The email to project manager Jindong Li is a separate unsent draft with the latest report attached.
