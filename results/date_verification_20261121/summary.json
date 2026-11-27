@@ -184,7 +184,7 @@
     "reports/defense_20261120/reliability/ai_answer_review.jsonl": "d28bd42db3922ebacb1d4422125e58cc247895db8c2b4ea000ae40c64222baf6",
     "reports/defense_20261120/reliability/paired_stats.json": "496098604b423d8789e6f6d13e46a1d32a6b57e98eb139ea69b6c4120f69bbcb",
     "results/final_eval299_20261119_210500/evidence_notes.jsonl": "6e6d1addeec383216d6f4a519c999da96dcc473d66bf7570b54019a476f3cb83",
-    "reports/submission_20261120/COURSE_REPORT_FINAL.md": "d360c5330f56b47e494542276929eb401c332684c36af9525b8d7698ee45bef5",
+    "reports/submission_20261120/COURSE_REPORT_FINAL.md": "cb80ed6aa550a09d1db49f70eb790a58012580460ec8791fb07239ce1ca905a5",
     "src/group_memory/date_verification.py": "b6cd0824cd15a9477906914e0ebb6e6fdb0ad50edaf9f5edf8a2d33cebc871fd",
     "scripts/verify_date_answers.py": "b85ffa064796f0744c70d20b927cf8a1591de07d73a6613c159b6989f3476823"
   }
