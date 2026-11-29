@@ -28,6 +28,7 @@ logs/*
 !/reports/submission_20261120/
 /reports/submission_20261120/*
 !/reports/submission_20261120/*.py
+!/reports/submission_20261120/COURSE_REPORT_FINAL.tex
 !/reports/submission_20261120/archive/
 /reports/submission_20261120/archive/*
 !/reports/submission_20261120/archive/COURSE_REPORT_LAYOUT_DRAFT.pdf

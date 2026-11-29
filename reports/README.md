@@ -2,7 +2,7 @@
 
 ## Final submission
 
-- [English report PDF](submission_20261120/COURSE_REPORT_FINAL.pdf) is the group-selected 29 November handoff copy.
+- [Final English report PDF](submission_20261120/COURSE_REPORT_FINAL.pdf) · [LaTeX source](submission_20261120/COURSE_REPORT_FINAL.tex)
 - [English A1 poster PDF](submission_20261120/POSTER_FINAL.pdf) · [Poster renderer](submission_20261120/render_poster.py)
 - [Submission checklist](submission_20261120/HANDOFF_CHECKLIST.md) · [Acceptance notes](submission_20261120/CLOSEOUT.md)
 
@@ -23,4 +23,4 @@
 - [Report before date verification](submission_20261120/COURSE_REPORT_PRE_DATE_AUDIT.pdf)
 - [Development baselines](DEV128_BASELINES.md) · [Metadata reranker](SOFT_RERANK_DEV128.md) · [Local inference smoke test](LOCAL_MLX_SMOKE10.md)
 
-The handoff PDF is the source for submitting the report. The Markdown and renderer above reproduce the earlier layout draft. The Markdown keeps its historical path for the saved date verifier.
+The final PDF contains the group-selected merged report in an eight-page, double-spaced layout. The Markdown and renderer above reproduce an earlier draft. The Markdown keeps its historical path for the saved date verifier.

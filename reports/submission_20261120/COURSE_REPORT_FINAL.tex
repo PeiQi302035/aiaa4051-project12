@@ -1,0 +1,363 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx}
+\usepackage[left=14mm,right=14mm,top=13mm,bottom=13mm,headheight=12pt,headsep=7pt,footskip=19pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{heading}{HTML}{213D4B}
+\definecolor{tealrule}{HTML}{226360}
+\definecolor{slate}{HTML}{53666E}
+\definecolor{outline}{HTML}{AEC3BF}
+\definecolor{wash}{HTML}{ECF3F1}
+\usepackage[colorlinks=true,linkcolor=heading,urlcolor=tealrule]{hyperref}
+\hypersetup{pdftitle={Evidence Selection and Date Grounding in Multi-Party Conversation Memory},
+  pdfauthor={Peidong Wang, Shing Yuet ZHANG, Qibo Cai}, pdfsubject={AIAA4051 Project 12}}
+\newcommand{\repo}[2]{\href{https://github.com/PeiQi302035/aiaa4051-project12/blob/22967148b5e4ec61c15d583bb9117691dc6d37d0/#1}{#2}}
+\newcommand{\runin}[1]{\textbf{#1.}\enspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\emergencystretch=12pt
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\bfseries\color{tealrule} AIAA 4051 NLP}
+\fancyhead[R]{\footnotesize\color{slate} PROJECT 12}
+\fancyfoot[L]{\footnotesize\color{slate} GroupMemBench \enspace\textperiodcentered\enspace Empirical study}
+\fancyfoot[R]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-9pt}{2pt}{\normalfont\large\bfseries\color{heading}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-6pt}{2pt}{\normalfont\bfseries\color{heading}}}
+\makeatother
+% Display blocks use their own leading. The running text is set at 10.25/20.5 pt.
+\newenvironment{displayblock}{\par\noindent\begin{minipage}{\linewidth}\fontsize{9.4}{12}\selectfont\centering}{\end{minipage}\par}
+\newcommand{\tablecaption}[2]{\par\vspace{5pt}{\raggedright\color{slate}\textbf{Table #1.} #2\par}}
+\newcommand{\refentry}[2]{\par\hangindent=16pt\hangafter=1\noindent\makebox[16pt][l]{[#1]}#2}
+
+\begin{document}
+\fontsize{10.25}{20.5}\selectfont
+{\color{heading}\bfseries\fontsize{23}{26}\selectfont
+Evidence Selection and Date Grounding in\\[-1pt]
+Multi-Party Conversation Memory\par}
+{\color{tealrule}\fontsize{11.5}{14}\selectfont
+A controlled study of evidence selection, temporal grounding and evaluation\par}
+{\fontsize{10}{14}\selectfont
+Peidong Wang (50025488) \enspace\textperiodcentered\enspace Shing Yuet ZHANG (50030108) \enspace\textperiodcentered\enspace Qibo Cai (50026717)\\
+AIAA 4051 NLP \enspace\textperiodcentered\enspace Project 12 \enspace\textperiodcentered\enspace Group report \enspace\textperiodcentered\enspace 28 November 2026\par}
+
+\section*{Abstract}
+
+Multi-party conversational memory requires relevant evidence, correct interpretation and valid evaluation. On 128 GroupMemBench development questions, speaker/group-aware reranking ties matched content fusion at 41/128, with four gains and four losses; BM25 scores 41/128 and E5 44/128. On 299 held-out questions, deterministic date annotation with identical ordered E5 Top 10 raises automated correctness from 84/299 (28.09\%) to 111/299 (37.12\%): +9.03 percentage points (paired 95\% bootstrap CI [4.01, 14.05]). Logical input tokens rise 2.55\%, with no extra logical model calls. Temporal and multi-hop questions account for 22 of 27 net gains, but abstention declines. A separate synthetic Healthcare check is inconclusive. We recommend E5 with dates among the four formal settings, not as validation of the full metadata reranker. The findings motivate evidence sufficiency and targeted, cost-aware repair under a fixed local evaluation protocol.
+
+\section{Motivation and research questions}
+
+A posting date is not necessarily a deadline. Likewise, a message that mentions an action may belong to a different speaker, channel or version of a decision. A content-similarity retriever can therefore fail at evidence selection, while an answer model can fail even when the relevant evidence is present. Treating both as a single memory error obscures the intervention needed to repair it.
+
+We address two complementary questions. \textbf{RQ1 (selection)}: does explicit speaker, group and related conversational metadata improve evidence selection and downstream QA beyond matched content fusion? \textbf{RQ2 (interpretation)}: given identical retrieved messages, does grounding relative dates in their posting timestamps improve QA? RQ1 is the original Project 12 retrieval objective; RQ2 is a downstream diagnostic extension, not a substitute for RQ1.
+
+\begin{displayblock}
+\begin{tikzpicture}[
+  box/.style={draw=outline,rounded corners=1.5pt,minimum height=28pt,text width=123pt,align=center,font=\footnotesize,text=heading,inner xsep=5pt,inner ysep=3pt},
+  middle/.style={box,text width=165pt},
+  scope label/.style={anchor=west,inner sep=0pt,font=\footnotesize\bfseries,text=tealrule},
+  arrow/.style={-{Stealth[length=3.5pt]},draw=slate,line width=.5pt},
+  connector/.style={draw=slate,line width=.5pt},x=1pt,y=1pt
+]
+\node[scope label] at (0,128) {RQ1 EVIDENCE SELECTION (DEV128)};
+\node[box,fill=wash] (dual) at (68,106) {\textbf{BM25 and E5}\\Shared 100-candidate pool};
+\node[middle,fill=wash] (fusion) at (243,106) {\textbf{Content fusion vs.\ full reranker}\\Same pool and redundancy penalty};
+\node[box] (devqa) at (418,106) {\textbf{Downstream QA}\\Compare selected Top 10};
+\draw[arrow] (dual) -- (fusion);
+\draw[arrow] (fusion) -- (devqa);
+\node[scope label] at (0,81) {RQ2 DATE INTERPRETATION (HELD-OUT 299)};
+\node[box] (e5) at (68,42) {\textbf{E5 retrieves once}\\Same ordered Top 10};
+\node[middle] (raw) at (243,61) {\textbf{Original text}\\by Tuesday};
+\node[middle,fill=wash] (dates) at (243,23) {\textbf{Programmatic date annotation}\\by Tuesday (2025-07-29)};
+\node[box] (qa) at (418,42) {\textbf{Local Qwen3-4B}\\Same generator and judge settings};
+\coordinate (branch) at (150,42);
+\coordinate (join) at (336,42);
+\draw[connector] (e5.east) -- (branch);
+\draw[arrow] (branch) |- (raw.west);
+\draw[arrow] (branch) |- (dates.west);
+\draw[connector] (raw.east) -| (join);
+\draw[connector] (dates.east) -| (join);
+\draw[arrow] (join) -- (qa.west);
+\end{tikzpicture}
+\par\vspace{4pt}
+{\raggedright\color{slate}\textbf{Figure 1.} Two experimental pathways. RQ1 compares metadata-aware selection with matched content fusion on dev128. RQ2 keeps E5's ordered Top 10 fixed and changes only context text on held-out299; both arms use the same local QA and judge settings.\par}
+\end{displayblock}
+
+\runin{Contributions and diagnostic framework} We compare metadata selection with a matched control, trace evidence recovery and displacement, and estimate a low-cost annotation contrast using paired statistics. For analysis, we distinguish five stages—candidate availability, evidence selection, interpretation, answer construction and evaluation. This is a diagnostic synthesis, not a new architecture or a claim that the stages were independently measured.
+
+\runin{Controlled contrasts} RQ1 compares matched fusion and full metadata reranking on the same candidate pool (dev128); RQ2 compares raw and annotated contexts with identical E5 message IDs and order (held-out299). Both use the same answer model and judging settings.
+
+\section{Related work and experimental design}
+
+\runin{Collaborative memory} GroupMemBench [1] tests six reasoning categories in synthetic multi-channel conversations; EverMemBench [2] motivates attribution and evolving-decision diagnostics. In this setting, content relevance and conversational relevance need not coincide. BM25 [4] and E5 [5] address lexical and semantic matching, respectively, while RRF [6] combines ranks. RAG [3] supplies the retrieval–generation separation, but does not by itself resolve attribution. We test metadata against matched fusion to distinguish its incremental contribution from the effect of combining retrievers. We use GroupMemBench only; results are not leaderboard replications.
+
+\runin{Interpretation and evaluation} SUTime [7] motivates deterministic normalization, whereas our narrow rule tests whether explicit dates are useful to a fixed generator. Long-context evidence-use failures [8] motivate distinguishing support availability from support use; position is not independently manipulated here. Automated judging [9] makes evaluation scalable but introduces validity concerns. These lines of work motivate the separate interventions in Figure 1: better retrieval cannot guarantee interpretation, and measured answer correctness cannot substitute for a retrieval-quality measure. Qwen3 [10] is the shared backbone.
+
+\subsection{Data, partitioning and evaluation protocol}
+
+\begin{displayblock}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\textbf{Domain} & \textbf{Messages} & \textbf{Development} & \textbf{Held out}\\
+\midrule
+Finance & 30,000 & 65 & 149\\
+Technology & 30,000 & 63 & 150\\
+\midrule
+Total & 60,000 & 128 & 299\\
+\bottomrule
+\end{tabular*}
+\end{displayblock}
+
+Question IDs are stratified by domain/category (seed 42); the partitions share historical corpora. A 32-question pilot uses development questions. The four formal held-out conditions were frozen before held-out inference. Healthcare (130 questions) is a separate synthetic-domain transfer check. Reference answers are used for scoring, not retrieval or answer generation; question categories and synthetic decision/noise flags are excluded from retrieval and generation. \repo{data/splits/split_ids.json}{Split IDs}; \repo{results/final_eval299_20261119_210500/run_manifest.json}{run manifest}.
+
+\subsection{Retrieval baselines and metadata-aware selection}
+
+BM25 uses the official tokenizer. E5-small-v2 uses query/passage prefixes, a 512-token limit, masked mean pooling, L2 normalization and cosine similarity. Both provide ten messages with metadata headers. The upstream implementation is \href{https://github.com/UCSB-NLP-Chang/GroupMemBench/tree/461f00c3e8a1a4a3a2ed5814b729014502c4702f}{pinned}. For the full reranker and its matched control, take the first 50 hits per retriever, deduplicate, and fill the 100-candidate pool in rotation. Greedily select ten messages:
+
+\begin{gather*}
+  \mathrm{RRF}(m)=\sum_{r:\,m\in L_r}\frac{1}{60+\mathrm{rank}_r(m)},\qquad
+  \widehat{\mathrm{RRF}}(m)=\frac{\mathrm{RRF}(m)}{\max_{c\in C}\mathrm{RRF}(c)},\\
+  s(m\mid S)=\widehat{\mathrm{RRF}}(m)+\sum_{j}w_j f_j(q,m)-0.10\max_{u\in S} J(m,u).
+\end{gather*}
+
+\runin{Notation} $L_r$ is retriever $r$’s ranked list; $C$ is the shared candidate pool; and $S$ is the set already selected. $f_j(q,m)$ is metadata feature $j$ for query $q$ and message $m$; $J(m,u)$ is content-token Jaccard similarity.
+
+\runin{Selection} Start with $S=\varnothing$, so the redundancy penalty is zero. Repeatedly add the highest-scoring remaining candidate and recompute redundancy until ten messages are selected. The matched control sets all metadata weights to zero while retaining the same pool and redundancy penalty.
+
+\begin{displayblock}
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\toprule
+\textbf{Feature} & \textbf{Weight} & \textbf{Intended role (design rationale, not a measured effect)}\\
+\midrule
+Group & .10 & Prefer evidence from the relevant channel.\\
+Phase & .25 & Prefer evidence relevant to the conversational phase.\\
+Speaker & .15 & Prefer evidence from the relevant participant.\\
+Responsibility & .15 & Prefer evidence linked to the responsible party.\\
+Redundancy & \ensuremath{-}.10 & Discourage overlapping content; may also suppress distinct updates.\\
+\bottomrule
+\end{tabularx}
+\end{displayblock}
+
+Weights are heuristic, not estimates of feature importance. Exact match predicates and tie-breaking are specified by the archived \repo{src/group_memory/soft_rerank.py}{implementation} and \repo{configs/soft_rerank_v1.json}{configuration}; the table describes their intended roles, not independently measured effects.
+
+\section{Methods and development findings}
+
+\subsection{Reply/date selection, temporal annotation and local QA}
+
+A separate reply/date variant protects E5’s first five messages and may use up to two later slots for eligible reply parents or action-matched date evidence. The 32-question pilot scores 9, 11 and 12 for original reply selection, lower-ranked child anchors and the combined date variant, respectively (\repo{results/reply_phase_action_date_20261119_173607/QA32_REPORT.md}{pilot records}).
+
+The deterministic annotator augments expressions such as \emph{today}, \emph{tomorrow} and \emph{by Tuesday} with an absolute date anchored to each message’s calendar date $d$. For \emph{by weekday}, the inclusive offset is
+
+\[
+ d'=d+\big((w_{\text{target}}-w_{\text{post}})\bmod 7\big)\text{ days}.
+\]
+
+A Sunday post on 27 July 2025 referring to Tuesday is annotated as 29 July 2025. The original text remains visible. The rule does not decide which event the question refers to or which competing decision is authoritative. It changes the model-visible text, so the controlled experiment estimates the effect of the complete annotation intervention, not the isolated effect of temporal semantics versus additional tokens.
+
+The same local 4-bit Qwen3-4B answers and judges with fixed prompts, temperature 0.2, question/role seeds, 512/256 output-token budgets and thinking disabled. Judging strips one outer angle-bracket pair under the frozen rule. We report automated correctness under this local protocol, not independently validated human accuracy. \repo{scripts/prepare_date_annotation_qa.py}{Annotator}; \repo{results/final_eval299_20261119_210500/baseline_config.json}{QA settings}.
+
+\subsection{RQ1: metadata selection yields no net development gain}
+
+\begin{displayblock}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\textbf{Question type} & \textbf{n} & \textbf{BM25} & \textbf{E5} & \textbf{Fusion} & \textbf{Full rerank}\\
+\midrule
+Multi-hop & 26 & 11 & 14 & 8 & 8\\
+Knowledge update & 21 & 7 & 9 & 8 & 8\\
+Temporal & 25 & 5 & 3 & 6 & 6\\
+Implicit user & 12 & 8 & 7 & 8 & 7\\
+Term ambiguity & 27 & 0 & 2 & 0 & 1\\
+Abstention & 17 & 10 & 9 & 11 & 11\\
+\midrule
+Correct / 128 & 128 & 41 & 44 & 41 & 41\\
+Accuracy (\%) &  & 32.03 & 34.38 & 32.03 & 32.03\\
+\bottomrule
+\end{tabular*}
+\tablecaption{1}{Correct counts by category on the development partition. Fusion is the matched content-only control, not a second independently tuned model.}
+\end{displayblock}
+
+Removing person, group, or group/phase cues gives 41, 40 and 41 correct, respectively. Full reranking changes 48 message sets relative to fusion, with four gains and four losses; relative to E5 it gains 12 and loses 15. These observations show that changes to evidence selection can be substantial without a net improvement in downstream correctness. They do not establish equivalence or rule out benefits on other data. \repo{results/soft_rerank_20261118/analysis/summary.json}{Full ablations}.
+
+\runin{Interpreting the null aggregate gain} Group and speaker matches occur in the candidate pools for only 6/128 and 19/128 questions. These are matching opportunities, not measures of feature recall. The heuristic may fail because the target is implicit, the support is absent from the pool, or a new message displaces a necessary one. Even when the support is retained, generation may fail. The 48 changed sets and eight grade flips relative to fusion show that selection changes need not translate into net QA gains. The evidence trajectories in Section 4 distinguish several of these possibilities without assigning unmeasured causal frequencies.
+
+\runin{Scope} BM25, fusion and full reranking were evaluated on development data only; the held-out reply/date variant is distinct. Independent validation of the full metadata heuristic and aggregate speaker/group error reduction remain outstanding under Project 12.
+
+\subsection{Follow-up retrieval diagnostics}
+
+One-swap backfill replaces at most one of ranks 6–10 with action/object/date evidence from ranks 11–100. Excluding the 40 design questions, it scores 35/88 vs 34/88 (+1.14 pp, CI [\ensuremath{-}3.41, 5.68]); on all dev128, 51 vs 48 (+2.34 pp, CI [\ensuremath{-}2.34, 7.03]). Short-prompt scores are 16/40 vs 14/40, but AI review confirms 13 each. Event/version results (A: E5+dates; B: expanded pool/fusion; V: version cues) are 48/49/49 originally and 48/47/50 on replay; V vs A replay CI [\ensuremath{-}2.34, 5.47] pp. Only one of four automatic gains is fully AI-supported. Neither diagnostic establishes a stable gain. \repo{results/dev128_conditional_backfill_20261120_153145/paired_summary.md}{Backfill}; \repo{results/dev_date_binding_ai_audit_20261120_145849/paired_summary.md}{short prompt}; \repo{results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md}{replay}.
+
+\section{Failure analysis: selection versus interpretation}
+
+\subsection{Two distinct levels of evidence}
+
+The 171 automatically incorrect baseline outputs comprise 87 BM25 and 84 E5 records. Their observable labels (BM25/E5 counts) are date mismatch 28/34, apparent false refusal 13/2, error on an unanswerable question 7/8, truncation 0/1 and other mismatch 39/39. These are output symptoms, not necessarily root causes.
+
+A purposive Codex AI review covers 96 error records from 54 selected questions. Each record receives one primary evidence-review label. The following counts are a re-expression of the recorded labels, not new annotations.
+
+\begin{displayblock}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\textbf{Evidence-review category} & \textbf{BM25} & \textbf{E5} & \textbf{Total} & \textbf{\%}\\
+\midrule
+Known support missed by Top 10 & 28 & 1 & 29 & 30.2\\
+Suspected evidence gap & 7 & 29 & 36 & 37.5\\
+Update or necessary-condition error & 5 & 3 & 8 & 8.3\\
+Speaker, role or event selection error & 3 & 1 & 4 & 4.2\\
+Relative-date error & 1 & 0 & 1 & 1.0\\
+Disputed temporal anchor & 2 & 3 & 5 & 5.2\\
+Strict or borderline judge & 4 & 3 & 7 & 7.3\\
+Ambiguous reference & 2 & 1 & 3 & 3.1\\
+Unsupported answer on unanswerable question & 1 & 1 & 2 & 2.1\\
+Truncation & 0 & 1 & 1 & 1.0\\
+\midrule
+Total & 53 & 43 & 96 & 100.0\\
+\bottomrule
+\end{tabular*}
+\tablecaption{2}{Review-record counts; percentages use 96 records, not 54 questions or 171 errors. Rounded percentages may not sum to 100. The selected subset does not estimate population prevalence. \repo{results/dev128_20261116/analysis/review_summary.json}{Review records}.}
+\end{displayblock}
+
+Known omissions and suspected gaps total 65/96; only 29 have identified support in the AI review. BM25 has 28 known omissions, versus one for E5, but E5 has 29 suspected gaps. Selection is purposive and records share questions, so these are not unbiased method-level prevalence estimates. Grouped labels cannot separately quantify speaker/channel confusion, belief attribution, reply loss or cross-participant reasoning. Structure-specific errors must be distinguished from generic retrieval failures. Complete support annotations are absent; population Recall@10 remains unmeasured.
+
+\subsection{Representative evidence trajectories}
+
+\runin{Group recovery (Finance temporal\_31)} Fusion uses similar fields from another project and answers July 16. Group scoring inserts the Regulatory Compliance Program’s Msg\_15937 at rank 9, displacing an AML message. Posted July 17, it asks Ops to publish the final field map today once the backup owner is explicit. The answer becomes July 17, matching the reference.
+
+\runin{Speaker and phase recovery (Technology user\_implicit\_26)} “I” refers to User\_9. Fusion answers “Security stamp” from User\_4’s Msg\_17520 (Define Requirements). Reranking adds User\_9’s Msg\_9070 at rank 7 and drops Msg\_17520. The answer becomes “Platform alignment on access patterns”, User\_9’s gating item in Review Engine Implementation. Both speaker and phase bonuses apply; neither is isolated.
+
+\runin{Evidence loss and use failure} Fusion and full reranking both omit the ordering instruction in Msg\_1926 (Technology multi\_hop\_13); the omission cannot be attributed to metadata alone. In Finance temporal\_34, Msg\_18926 moves from rank 7 to 3, yet the answer changes from the correct July 5 to July 25. This is a regression despite evidence being present, not a causal demonstration of position bias. \repo{results/soft_rerank_20261118/analysis/review_cases.json}{Case records}.
+
+\runin{Evidence sufficiency} Backfill restores a deadline (Msg\_3651, Finance multi\_hop\_1), displaces the ordering rule (Msg\_1926), and adds schema evidence (Msg\_19653, Finance multi\_hop\_17) without correcting the answer in the latter case. Individual relevance is not collective sufficiency: the value of an added message must be weighed against the evidence it replaces. These trajectories motivate set-level diagnostics, not measured causal frequencies.
+
+\section{Held-out results and computational efficiency}
+
+\begin{displayblock}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\textbf{Condition} & \textbf{Correct/299} & \textbf{Accuracy} & \textbf{Finance/149} & \textbf{Tech./150}\\
+\midrule
+E5 raw & 84 & 28.09\% & 47 & 37\\
+\textbf{E5 + dates} & \textbf{111} & \textbf{37.12\%} & \textbf{64} & \textbf{47}\\
+Reply/date raw & 81 & 27.09\% & 43 & 38\\
+Reply/date annotated & 107 & 35.79\% & 60 & 47\\
+\bottomrule
+\end{tabular*}
+\tablecaption{3}{Four frozen formal conditions. The reply/date selection variant combines two selection mechanisms and does not isolate their individual effects.}
+\end{displayblock}
+
+\runin{RQ2: paired effect of annotation} For identical ordered E5 contexts, 44 questions improve, 17 regress, 67 remain correct and 171 remain incorrect. Thus $\Delta=100(44-17)/299=9.03$ percentage points; 50,000 question-level paired bootstrap draws (seed 299211) give a 95\% interval [4.01, 14.05]. Across the two retrieval settings, annotation yields +27/299 and +26/299 correct (9.03 and 8.70 pp); reply/date selection relative to E5 yields \ensuremath{-}3/299 raw and \ensuremath{-}4/299 annotated (\ensuremath{-}1.00 and \ensuremath{-}1.34 pp). The descriptive difference of annotation contrasts is 1/299 (0.33 pp). No interaction interval is available: similar observed gains do not establish independence or equivalence. E5+dates is the strongest of the four observed settings. \repo{reports/defense_20261120/reliability/paired_stats.json}{Paired scores}.
+
+\begin{displayblock}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\textbf{Question type} & \textbf{E5 raw} & \textbf{E5 + dates} & \textbf{Change (pp)}\\
+\midrule
+Multi-hop & 19/63 (30.2\%) & 29/63 (46.0\%) & +15.9\\
+Knowledge update & 7/47 (14.9\%) & 8/47 (17.0\%) & +2.1\\
+Temporal & 12/57 (21.1\%) & 24/57 (42.1\%) & +21.1\\
+Implicit user & 11/31 (35.5\%) & 11/31 (35.5\%) & 0.0\\
+Term ambiguity & 13/61 (21.3\%) & 20/61 (32.8\%) & +11.5\\
+Abstention & 22/40 (55.0\%) & 19/40 (47.5\%) & \ensuremath{-}7.5\\
+\bottomrule
+\end{tabular*}
+\tablecaption{4}{Descriptive category contrasts. Changes are calculated from counts before rounding.}
+\end{displayblock}
+
+Temporal and multi-hop account for 22 of 27 net additional correct answers. Term ambiguity adds seven, knowledge update one, and abstention offsets three. The heterogeneous pattern is consistent with repair of an interpretation bottleneck rather than a general improvement in memory; the flat implicit-user contrast provides no observed net gain on that category. Finance contributes 17 net gains and Technology ten; both are descriptive domain contrasts. The best formal setting still leaves 188/299 answers incorrect under the judge. Section 6 examines the implications of specificity and sufficiency.
+
+\subsection{Quality–cost trade-off}
+
+\begin{displayblock}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+\textbf{Resource (E5 contrast)} & \textbf{Raw} & \textbf{Annotated}\\
+\midrule
+Logical answer/judge request time (min) & 68.19 & 69.43\\
+MLX peak model allocation (GiB) & 2.817 & 2.817\\
+Additional logical input tokens (answer + judge) & reference & +2.55\%\\
+\bottomrule
+\end{tabular*}
+\end{displayblock}
+
+On an Apple M5 (16 GiB unified memory, macOS 26.5), 1,394 dates are inserted across 277 E5 contexts. Logical time rises 1.24 min (about 1.8\%); no additional logical LLM calls or index rebuild are required. Logical accounting charges reused requests at their recorded cost; the annotated run actually executes 277 answer and 190 judge calls in 60.46 request min. The four-condition run takes 3 h 28 min 35 s, with coordinator peak RSS 178.6 MiB; shared retrieval/prechecks take 12.56 s at 1.22 GiB peak RSS. MLX allocation and RSS are distinct, not additive. The 4-bit choice enables local execution, but no full-precision comparison establishes a quantization benefit. These are measured request costs, not a complete end-to-end latency comparison. \repo{results/final_eval299_20261119_210500/report.md}{Resource records}.
+
+\section{Discussion and conclusions}
+
+\subsection{Evidence specificity versus sufficiency}
+
+The calendar check covers 94 questions with unambiguous single-date references. Raw/annotated outputs parse on 65/94 and 81/94; on the same 63 jointly parseable questions, matches rise from 23 to 36 (15 gains, two losses). This corroborates date-value improvement in a conditional subset, not full semantic accuracy. In Finance temporal\_8, Msg\_17526 anchors by Tuesday EOD to 29 rather than 27 July; in Technology temporal\_14, the model returns a delivery deadline instead of the date feedback was requested. Correct date normalization can coexist with incorrect event selection. \repo{results/date_verification_20261121/REPORT.md}{Calendar check}; \repo{results/final_eval299_20261119_210500/evidence_audit.md}{evidence}.
+
+Healthcare provides a separate synthetic-domain check of the frozen contrast: 40 to 50/130 (+7.69 pp, paired CI [\ensuremath{-}0.77, 16.15]); temporal 8 to 16/37, abstention 12 to 10/19, jointly parseable calendar matches 9 to 16/31. Annotation triggers on 129/130 inputs. The overall direction is encouraging but the interval crosses zero. \repo{results/healthcare_date_validation_20261121/date_verification/REPORT.md}{Healthcare records}.
+
+\enlargethispage{-20.5pt}
+Temporal and multi-hop gains are consistent with dates helping align events across messages; unchanged implicit-user accuracy is consistent with the rule not resolving identity. Term-ambiguity gains might reflect phase disambiguation, formatting or sampling effects. These alternatives have not been isolated. More explicit dates improve specificity without necessarily adding support for the requested event. Abstention declines in both domains, a warning that more specific context may encourage unsupported answers. We did not measure confidence or establish overconfidence. The engineering implication is to preserve answerability checks when enriching context, rather than assume richer text is always safer.
+
+\subsection{Reliability: generation, judging and validity}
+
+\runin{Generation reliability} In the event/version replay, all 384 answer requests match across runs; A is reused, B/V produce 31 different answers and three changed grades. This is input consistency, not independent replication of every output; the source of generation variation is undetermined. \runin{Judging reliability} Identical judge requests retain verdicts, yet equivalent freeze-condition answers (Technology multi\_hop\_38) receive different grades. \runin{Validity} The same 4-bit model answers and judges, so correlated error and self-preference are possible. The score contrast may reflect semantic improvement, changed expression or the judge’s response to either; their contributions are not separable here.
+
+Codex AI reviewed all 61 questions whose automatic correctness labels changed between E5 conditions and eight sampled agreements. This is not disagreement between independent judges. The summary reports 24 substantive gains, eight regressions and nine unresolved cases, not an exhaustive documented partition of the 69. The reviewer model ID was not recorded. We retain the original automatic grades and do not infer human agreement. Question-level bootstrap intervals condition on the observed outputs and judge; shared conversational evidence can induce dependencies. Repeated-generation, independent grading and domain uncertainty are not represented by these intervals. \repo{reports/defense_20261120/reliability/CONCLUSION.md}{Audit}.
+
+\subsection{Design implications and conclusion}
+
+\runin{Separate selection from interpretation} Diagnose the stage of failure before modifying retrieval. RQ1 yields no net gain for the tested full reranker on development data; RQ2 supports date annotation within the frozen protocol. \runin{Preserve evidence sufficiency} Treat retrieval as set construction: evaluate what may be lost when adding a candidate, particularly distinct versions or reply context. \runin{Prefer targeted, cost-aware repair} The observed annotation gains in both retrieval settings and small measured request overhead favor targeted interpretation aids in this setting; regressions call for explicit answerability checks. These are design hypotheses, not universal guarantees.
+
+We recommend E5+dates among the tested formal settings. Future work should freeze the full reranker before an untouched evaluation, measure verified support coverage and speaker/group errors alongside QA, and use blinded human adjudication. Conflicting updates, quoted dates, time zones and business calendars remain outside the narrow annotation rule. The principal contribution is a diagnostic distinction between selecting, interpreting and evaluating conversational evidence, supported by the observed outcomes and their limits.
+
+\newpage
+\section*{Reproducibility, contributions and references}
+
+\subsection*{Reproducibility and individual contributions}
+
+Peidong Wang led retrieval/method implementation and algorithm checks. Shing Yuet ZHANG led experiment reproduction, statistical and efficiency checks. Qibo Cai led evidence review, literature and report/poster integration. All three share final review and responsibility for understanding the full pipeline.
+
+Codex assisted coding/debugging, analysis, literature verification, drafting and layout. ChatGPT assisted editorial restructuring, conceptual synthesis and critical interpretation of existing results; no new experiments or annotations were introduced in these revisions. AI evidence reviews remain separate from original automatic grades.
+
+\runin{Reproducibility} The archived project version is commit \href{https://github.com/PeiQi302035/aiaa4051-project12/tree/22967148b5e4ec61c15d583bb9117691dc6d37d0}{\texttt{2296714}}. All project evidence links below and throughout this report target that commit, distinct from the pinned upstream benchmark. The repository is private and requires assessor access. The reproduction guide and saved-results verifier provide the documented route to recount development and formal results without model calls. The manifest records the frozen inputs and outputs.
+
+\begin{displayblock}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Evidence} & \textbf{Repository locations}\\
+\midrule
+Setup and reproduction & \repo{reports/submission_20261120/RESULTS_AND_REPRODUCTION.md}{Reproduction guide}; \repo{reports/submission_20261120/verify_saved_results.py}{saved-results verifier}\\
+Split and freeze & \repo{data/splits/split_ids.json}{Split IDs}; \repo{results/final_eval299_20261119_210500/run_manifest.json}{formal manifest}; \repo{results/final_eval299_20261119_210500/baseline_config.json}{QA settings}\\
+Retrieval and error review & \repo{src/group_memory/soft_rerank.py}{Implementation}; \repo{configs/soft_rerank_v1.json}{configuration}; \repo{results/soft_rerank_20261118/analysis/review_cases.json}{cases}; \repo{results/dev128_20261116/analysis/review_summary.json}{failure review}\\
+Formal results and costs & \repo{reports/defense_20261120/reliability/paired_stats.json}{Paired scores}; \repo{results/final_eval299_20261119_210500/report.md}{resource records}; \repo{results/final_eval299_20261119_210500/evidence_audit.md}{evidence audit}\\
+Reliability checks & \repo{results/date_verification_20261121/REPORT.md}{Calendar check}; \repo{results/healthcare_date_validation_20261121/date_verification/REPORT.md}{Healthcare}; \repo{reports/defense_20261120/reliability/CONCLUSION.md}{judge audit}\\
+\bottomrule
+\end{tabularx}
+\end{displayblock}
+
+\section*{References}
+
+\refentry{1}{Yang, J., et al. (2026). GroupMemBench: Benchmarking LLM Agent Memory in Multi-Party Conversations. \href{https://arxiv.org/abs/2605.14498}{arXiv:2605.14498}.}
+
+\refentry{2}{Hu, C., et al. (2026). Evaluating Long-Horizon Memory for Multi-Party Collaborative Dialogues. \href{https://arxiv.org/abs/2602.01313}{arXiv:2602.01313}.}
+
+\refentry{3}{Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. \href{https://arxiv.org/abs/2005.11401}{NeurIPS 33, 9459–9474}.}
+
+\refentry{4}{Robertson, S., and Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. \href{https://doi.org/10.1561/1500000019}{Foundations and Trends in Information Retrieval, 3(4), 333–389}.}
+
+\refentry{5}{Wang, L., et al. (2022). Text Embeddings by Weakly-Supervised Contrastive Pre-training. \href{https://arxiv.org/abs/2212.03533}{arXiv:2212.03533}.}
+
+\refentry{6}{Cormack, G. V., Clarke, C. L. A., and Büttcher, S. (2009). Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods. \href{https://doi.org/10.1145/1571941.1572114}{SIGIR, 758–759}.}
+
+\refentry{7}{Chang, A. X., and Manning, C. D. (2012). SUTime: A Library for Recognizing and Normalizing Time Expressions. \href{https://aclanthology.org/L12-1122/}{LREC, 3735–3740}.}
+
+\refentry{8}{Liu, N. F., et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. \href{https://aclanthology.org/2024.tacl-1.9/}{TACL 12, 157–173}.}
+
+\refentry{9}{Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. \href{https://arxiv.org/abs/2306.05685}{NeurIPS Datasets and Benchmarks}.}
+
+\refentry{10}{Yang, A., et al. (2025). Qwen3 Technical Report. \href{https://arxiv.org/abs/2505.09388}{arXiv:2505.09388}.}
+
+\par
+\end{document}

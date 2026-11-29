@@ -77,7 +77,17 @@ Search each question ID in the paired predictions, then search for the message I
 
 Use a fresh run directory for new inference. The figures in the report and demo come from the archived outputs.
 
-The [final report PDF](COURSE_REPORT_FINAL.pdf) is the group-selected handoff copy. Use ReportLab to rebuild the earlier report layout and workflow SVG, or to rebuild the current poster:
+The [final report PDF](COURSE_REPORT_FINAL.pdf) is the double-spaced edition of the group-selected merged report. Build it with pdfLaTeX from the repository root:
+
+```bash
+report_build=$(mktemp -d)
+for pass in 1 2; do
+  pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$report_build" \
+    reports/submission_20261120/COURSE_REPORT_FINAL.tex || exit 1
+done
+```
+
+The build writes the PDF to `$report_build`. Use ReportLab to rebuild the earlier report layout and workflow SVG or the current poster:
 
 ```bash
 python reports/submission_20261120/render_report.py
@@ -88,4 +98,4 @@ The report renderer writes to [the archived layout PDF](archive/COURSE_REPORT_LA
 
 ## Report editions and poster source
 
-The final report was selected on 29 November. It groups links to the frozen run and reproducer at commit `2296714`. The earlier [Markdown draft](COURSE_REPORT_FINAL.md) remains at its historical path because the saved-results date verifier records its checksum. The [A1 poster](POSTER_FINAL.pdf) includes date-rule theory and selected clickable references. [Literature source ledger](../../docs/literature_sources.json)
+The group selected the merged report on 29 November. The [LaTeX source](COURSE_REPORT_FINAL.tex) preserves its links to the frozen run and reproducer at commit `2296714`. The earlier [Markdown draft](COURSE_REPORT_FINAL.md) remains at its historical path because the saved-results date verifier records its checksum. The [A1 poster](POSTER_FINAL.pdf) includes date-rule theory and selected clickable references. [Literature source ledger](../../docs/literature_sources.json)

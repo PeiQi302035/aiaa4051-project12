@@ -2,14 +2,14 @@
 
 ## Deliverables
 
-- [Final English report, seven pages](COURSE_REPORT_FINAL.pdf) · [Earlier double-spaced layout](archive/COURSE_REPORT_LAYOUT_DRAFT.pdf) · [Draft Markdown](COURSE_REPORT_FINAL.md) · [Draft workflow](WORKFLOW.svg)
+- [Final English report, eight pages with double-spaced body text](COURSE_REPORT_FINAL.pdf) · [LaTeX source](COURSE_REPORT_FINAL.tex) · [Earlier double-spaced draft](archive/COURSE_REPORT_LAYOUT_DRAFT.pdf)
 - [English A1 landscape poster](POSTER_FINAL.pdf) · [Poster source](render_poster.py)
 - [Offline HTML](../defense_20261120/demo/index.html) · [Nine-page backup](../defense_20261120/demo/DEFENSE_BACKUP.pdf) · [Current browser verification](../defense_20261120/demo_verification.json)
 - [Reproduction and source records](RESULTS_AND_REPRODUCTION.md) · [Course checklist](HANDOFF_CHECKLIST.md)
 
 ## Final handoff, 29 November 2026
 
-The final report is the group-selected `COURSE_REPORT_MERGED_FINAL.pdf`, preserved byte for byte at the submission path. The current English A1 poster is paired with it. The report's evidence links point to commit `2296714`. The earlier double-spaced draft is kept under `archive/` and its renderer writes to that directory.
+The final report uses the group-selected merged report's content, figure, tables and evidence links. Its eight-page layout uses 10.25 pt body type with 20.5 pt baseline spacing. The original compact handoff is in [Git history](https://github.com/PeiQi302035/aiaa4051-project12/blob/0597bd79f5bea3337be093d25afa88fbf0ceb0f3/reports/submission_20261120/COURSE_REPORT_FINAL.pdf). The report's evidence links point to commit `2296714`.
 
 ## Literature and format edition, 27 November 2026
 
@@ -48,6 +48,6 @@ The current demonstration adds a seventh chapter and a ninth backup page for the
 
 ## Course and correspondence status
 
-The overall assessment sheet specifies a group poster, a group report and an individual code interview. The course checklist records a maximum of eight pages and double spacing. The selected seven-page PDF uses compact spacing. The author names, student IDs and contribution allocation have been confirmed. Poster or presentation specifications, whether HTML can substitute for slides, the submission portal and deadline, and interview arrangements still need course-level confirmation. Projection on the classroom device needs an in-person check.
+The overall assessment sheet specifies a group poster, a group report and an individual code interview. The course checklist records a maximum of eight pages and double spacing. The author names, student IDs and contribution allocation have been confirmed. Poster or presentation specifications, whether HTML can substitute for slides, the submission portal and deadline, and interview arrangements still need course-level confirmation. Projection on the classroom device needs an in-person check.
 
 The course submission is pending confirmation of the course requirements. The previously prepared email to project manager Jindong Li is an unsent draft from an earlier report edition.
