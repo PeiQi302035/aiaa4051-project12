@@ -82,4 +82,4 @@ Open [the offline HTML](demo/index.html) and press **P** to enter presentation m
 
 > Both version-scored answers placed the two named states in the interface. The source says those states belong in logs and the interface should show one generic badge. The automated judge accepted the replay answer. Our AI evidence review flagged the same flaw in both.
 
-[Development reconciliation and original records](../../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md) · [Formal date analysis](../../results/date_verification_20261121/REPORT.md) · [Presentation running order](DEFENSE_ROUTE.md)
+[Development reconciliation and original records](../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md) · [Formal date analysis](../results/date_verification_20261121/REPORT.md) · [Presentation running order](DEFENSE_ROUTE.md)

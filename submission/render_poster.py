@@ -18,7 +18,7 @@ from reportlab.graphics import renderPDF
 from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 W, H = 841 * mm, 594 * mm
 EDGE, GAP = 62, 32
 COL = (W - 2 * EDGE - 2 * GAP) / 3

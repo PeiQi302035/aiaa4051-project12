@@ -6,13 +6,13 @@ We studied how language models retrieve and use evidence from long multi-party c
 
 | Material | Open |
 | --- | --- |
-| Final English report | [Report PDF](reports/submission_20261120/COURSE_REPORT_FINAL.pdf) |
-| Final English poster | [A1 landscape poster PDF](reports/submission_20261120/POSTER_FINAL.pdf) |
-| Offline defense | [Download the standalone HTML](reports/defense_20261120/demo/index.html) · [Backup PDF](reports/defense_20261120/demo/DEFENSE_BACKUP.pdf) |
-| Rehearsal | [English defense script](reports/defense_20261120/OFFLINE_DEFENSE_SCRIPT.md) · [Speaker order](reports/defense_20261120/DEFENSE_ROUTE.md) · [Poster speaker notes](reports/submission_20261120/DEFENSE_SCRIPT.md) |
-| Reproduction | [Results and reproduction guide](reports/submission_20261120/RESULTS_AND_REPRODUCTION.md) · [Experiment archive index](results/README.md) |
+| Final English report | [Report PDF](submission/COURSE_REPORT_FINAL.pdf) |
+| Final English poster | [A1 landscape poster PDF](submission/POSTER_FINAL.pdf) |
+| Offline defense | [Download the standalone HTML](defense/demo/index.html) · [Backup PDF](defense/demo/DEFENSE_BACKUP.pdf) |
+| Rehearsal | [English defense script](defense/OFFLINE_DEFENSE_SCRIPT.md) · [Speaker order](defense/DEFENSE_ROUTE.md) · [Poster speaker notes](defense/POSTER_SPEAKER_NOTES.md) |
+| Reproduction | [Results and reproduction guide](docs/REPRODUCTION.md) · [Experiment archive index](results/README.md) |
 
-On GitHub, use **Download raw file** on the HTML file and open it locally. The presentation works offline. The [materials index](reports/README.md) lists the submission checklist, audit materials and earlier report versions.
+On GitHub, use **Download raw file** on the HTML file and open it locally. The presentation works offline. The [submission index](submission/README.md) groups the final deliverables. The [defense index](defense/README.md) groups the onsite materials.
 
 ## Main findings
 
@@ -29,7 +29,9 @@ We reproduced BM25 and E5, tested speaker and group cues against matched content
 
 | Path | Contents |
 | --- | --- |
-| [reports/](reports/README.md) | Final submission, offline defense and earlier reports |
+| [submission/](submission/README.md) | Final report, poster and their sources |
+| [defense/](defense/README.md) | Offline presentation, backup and rehearsal materials |
+| [reports/](reports/README.md) | Paired evidence reviews and saved-result verifier |
 | [results/](results/README.md) | Frozen run manifests, saved answers, original grades and diagnostics |
 | [src/group_memory/](src/group_memory/) | Retrieval, metadata reranking, backfill and date-answer verification |
 | [scripts/](scripts/) · [configs/](configs/) | Experiment entry points and configurations |
@@ -49,4 +51,4 @@ audit_dir=$(mktemp -d)
 .venv/bin/python scripts/verify_date_answers.py --output-dir "$audit_dir/formal"
 ```
 
-See the [reproduction guide](reports/submission_20261120/RESULTS_AND_REPRODUCTION.md) for model setup, retrieval and QA commands, and exact input records. Upstream benchmark code is MIT-licensed and its conversation data is CC BY 4.0. The split uses seed 42 and searches 30,000 historical messages per main domain. Model weights, the benchmark corpus and rebuildable indexes are set up locally. [Environment details](docs/MODELS_AND_ENVIRONMENT.md)
+See the [reproduction guide](docs/REPRODUCTION.md) for model setup, retrieval and QA commands, and exact input records. Upstream benchmark code is MIT-licensed and its conversation data is CC BY 4.0. The split uses seed 42 and searches 30,000 historical messages per main domain. Model weights, the benchmark corpus and rebuildable indexes are set up locally. [Environment details](docs/MODELS_AND_ENVIRONMENT.md)

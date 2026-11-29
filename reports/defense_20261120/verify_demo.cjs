@@ -8,6 +8,7 @@ const { chromium } = require(process.env.P12_PLAYWRIGHT || "playwright");
 const chromePath = process.env.P12_CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const folder = __dirname;
 const rootFolder = path.resolve(folder,"../..");
+const demoFolder = path.join(rootFolder,"defense","demo");
 const crossPath = path.join(rootFolder,"results","healthcare_date_validation_20261121","date_verification","summary.json");
 const crossArchive = fs.existsSync(crossPath) ? JSON.parse(fs.readFileSync(crossPath,"utf8")) : null;
 const replayPath = path.join(rootFolder,"results","event_memory_closeout_20261125","reconciliation_20261126","comparison.json");
@@ -87,13 +88,13 @@ async function printDeck(page) {
     return section.bottom > footer.top - 5 ? [index+1] : [];
   }));
   assert.deepEqual(overflow, [], "Print content and footer overlap");
-  await page.pdf({path:path.join(folder,"demo","DEFENSE_BACKUP.pdf"),preferCSSPageSize:true,printBackground:true});
+  await page.pdf({path:path.join(demoFolder,"DEFENSE_BACKUP.pdf"),preferCSSPageSize:true,printBackground:true});
 }
 
 async function run() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(),"p12-file-demo-"));
   const doc = path.join(tmp,"index.html");
-  fs.copyFileSync(path.join(folder,"demo","index.html"),doc);
+  fs.copyFileSync(path.join(demoFolder,"index.html"),doc);
   const browser = await chromium.launch({executablePath:chromePath,headless:true});
   try {
     const context = await browser.newContext({offline:true,viewport:{width:1280,height:720}});
@@ -283,7 +284,7 @@ async function run() {
     assert.deepEqual(requests,[url]);
     if (process.argv.includes("--pdf")) await printDeck(page);
     const backup = path.join(tmp,"DEFENSE_BACKUP.pdf");
-    fs.copyFileSync(path.join(folder,"demo","DEFENSE_BACKUP.pdf"),backup);
+    fs.copyFileSync(path.join(demoFolder,"DEFENSE_BACKUP.pdf"),backup);
     const backupUrl = pathToFileURL(backup).href;
     const pdfPage = await context.newPage();
     const pdfRequests = [];

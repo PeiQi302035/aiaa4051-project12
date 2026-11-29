@@ -8,6 +8,7 @@ DEV = ROOT / "results/dev128_conditional_backfill_20261120_153145"
 DATE_AUDIT = ROOT / "results/date_verification_20261121"
 HEALTHCARE = ROOT / "results/healthcare_date_validation_20261121"
 EVENT_REPLAY = ROOT / "results/event_memory_closeout_20261125/reconciliation_20261126"
+DEMO = ROOT / "defense/demo/index.html"
 DATE_UID = "Finance/temporal/temporal_8"
 DISPUTED_DATE_UID = "Technology/term_ambiguity/term_ambiguity_2"
 DATE_MESSAGE = "Msg_17526"
@@ -124,7 +125,7 @@ def build():
     blob = json.dumps(payload,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     template = (HERE/"demo_source.html").read_text()
     assert template.count("{{FROZEN_DATA}}")==1
-    (HERE/"demo/index.html").write_text(template.replace("{{FROZEN_DATA}}",blob))
+    DEMO.write_text(template.replace("{{FROZEN_DATA}}",blob))
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@
 | 回答模型 | MLX 4-bit Qwen3-4B | 权重已下载，服务已完成真实请求验证 |
 | judge | 与回答模型共用同一进程，固定设置 | 10 题两种方法的判分已完成，已抽查并标记边界案例 |
 
-完整事实检查见 `reports/environment.json`；检索实测见 `results/*/summary.json`。不需要安装 Faiss 或 sentence-transformers：当前语料规模使用 NumPy 精确余弦搜索，E5 直接通过 Transformers 编码。
+环境诊断用 `scripts/check_environment.py`；正式耗时和内存见 [存档](../results/final_eval299_20261119_210500/report.md)。不需要安装 Faiss 或 sentence-transformers：当前语料规模使用 NumPy 精确余弦搜索，E5 直接通过 Transformers 编码。
 
 现有 Hugging Face 缓存中的 Qwen3-8B 只有配置与分词器，没有模型权重。当前实际使用单独下载的 Qwen3-4B MLX 4-bit 权重，没有调用商业 API。
 
@@ -22,7 +22,7 @@
 - 模型：`mlx-community/Qwen3-4B-4bit`，revision `4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25`，4-bit/group-size 64。
 - 独立服务环境：`.venv-mlx`；已验证 MLX 0.32.4、mlx-lm 0.32.2、Transformers 5.23.0。固定依赖在 `requirements.mlx.lock.txt`，未替换检索 `.venv` 的 PyTorch 或 Transformers。
 - 服务：`scripts/serve_mlx.py` 以 MLX 为推理核心，提供本机 OpenAI-compatible 模型列表与文本聊天接口；每请求串行执行、重建 KV 缓存，并记录资源指标。只绑定 `127.0.0.1:8012`。
-- 已对相同 10 个开发问题完成两个基线，共 40 次回答/判分调用。详细耗时、内存、token 和自动判分见 `reports/LOCAL_MLX_SMOKE10.md`。
+- 已对相同 10 个开发问题完成两个基线，共 40 次回答/判分调用。正式对照的耗时、内存和自动判分见 [复现指南](REPRODUCTION.md)。
 
 在另一台 Apple Silicon Mac 重建服务：
 
@@ -65,7 +65,7 @@ ssh -L 8012:127.0.0.1:8012 <username>@<gpu-host>
 
 ```bash
 python scripts/check_environment.py
-python scripts/run_qa.py --retrieval-dir results/retrieval_bm25_dev --check-only
+python scripts/run_qa.py --retrieval-dir results/dev128_20261116/retrieval_dense --check-only
 ```
 
 服务器若设置了认证，显式导出 `PROJECT12_LOCAL_API_KEY`。项目不自动读取 `.env`，不依赖商业 API key。

@@ -1,6 +1,6 @@
 # Frozen experiment archive
 
-The run directory names identify the original archives. Start with the [reproduction guide](../reports/submission_20261120/RESULTS_AND_REPRODUCTION.md) for verification commands and case-level links.
+The run directory names identify the original archives. Start with the [reproduction guide](../docs/REPRODUCTION.md) for verification commands and case-level links.
 
 | Role | Archive | Start here |
 | --- | --- | --- |

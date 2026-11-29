@@ -12,7 +12,7 @@ Use the three numbered columns from left to right. Aim for about three minutes t
 >
 > We therefore also tested the other stage: using the evidence already retrieved. Shing Yuet will explain the paired comparison.
 
-**Point down the arrows, not across every line of text.** The purple pipeline is a development alternative, not the retriever used in the formal E5 comparison. If asked, explain the four feature weights, the redundancy penalty, and the fixed ten-message budget. [Selection code](../../src/group_memory/soft_rerank.py)
+**Point down the arrows, not across every line of text.** The purple pipeline is a development alternative, not the retriever used in the formal E5 comparison. If asked, explain the four feature weights, the redundancy penalty, and the fixed ten-message budget. [Selection code](../src/group_memory/soft_rerank.py)
 
 ## 2 · Shing Yuet ZHANG · Ground the date
 
@@ -24,7 +24,7 @@ Use the three numbered columns from left to right. Aim for about three minutes t
 >
 > The rule adds no extra model calls. The paired interval excludes zero here, but the evidence and failure cases still need inspection.
 
-**Trace the teal and orange ribbons separately.** Raw correct = 67 + 17 = 84; annotated correct = 67 + 44 = 111. The interval is conditional on this model/judge protocol and does not measure human-score uncertainty. [Date rule](../../scripts/prepare_date_annotation_qa.py) · [Saved scores](../../results/final_eval299_20261119_210500/comparison.json)
+**Trace the teal and orange ribbons separately.** Raw correct = 67 + 17 = 84; annotated correct = 67 + 44 = 111. The interval is conditional on this model/judge protocol and does not measure human-score uncertainty. [Date rule](../scripts/prepare_date_annotation_qa.py) · [Saved scores](../results/final_eval299_20261119_210500/comparison.json)
 
 ## 3 · Qibo Cai · Explain the failure
 
@@ -34,7 +34,7 @@ Use the three numbered columns from left to right. Aim for about three minutes t
 >
 > Across the primary 88-question backfill set, the gain was only one question and its interval included zero. Healthcare also improved under the same automated judge, but its interval crosses zero. We retain E5 with date annotation as the strongest formal setting, and keep the retrieval variants as diagnostics. Our AI evidence review remains separate from human adjudication.
 
-**Use the forest plot to explain the dashed zero line.** Avoid presenting one favorable case or the replay's 50/128 as a stable method improvement. [Backfill cases](../../results/dev128_conditional_backfill_20261120_153145/paired_per_question.jsonl) · [Replay reconciliation](../../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md)
+**Use the forest plot to explain the dashed zero line.** Avoid presenting one favorable case or the replay's 50/128 as a stable method improvement. [Backfill cases](../results/dev128_conditional_backfill_20261120_153145/paired_per_question.jsonl) · [Replay reconciliation](../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md)
 
 ## Questions to rehearse together
 
