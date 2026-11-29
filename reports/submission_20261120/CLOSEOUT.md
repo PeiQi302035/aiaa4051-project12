@@ -2,14 +2,18 @@
 
 ## Deliverables
 
-- [English report, eight pages and double-spaced](COURSE_REPORT_FINAL.pdf) · [Markdown](COURSE_REPORT_FINAL.md) · [Workflow](WORKFLOW.svg) · [Earlier English report](COURSE_REPORT_PRE_DATE_AUDIT.pdf)
+- [Final English report, seven pages](COURSE_REPORT_FINAL.pdf) · [Earlier double-spaced layout](archive/COURSE_REPORT_LAYOUT_DRAFT.pdf) · [Draft Markdown](COURSE_REPORT_FINAL.md) · [Draft workflow](WORKFLOW.svg)
 - [English A1 landscape poster](POSTER_FINAL.pdf) · [Poster source](render_poster.py)
 - [Offline HTML](../defense_20261120/demo/index.html) · [Nine-page backup](../defense_20261120/demo/DEFENSE_BACKUP.pdf) · [Current browser verification](../defense_20261120/demo_verification.json)
 - [Reproduction and source records](RESULTS_AND_REPRODUCTION.md) · [Course checklist](HANDOFF_CHECKLIST.md)
 
+## Final handoff, 29 November 2026
+
+The final report is the group-selected `COURSE_REPORT_MERGED_FINAL.pdf`, preserved byte for byte at the submission path. The current English A1 poster is paired with it. The report's evidence links point to commit `2296714`. The earlier double-spaced draft is kept under `archive/` and its renderer writes to that directory.
+
 ## Literature and format edition, 27 November 2026
 
-The current report follows the supplied syllabus: eight pages including references, with double-spaced prose, tables and reference entries. Ten primary-source references now support the positioning and method. It names Peidong Wang (50025488), Shing Yuet ZHANG (50030108) and Qibo Cai (50026717), includes the team-confirmed contribution allocation, and acknowledges AI assistance. The A1 poster uses the same author order and reference numbering. [Source and claim ledger](../../docs/literature_sources.json)
+The 27 November edition had eight pages including references, with double-spaced prose, tables and reference entries. Ten primary-source references support the positioning and method. The report names Peidong Wang (50025488), Shing Yuet ZHANG (50030108) and Qibo Cai (50026717), includes the team-confirmed contribution allocation, and acknowledges AI assistance. The A1 poster uses the same author order and reference numbering. [Source and claim ledger](../../docs/literature_sources.json)
 
 This edition changes writing and rendering, not frozen experiments or raw grades. The earlier release-acceptance paragraph below describes its historical snapshot.
 
@@ -44,6 +48,6 @@ The current demonstration adds a seventh chapter and a ninth backup page for the
 
 ## Course and correspondence status
 
-The overall assessment sheet specifies a group poster, a group report and an individual code interview. The team confirmed there is no newer report template, so the current edition follows the syllabus limit of eight pages and double spacing. The author names, student IDs and contribution allocation have been confirmed. Poster or presentation specifications, whether HTML can substitute for slides, the submission portal and deadline, and interview arrangements still need course-level confirmation. Projection on the classroom device needs an in-person check.
+The overall assessment sheet specifies a group poster, a group report and an individual code interview. The course checklist records a maximum of eight pages and double spacing. The selected seven-page PDF uses compact spacing. The author names, student IDs and contribution allocation have been confirmed. Poster or presentation specifications, whether HTML can substitute for slides, the submission portal and deadline, and interview arrangements still need course-level confirmation. Projection on the classroom device needs an in-person check.
 
-Repository synchronization is separate from course submission. The course submission is pending confirmation of the course requirements. The email to project manager Jindong Li is a separate unsent draft with the latest report attached.
+The course submission is pending confirmation of the course requirements. The previously prepared email to project manager Jindong Li is an unsent draft from an earlier report edition.

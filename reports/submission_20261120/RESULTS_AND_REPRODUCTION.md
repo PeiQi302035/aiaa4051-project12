@@ -77,15 +77,15 @@ Search each question ID in the paired predictions, then search for the message I
 
 Use a fresh run directory for new inference. The figures in the report and demo come from the archived outputs.
 
-Use an environment with ReportLab to rebuild the English report, SVG and poster:
+The [final report PDF](COURSE_REPORT_FINAL.pdf) is the group-selected handoff copy. Use ReportLab to rebuild the earlier report layout and workflow SVG, or to rebuild the current poster:
 
 ```bash
 python reports/submission_20261120/render_report.py
 python reports/submission_20261120/render_poster.py
 ```
 
-Append `--check` to the report command for its page-fit check. The offline demo guide gives the HTML and backup PDF replay commands. [Demo build and browser checks](../defense_20261120/README.md)
+The report renderer writes to [the archived layout PDF](archive/COURSE_REPORT_LAYOUT_DRAFT.pdf). Use `--check` to check its page fit. The offline demo guide gives the HTML and backup PDF replay commands. [Demo build and browser checks](../defense_20261120/README.md)
 
-## Current report and poster sources
+## Report editions and poster source
 
-The 27 November edition is an eight-page, double-spaced report with ten references, confirmed author names and contributions, and an AI assistance statement. Its literature supports positioning and methodological provenance; untested cited systems are not presented as experimental baselines. The A1 poster adds date-rule theory and selected clickable references. The source/claim ledger is [docs/literature_sources.json](../../docs/literature_sources.json). Frozen inference sources, input hashes, saved model answers and original automated grades are unchanged.
+The final report was selected on 29 November. It groups links to the frozen run and reproducer at commit `2296714`. The earlier [Markdown draft](COURSE_REPORT_FINAL.md) remains at its historical path because the saved-results date verifier records its checksum. The [A1 poster](POSTER_FINAL.pdf) includes date-rule theory and selected clickable references. [Literature source ledger](../../docs/literature_sources.json)

@@ -196,7 +196,7 @@ def problem(c, x):
         txt(c, day, px + 78, 1080, 17, color, True, 'center')
         txt(c, date, px + 78, 1048, 27, color, True, 'center')
         txt(c, role, px + 78, 1025, 16, color, anchor='center')
-    txt(c, 'Our weekday offset = (target - posted) mod 7 [7]', x, 981, 20, MUTED, maxw=COL)
+    txt(c, 'Weekday offset = (target weekday - post weekday) mod 7', x, 981, 20, MUTED, maxw=COL)
 
 
 def retrieval(c, x, replay):
@@ -216,7 +216,7 @@ def retrieval(c, x, replay):
     arrow(c, [(x + COL / 2, 540), (x + COL / 2, 505)], VIOLET)
     node(c, x + 216, 505, 300, 47, 'Select 10 messages', fill=LAVENDER, color=VIOLET, size=23)
     # Small, zero-based development chart: shared budget, actual saved counts.
-    txt(c, 'Dev128 correct counts', x, 425, 21, INK, True)
+    txt(c, 'Development: correct out of 128', x, 425, 21, INK, True)
     start, width = x + 202, COL - 274
     for i, (name, value, color) in enumerate([('BM25', 41, MUTED), ('E5', 44, BLUE), ('Fusion', 41, VIOLET), ('Full metadata', 41, VIOLET)]):
         y = 392 - i * 29
@@ -229,12 +229,16 @@ def retrieval(c, x, replay):
     txt(c, '0', start, 284, 15, MUTED)
     txt(c, '50', start + width, 284, 15, MUTED, anchor='right')
     txt(c, 'No net gain beyond content fusion.', x, 249, 21, VIOLET, True)
-    parts=[]
-    for short, mode in [('A','dense_inline'),('B','event_pool'),('V','event_version')]:
-        scores=replay['by_condition'][mode]
-        parts.append(f"{short} {scores['original']['overall']}/{scores['replay']['overall']}")
-    txt(c, 'Version replay: '+'   '.join(parts), x, 215, 19, MUTED, maxw=COL)
-    txt(c, 'Original / replay, dev128. No established version gain.', x, 188, 16, MUTED, maxw=COL)
+    modes = ('dense_inline', 'event_pool', 'event_version')
+    columns = (x + COL * .36, x + COL * .60, x + COL * .85)
+    for xpos, label in zip(columns, ('E5 + dates', 'Expanded pool', 'Version cues'), strict=True):
+        txt(c, label, xpos, 222, 17, MUTED, True, 'center')
+    line(c, x, 215, x + COL, 215, LINE)
+    for run, label, y in (('original', 'Original', 194), ('replay', 'Replay', 170)):
+        txt(c, label, x + 4, y, 18, INK)
+        for xpos, mode in zip(columns, modes, strict=True):
+            score = replay['by_condition'][mode][run]['overall']
+            txt(c, f"{score}/{replay['questions']}", xpos, y, 18, INK, True, 'center')
 
 
 def paired_method(c, x, example):
@@ -367,7 +371,9 @@ def forest(c, x, formal, healthcare):
     for tick in [-5,0,10,20]:
         txt(c,str(tick),px(tick),371,15,MUTED,anchor='center')
     txt(c,'Difference in percentage points (95% paired CI)',x+COL,345,16,MUTED,anchor='right')
-    txt(c,'Healthcare crosses zero; transfer remains uncertain.',x,318,19,ORANGE,True,maxw=COL)
+    health = healthcare['official_automated_judge']
+    txt(c,f"Healthcare {health['raw']}/{health['n']} to {health['annotation']}/{health['n']}. Its CI includes zero.",
+        x,318,19,ORANGE,True,maxw=COL)
     txt(c,'Calendar-only check (both answers parse)',x,284,18,MUTED)
     txt(c,'Formal 23/63 to 36/63',x,255,21,TEAL,True)
     txt(c,'Health 9/31 to 16/31',x+COL,255,21,BLUE,True,'right')
@@ -409,7 +415,7 @@ def footer(c):
     d=Drawing(size,size,transform=[size/(x1-x0),0,0,size/(y1-y0),0,0]);d.add(qr)
     renderPDF.draw(d,c,W-EDGE-109,36)
     c.linkURL(REPO,(W-EDGE-109,36,W-EDGE-9,136),relative=0,thickness=0)
-    txt(c,'CODE + DATA',W-EDGE-59,20,13,MUTED,True,'center')
+    txt(c,'PRIVATE REPO',W-EDGE-59,20,13,MUTED,True,'center')
 
 
 def render(path):
@@ -425,8 +431,12 @@ def render(path):
     title='Evidence Selection and Date Grounding in Multi-Party Conversation Memory'
     title_size=min(53,(W-2*EDGE)/pdfmetrics.stringWidth(title,BOLD,1))
     txt(c,title,EDGE,H-99,title_size,white,True,maxw=W-2*EDGE+.1)
-    txt(c,'Peidong Wang (50025488)   /   Shing Yuet ZHANG (50030108)   /   Qibo Cai (50026717)',EDGE,H-145,23,white)
-    txt(c,'GroupMemBench  |  60,000 messages  |  128 development + 299 held-out questions  |  Separate Healthcare validation',EDGE,H-193,22,HexColor('#B8D2DB'),maxw=W-2*EDGE)
+    score = formal['official_automated_judge']
+    takeaway = (f"Same 10 messages. Adding dates raised the automated score from "
+                f"{score['raw']}/{score['n']} to {score['annotation']}/{score['n']}.")
+    txt(c,takeaway,EDGE,H-143,30,HexColor('#A8E4D6'),True,maxw=W-2*EDGE)
+    txt(c,'Peidong Wang (50025488)   /   Shing Yuet ZHANG (50030108)   /   Qibo Cai (50026717)',EDGE,H-180,23,white)
+    txt(c,'GroupMemBench  |  60,000 messages  |  128 development + 299 held-out questions  |  Separate Healthcare validation',EDGE,H-212,21,HexColor('#B8D2DB'),maxw=W-2*EDGE)
     problem(c,X[0]);retrieval(c,X[0],replay)
     paired_method(c,X[1],example);outcome(c,X[1],formal,trans)
     evidence(c,X[2],paired,formal,healthcare,dev)

@@ -11,6 +11,7 @@ stores/*
 !stores/.gitkeep
 results/*
 !results/.gitkeep
+!results/README.md
 logs/*
 !logs/.gitkeep
 
@@ -23,9 +24,13 @@ logs/*
 
 # New report outputs stay ignored until deliberately selected for the course archive.
 /reports/*
+!/reports/README.md
 !/reports/submission_20261120/
 /reports/submission_20261120/*
 !/reports/submission_20261120/*.py
+!/reports/submission_20261120/archive/
+/reports/submission_20261120/archive/*
+!/reports/submission_20261120/archive/COURSE_REPORT_LAYOUT_DRAFT.pdf
 !/reports/defense_20261120/
 /reports/defense_20261120/*
 !/reports/defense_20261120/*.py
