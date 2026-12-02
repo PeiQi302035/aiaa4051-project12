@@ -40,7 +40,16 @@ We reproduced BM25 and E5, tested speaker and group cues against matched content
 
 ## Verify saved results
 
-From the repository root, set up the pinned GroupMemBench checkout and project environment. These checks do not load model weights or run inference.
+For the report and poster, the bundled records can be checked with Python 3.10+ and NumPy, without a model server or upstream download:
+
+```bash
+python submission/verify_evidence.py .
+python submission/check_calendar.py . --check
+```
+
+These checks cover the formal scores, paired intervals, resource costs, source-answer links and calendar subset definitions. The [submission guide](submission/README.md) documents the strict Healthcare denominator of 51 and the 52-question sensitivity analysis; the [revision notes](submission/IMPROVEMENT_NOTES.md) describe the final report and poster updates.
+
+For the original full verification suite, set up the pinned GroupMemBench checkout and project environment from the repository root. These checks do not load model weights or run inference.
 
 ```bash
 bash scripts/fetch_upstream.sh

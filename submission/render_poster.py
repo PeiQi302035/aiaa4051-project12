@@ -18,7 +18,7 @@ from reportlab.graphics import renderPDF
 from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 W, H = 841 * mm, 594 * mm
 EDGE, GAP = 62, 32
 COL = (W - 2 * EDGE - 2 * GAP) / 3
@@ -49,7 +49,7 @@ REG, BOLD = 'Poster', 'PosterBold'
 
 
 def js(path):
-    return json.loads((ROOT / path).read_text())
+    return json.loads((ROOT / path).read_text(encoding='utf-8'))
 
 
 def records(path):
@@ -60,54 +60,9 @@ def records(path):
 
 
 def data():
-    formal = js('results/date_verification_20261121/summary.json')
-    healthcare = js('results/healthcare_date_validation_20261121/date_verification/summary.json')
-    rerank_base = 'results/soft_rerank_20261118/analysis/'
-    rerank = js(rerank_base + 'summary.json')
-    speaker_uid = 'Technology/user_implicit/user_implicit_26'
-    speaker = next(row for row in js(rerank_base + 'review_cases.json')['cases']
-                   if row['uid'] == speaker_uid and row['comparison'] == 'full_vs_fusion')
-    added = next(m for m in speaker['full_context'] if m['msg_node'] == 'Msg_9070')
-    distractor = next(m for m in speaker['other_context'] if m['msg_node'] == 'Msg_17520')
-    assert added['author'] in speaker['targets']['authors']
-    assert speaker['full_correct'] and not speaker['other_correct']
-    assert all(m['msg_node'] != added['msg_node'] for m in speaker['other_context'])
-    assert speaker['full_answer'].strip('<>') in added['formatted_passage']
-    assert speaker['other_answer'].strip('<>') in distractor['formatted_passage']
-    dev = js('reports/submission_20261120/verified_counts.json')['dev_main_full_exposed'][0]
-    paired = records('results/dev128_conditional_backfill_20261120_153145/paired_per_question.jsonl')
-    base = 'results/final_eval299_20261119_210500/'
-    qa = records(base + 'qa_dense.jsonl')
-    qb = records(base + 'qa_dense_inline.jsonl')
-    ra = records(base + 'retrieval_dense.jsonl')
-    rb = records(base + 'retrieval_dense_inline.jsonl')
-    uid = 'Finance/temporal/temporal_8'
-    example = {'A': qa[uid], 'B': qb[uid], 'raw': ra[uid], 'annotated': rb[uid]}
-    assert qa[uid]['retrieved_ids'] == qb[uid]['retrieved_ids']
-    assert qa[uid]['agent_answer'] == '2025-07-27' and qb[uid]['agent_answer'] == '2025-07-29'
-    assert 'by Tuesday EOD' in ra[uid]['retrieved'][0]['formatted_passage']
-    assert 'by Tuesday (2025-07-29) EOD' in rb[uid]['retrieved'][0]['formatted_passage']
-    assert ra[uid]['retrieved'][0]['msg_node'] == 'Msg_17526'
-    transitions = {
-        'kept_correct': sum(qa[u]['correct'] and qb[u]['correct'] for u in qa),
-        'gain': sum(not qa[u]['correct'] and qb[u]['correct'] for u in qa),
-        'loss': sum(qa[u]['correct'] and not qb[u]['correct'] for u in qa),
-        'kept_wrong': sum(not qa[u]['correct'] and not qb[u]['correct'] for u in qa),
-    }
-    assert transitions == {'kept_correct': 67, 'gain': 44, 'loss': 17, 'kept_wrong': 171}
-    for question_type in ('temporal', 'abstention'):
-        subgroup = [u for u in qa if qa[u]['question_type'] == question_type]
-        scores = formal['automated_by_type'][question_type]
-        assert (len(subgroup), sum(qa[u]['correct'] for u in subgroup), sum(qb[u]['correct'] for u in subgroup)) == (
-            scores['n'], scores['raw'], scores['annotation'])
-    for uid in ['Finance/multi_hop/multi_hop_1', 'Technology/multi_hop/multi_hop_13', 'Finance/multi_hop/multi_hop_17']:
-        row = paired[uid]
-        assert len(row['contexts']['A']) == len(row['contexts']['C']) == 10
-        diff = [i + 1 for i, (a, b) in enumerate(zip(row['contexts']['A'], row['contexts']['C'])) if a != b]
-        assert diff == [row['slot']]
-        assert row['contexts']['A'][row['slot'] - 1] == row['removed_id']
-        assert row['contexts']['C'][row['slot'] - 1] == row['inserted_id']
-    return formal, healthcare, rerank, (speaker, distractor, added), dev, paired, example, transitions
+    result = js('POSTER_DATA.json')['data']
+    assert result[-1] == {'kept_correct': 67, 'gain': 44, 'loss': 17, 'kept_wrong': 171}
+    return result
 
 
 def rect(c, x, top, w, h, fill=white, stroke=None, r=10):
@@ -118,6 +73,9 @@ def rect(c, x, top, w, h, fill=white, stroke=None, r=10):
 
 def txt(c, s, x, y, size=24, color=INK, bold=False, anchor='left', maxw=None):
     font = BOLD if bold else REG
+    missing = [ch for ch in s if not ch.isspace()
+               and ord(ch) not in pdfmetrics.getFont(font).face.charWidths]
+    assert not missing, ('unsupported poster glyph', missing, s)
     if maxw is not None:
         assert pdfmetrics.stringWidth(s, font, size) <= maxw, ('text width', s)
     c.setFont(font, size)
@@ -190,8 +148,8 @@ def heading(c, x, y, number, title):
 
 
 def problem(c, x):
-    heading(c, x, 1410, '1', 'Retrieve the right evidence')
-    txt(c, 'A posting date is not a deadline.', x, 1347, 25, INK, True)
+    heading(c, x, 1410, '1', 'Problem and selection')
+    txt(c, 'Task: answer from group history, or abstain.', x, 1347, 21, INK, True, maxw=COL)
     # Exact evidence phrase, abbreviated around the dated instruction.
     rect(c, x + 5, 1320, COL - 10, 146, white, LINE)
     c.setFillColor(BLUE_BG)
@@ -212,66 +170,82 @@ def problem(c, x):
         txt(c, day, px + 78, 1080, 17, color, True, 'center')
         txt(c, date, px + 78, 1048, 27, color, True, 'center')
         txt(c, role, px + 78, 1025, 16, color, anchor='center')
-    txt(c, 'Weekday offset = (target weekday - post weekday) mod 7', x, 981, 20, MUTED, maxw=COL)
+    txt(c, 'Offset = (target weekday - post weekday) mod 7', x, 993, 20, MUTED, maxw=COL)
+    txt(c, 'Unique k in {0,...,6}: first matching day on or after the post.',
+        x, 970, 18, INK, maxw=COL)
+    txt(c, 'Assumes this post anchors a deadline within 7 days; event may be wrong.',
+        x, 948, 16, MUTED, maxw=COL)
 
 
 def retrieval(c, x, rerank, speaker_case):
-    txt(c, 'Development alternative: metadata selection', x, 929, 24, VIOLET, True, maxw=COL)
-    node(c, x + 221, 906, 290, 53, 'Question + history', fill=LAVENDER, size=23)
+    txt(c, 'RQ1: Do metadata improve selection?', x, 920, 24, VIOLET, True, maxw=COL)
+    node(c, x + 221, 890, 290, 53, 'Question + history', fill=LAVENDER, size=23)
     node(c, x + 24, 819, 270, 55, 'BM25 [4]', 'lexical match', LIGHT)
     node(c, x + COL - 294, 819, 270, 55, 'E5 [5]', 'dense similarity', BLUE_BG)
-    arrow(c, [(x + 301, 853), (x + 301, 838), (x + 159, 838), (x + 159, 820)])
-    arrow(c, [(x + 431, 853), (x + 431, 838), (x + COL - 159, 838), (x + COL - 159, 820)])
+    arrow(c, [(x + 301, 837), (x + 301, 828), (x + 159, 828), (x + 159, 820)])
+    arrow(c, [(x + 431, 837), (x + 431, 828), (x + COL - 159, 828), (x + COL - 159, 820)])
     node(c, x + 216, 722, 300, 61, 'RRF fusion [6]', '100 shared candidates', LAVENDER, VIOLET)
     arrow(c, [(x + 159, 764), (x + 159, 745), (x + 285, 745), (x + 285, 723)], VIOLET)
     arrow(c, [(x + COL - 159, 764), (x + COL - 159, 745), (x + 445, 745), (x + 445, 723)], VIOLET)
-    rect(c, x + 25, 623, COL - 50, 83, LIGHT, r=9)
-    txt(c, 'group  .10     phase  .25     speaker  .15     relation  .15', x + COL / 2, 590, 19, INK, anchor='center', maxw=COL-62)
-    txt(c, 'score = normalized RRF + matches - redundancy', x + COL / 2, 559, 20, VIOLET, True, 'center', maxw=COL - 75)
-    arrow(c, [(x + COL / 2, 661), (x + COL / 2, 625)], VIOLET)
-    arrow(c, [(x + COL / 2, 540), (x + COL / 2, 505)], VIOLET)
-    node(c, x + 216, 505, 300, 47, 'Select 10 messages', fill=LAVENDER, color=VIOLET, size=23)
+    center = x + COL / 2
+    left, right = x + COL / 4, x + 3 * COL / 4
+    arrow(c, [(center, 661), (center, 645), (left, 645), (left, 632)], VIOLET)
+    arrow(c, [(center, 661), (center, 645), (right, 645), (right, 632)], VIOLET)
+    branch_width = COL / 2 - 16
+    node(c, left - branch_width / 2, 630, branch_width, 77,
+         'Matched fusion', 'RRF - redundancy', LIGHT, VIOLET, size=22)
+    node(c, right - branch_width / 2, 630, branch_width, 77,
+         'Full reranker', 'RRF + metadata - redundancy', LAVENDER, VIOLET, size=22)
+    line(c, left, 553, left, 536, VIOLET)
+    line(c, right, 553, right, 536, VIOLET)
+    line(c, left, 536, right, 536, VIOLET)
+    arrow(c, [(center, 536), (center, 519)], VIOLET)
+    node(c, center - 198, 517, 396, 60, 'Select 10 messages',
+         'Same 0.10 Jaccard penalty', LAVENDER, VIOLET, size=22)
     # Small, zero-based development chart: shared budget, actual saved counts.
-    txt(c, f"Development: correct out of {rerank['questions']}", x, 437, 21, INK, True)
-    start, width = x + 202, COL - 274
+    txt(c, f"Development QA, n = {rerank['questions']}", x, 437, 21, INK, True)
+    methods = rerank['methods']
+    ablations = (f"Ablations: -person {methods['no_person']['correct']} / "
+                 f"-group {methods['no_group']['correct']} / "
+                 f"-group & phase {methods['no_scope']['correct']}")
+    txt(c, ablations, x + COL, 437, 14, MUTED, anchor='right', maxw=COL - 313)
+    start, width = x + 222, COL - 294
     methodspec = [('BM25', 'bm25', MUTED), ('E5', 'dense', BLUE),
-                  ('Fusion', 'fusion', VIOLET), ('Full metadata', 'full', VIOLET)]
+                  ('Matched fusion', 'fusion', VIOLET), ('Full metadata', 'full', VIOLET)]
     for i, (name, method, color) in enumerate(methodspec):
         value = rerank['methods'][method]['correct']
-        y = 407 - i * 28
+        y = 407 - i * 26
         txt(c, name, x + 5, y - 6, 19, INK)
         line(c, start, y, start + width, y, LIGHT, 7)
         line(c, start, y, start + value / 50 * width, y, color, 7)
         c.setFillColor(color)
         c.circle(start + value / 50 * width, y, 6, fill=1, stroke=0)
         txt(c, str(value), x + COL - 11, y - 6, 21, color, True, 'right')
-    txt(c, '0', start, 303, 15, MUTED)
-    txt(c, '50', start + width, 303, 15, MUTED, anchor='right')
+    txt(c, '0', start, 311, 15, MUTED)
+    txt(c, '50', start + width, 311, 15, MUTED, anchor='right')
     pair = rerank['full_vs']['fusion']
     txt(c, f"No net gain vs. fusion: {pair['full_only']} gains, {pair['other_only']} losses.",
-        x, 274, 21, VIOLET, True, maxw=COL)
+        x, 281, 20, VIOLET, True, maxw=COL)
     speaker, distractor, added = speaker_case
-    rect(c, x, 260, COL, 97, LAVENDER, r=9)
-    txt(c, 'Speaker + phase recover one answer', x+12, 237, 20, VIOLET, True, maxw=COL-24)
-    txt(c, 'Q: What is my blocker in Review Engine Implementation?',
-        x+12, 215, 17, INK, maxw=COL-24)
-    before = speaker['other_answer'].strip('<>')
-    after = speaker['full_answer'].strip('<>')
-    txt(c, f"Fusion: {distractor['author']}, {distractor['msg_node']} | {before}",
-        x+12, 194, 17, INK, maxw=COL-24)
-    txt(c, f"Rank {added['rank']}: {added['author']}, {added['msg_node']} | {after}",
-        x+12, 173, 17, INK, True, maxw=COL-24)
+    rect(c, x, 267, COL, 104, LAVENDER, r=9)
+    txt(c, 'Speaker + phase: recover the right blocker', x+12, 244, 21, VIOLET, True, maxw=COL-24)
+    txt(c, 'Q: What is my blocker?  (User_9, Review Engine phase)',
+        x+12, 220, 19, INK, maxw=COL-24)
+    txt(c, 'Before: User_4 / Msg_17520: Security stamp',
+        x+12, 196, 19, INK, maxw=COL-24)
+    txt(c, '#7 User_9 / Msg_9070: Platform alignment on access patterns',
+        x+12, 173, 19, INK, True, maxw=COL-24)
 
 
 def paired_method(c, x, example):
-    heading(c, x, 1410, '2', 'Ground the date')
-    txt(c, 'Formal experiment: retrieval stays fixed', x, 1347, 23, TEAL, True)
+    heading(c, x, 1410, '2', 'Date grounding and results')
+    txt(c, 'RQ2: Do dates help with fixed evidence?', x, 1347, 23, TEAL, True)
     node(c, x + 205, 1319, 322, 58, 'E5 retrieves Top 10', fill=BLUE_BG, color=BLUE, size=24)
     # Stack of evidence rows stands for the same, ordered ten-message input.
     for i in range(10):
         yy = 1230 - i * 4
         line(c, x + 260 + i * 2, yy, x + 470 + i * 2, yy, LINE, 2)
-    txt(c, 'same IDs + same order', x + COL / 2, 1161, 20, BLUE, True, 'center')
+    txt(c, 'Same IDs + order: 299/299 pairs checked', x + COL / 2, 1161, 20, BLUE, True, 'center')
     arrow(c, [(x + COL / 2, 1261), (x + COL / 2, 1236)], BLUE)
     left, right, bw = x + 4, x + COL / 2 + 18, COL / 2 - 22
     arrow(c, [(x + COL / 2, 1144), (left + bw / 2, 1144), (left + bw / 2, 1113)], ORANGE)
@@ -334,7 +308,7 @@ def outcome(c, x, formal, trans):
         rect(c, px, bad[0], barw, bad[0]-bad[1], HexColor('#AEBFC4'), r=2)
     txt(c, '67 correct in both', x + COL/2, 609, 20, INK, True, 'center')
     txt(c, '171 incorrect in both', x + COL/2, 505, 21, MUTED, anchor='center')
-    txt(c, 'Ribbon widths encode question counts', x + COL/2, 438, 13, MUTED, anchor='center')
+    txt(c, 'Ribbon width shows the number of questions', x + COL/2, 438, 16, MUTED, anchor='center')
     rect(c, x + 18, 426, 21, 21, TEAL, r=3)
     txt(c, f"{trans['gain']} gains", x + 49, 408, 24, TEAL, True)
     rect(c, x + 375, 426, 21, 21, ORANGE, r=3)
@@ -355,7 +329,7 @@ def outcome(c, x, formal, trans):
         txt(c, f"{row['raw']}/{row['n']}", raw_x, y, 20, INK, anchor='right')
         txt(c, f"{row['annotation']}/{row['n']}", dates_x, y, 20, color, True, 'right')
         txt(c, f"{row['delta_pp']:+.1f} pp", change_x, y, 20, color, True, 'right')
-    txt(c, '0 extra model calls   |   +2.55% logical input tokens', x, 194, 19, TEAL, True, maxw=COL)
+    txt(c, '0 extra logical calls   |   +2.55% logical input tokens', x, 194, 19, TEAL, True, maxw=COL)
     txt(c, 'Model peak 2.82 GiB   |   +1.24 logical request minutes', x, 169, 16, MUTED, maxw=COL)
 
 
@@ -392,7 +366,7 @@ def case(c, x, top, row, label, before_note, after_note, before_answer, after_an
 
 
 def forest(c, x, formal, healthcare):
-    txt(c, 'Checks beyond the headline', x, 547, 25, INK, True)
+    txt(c, 'Robustness and interpretation limits', x, 523, 25, INK, True)
     start, width, low, high = x+245, COL-276, -5, 20
     px = lambda value: start+(value-low)/(high-low)*width
     line(c, px(0), 392, px(0), 498, MUTED, 1.5, [5,4])
@@ -411,37 +385,65 @@ def forest(c, x, formal, healthcare):
     health = healthcare['official_automated_judge']
     txt(c,f"Healthcare {health['raw']}/{health['n']} to {health['annotation']}/{health['n']}. Its CI includes zero.",
         x,318,19,ORANGE,True,maxw=COL)
-    txt(c,'Calendar-only check (both answers parse)',x,284,18,MUTED)
-    txt(c,'Formal 23/63 to 36/63',x,255,21,TEAL,True)
-    txt(c,'Health 9/31 to 16/31',x+COL,255,21,BLUE,True,'right')
-    txt(c,'Use E5 + dates; keep retrieval variants diagnostic.',x,210,22,TEAL,True,maxw=COL)
-    txt(c,'Codex AI reviewed 69 formal cases; 9 unresolved. No human accuracy claim.',x,185,15,MUTED,maxw=COL)
+    calendar = js('CALENDAR_VERIFICATION.json')['datasets']
+    txt(c,'Calendar matches: raw to annotated',x,286,20,INK,True,maxw=COL)
+    txt(c,'ALL ELIGIBLE',x+242,263,14,MUTED,True)
+    txt(c,'BOTH ANSWERS PARSE',x+COL,263,14,MUTED,True,'right')
+    for y, name, key, color in [(236,'Formal','formal',TEAL),(208,'Healthcare','healthcare',BLUE)]:
+        primary = calendar[key]['primary']
+        joint = calendar[key]['both_answers_parse']
+        txt(c,name,x,y,19,INK)
+        txt(c,f"{primary['raw']} to {primary['annotation']} / {primary['n']}",
+            x+242,y,21,color,True)
+        txt(c,f"{joint['raw']} to {joint['annotation']} / {joint['n']}",
+            x+COL,y,21,color,True,'right')
+    txt(c,'Unparseable = no explicit match. Same-model judge; no human accuracy claim.',
+        x,181,15,MUTED,maxw=COL)
 
 
 def evidence(c, x, paired, formal, healthcare, dev):
-    heading(c,x,1410,'3','Explain the failure')
-    txt(c,'Backfill: ten slots, one swap, answer summaries',x,1347,21,MUTED,maxw=COL)
-    top=1322
-    top=case(c,x,top,paired['Finance/multi_hop/multi_hop_1'],
-        'Evidence recovered','risk','deadline','2025-07-27','2025-07-18',
-        'Direct Reporting deadline recovered at slot 8.',True,True)
-    top=case(c,x,top,paired['Technology/multi_hop/multi_hop_13'],
-        'Evidence displaced','order','conflict','duplicate, then replay','order omitted',
-        'The only explicit ordering instruction leaves slot 7.',False)
-    top=case(c,x,top,paired['Finance/multi_hop/multi_hop_17'],
-        'Evidence present, still wrong','AML','schema','pilot flow','pilot flow',
-        'Schema added at #10; the answer still says pilot flow.',False,True)
-    assert top>560,top
-    ci=dev['paired_bootstrap_95_pp']
-    txt(c,f"Backfill primary: {dev['A_correct']}/{dev['n']} to {dev['C_correct']}/{dev['n']}; 95% CI [{ci[0]:+.2f}, {ci[1]:+.2f}] pp",
-        x,584,18,MUTED,maxw=COL)
+    heading(c, x, 1410, '3', 'Controls, cost and limits')
+    txt(c, 'Four frozen conditions on the same 299 questions', x, 1347, 22, INK, True, maxw=COL)
+    rect(c,x,1320,COL,230,LIGHT,r=9)
+    txt(c,'CONDITION',x+18,1289,18,MUTED,True)
+    txt(c,'CORRECT',x+COL-168,1289,18,MUTED,True,'right')
+    txt(c,'ACCURACY',x+COL-18,1289,18,MUTED,True,'right')
+    line(c,x+18,1276,x+COL-18,1276)
+    rows=[('E5 raw',84,'28.09%',False),('E5 + dates',111,'37.12%',True),
+          ('Reply/date raw',81,'27.09%',False),('Reply/date + dates',107,'35.79%',False)]
+    for i,(name,n,acc,bold) in enumerate(rows):
+        y=1244-i*43
+        txt(c,name,x+18,y,23,TEAL if bold else INK,bold)
+        txt(c,str(n)+'/299',x+COL-168,y,23,TEAL if bold else INK,bold,'right')
+        txt(c,acc,x+COL-18,y,23,TEAL if bold else INK,bold,'right')
+    txt(c,'Reply/date is distinct from the RQ1 metadata reranker.',x,1062,18,MUTED,maxw=COL)
+    txt(c,'Small request overhead, no index rebuild',x,1018,25,INK,True,maxw=COL)
+    rect(c,x,995,COL,131,BLUE_BG,r=9)
+    txt(c,'RAW',x+COL-235,968,17,MUTED,True,'right')
+    txt(c,'WITH DATES',x+COL-17,968,17,MUTED,True,'right')
+    txt(c,'Logical request time',x+17,930,21,INK)
+    txt(c,'68.19 min',x+COL-235,930,22,INK,False,'right')
+    txt(c,'69.43 min',x+COL-17,930,22,TEAL,True,'right')
+    txt(c,'Peak model allocation',x+17,891,21,INK)
+    txt(c,'2.817 GiB',x+COL-235,891,22,INK,False,'right')
+    txt(c,'2.817 GiB',x+COL-17,891,22,TEAL,True,'right')
+    txt(c,'Apple M5, 16 GiB; 4-bit Qwen3-4B. Reuse charged logically.',x,840,17,MUTED,maxw=COL)
+    txt(c,'Development case: one-swap backfill',x,797,23,INK,True,maxw=COL)
+    case(c,x,774,paired['Technology/multi_hop/multi_hop_13'],
+        'A single swap loses the ordering rule','order','conflict',
+        'duplicate, then replay','order omitted',
+        'Msg_1926 leaves slot 7; the answer loses a necessary step.',False)
+    # Give the case and robustness checks separate vertical space.
+    c.saveState(); c.translate(0,-16)
     forest(c,x,formal,healthcare)
+    c.restoreState()
+
 
 
 def footer(c):
     line(c,EDGE,157,W-EDGE,157,LINE,2)
     txt(c,'SELECTED REFERENCES  |  numbering follows the report; clickable primary sources',EDGE,134,14,MUTED,True)
-    papers={r['id']:r for r in js('docs/literature_sources.json')['references']}
+    papers={r['id']:r for r in js('POSTER_DATA.json')['literature']['references']}
     fw=(W-2*EDGE-152-GAP)/2
     for i,identifier in enumerate([1,4,5,6,7,8,9,10]):
         r=papers[identifier]
@@ -464,16 +466,15 @@ def render(path):
     rect(c,0,H,W,H,BG,r=0)
     rect(c,0,H,W,230,NAVY,r=0)
     txt(c,'AIAA 4051 NLP  /  PROJECT 12',EDGE,H-37,20,HexColor('#B8D2DB'),True)
-    txt(c,'PAIRED EXPERIMENT  /  LOCAL 4-BIT MODEL',W-EDGE,H-37,18,HexColor('#B8D2DB'),anchor='right')
+    txt(c,'CONTROLLED EMPIRICAL STUDY  /  2 DECEMBER 2026',W-EDGE,H-37,18,HexColor('#B8D2DB'),anchor='right')
     title='Evidence Selection and Date Grounding in Multi-Party Conversation Memory'
     title_size=min(53,(W-2*EDGE)/pdfmetrics.stringWidth(title,BOLD,1))
     txt(c,title,EDGE,H-99,title_size,white,True,maxw=W-2*EDGE+.1)
     score = formal['official_automated_judge']
-    takeaway = (f"Same 10 messages. Adding dates raised the automated score from "
-                f"{score['raw']}/{score['n']} to {score['annotation']}/{score['n']}.")
+    takeaway = (f"Same retrieved messages. Date grounding adds +9.03 percentage points in automated correctness.")
     txt(c,takeaway,EDGE,H-143,30,HexColor('#A8E4D6'),True,maxw=W-2*EDGE)
     txt(c,'Peidong Wang (50025488)   /   Shing Yuet ZHANG (50030108)   /   Qibo Cai (50026717)',EDGE,H-180,23,white)
-    txt(c,'GroupMemBench  |  60,000 messages  |  128 development + 299 held-out questions  |  Separate Healthcare validation',EDGE,H-212,21,HexColor('#B8D2DB'),maxw=W-2*EDGE)
+    txt(c,'GroupMemBench [1]  |  60,000 messages  |  128 development + 299 held-out questions  |  Healthcare transfer: 130',EDGE,H-212,21,HexColor('#B8D2DB'),maxw=W-2*EDGE)
     problem(c,X[0]);retrieval(c,X[0],rerank,speaker_case)
     paired_method(c,X[1],example);outcome(c,X[1],formal,trans)
     evidence(c,X[2],paired,formal,healthcare,dev)

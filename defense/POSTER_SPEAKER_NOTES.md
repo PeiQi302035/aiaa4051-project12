@@ -1,43 +1,77 @@
-# Project 12 Poster Walkthrough
+# Project 12 poster walkthrough
 
-Allow about three minutes for all three speakers. Use the numbered columns from left to right. The poster pairs each result with the comparison that produced it.
+Target: 7.5 minutes including pointing and handovers; reserve 2.5 minutes for questions within the ten-minute session. Rehearse aloud and adjust to actual pace.
 
-## 1 · Peidong Wang · Retrieve the right evidence
+| Time | Speaker | Point to |
+| --- | --- | --- |
+| 0:00–2:30 | Peidong Wang | Task, Tuesday timeline, purple retrieval comparison, speaker case |
+| 2:30–5:00 | Shing Yuet ZHANG | Fixed Top 10, paired outcomes, subgroup trade-off, resource box |
+| 5:00–7:30 | Qibo Cai | Lost-evidence case, confidence intervals, calendar subsets, conclusion |
 
-**Point to the Tuesday example, then the purple pipeline and the speaker case.**
+## 1. Peidong Wang — selection versus interpretation
 
-> A model reading a group chat needs to find whose message answers the question and interpret what that message means. We first tested evidence selection. The matched fusion and metadata reranker share the same 100 candidates and select ten messages. The reranker adds speaker, group, phase and responsibility cues.
+> Our task is to answer questions from a multi-party conversation history, or abstain when the history does not support an answer. A memory system must identify the right participant, event and conversational phase, then interpret the evidence it retrieves.
 >
-> In one case, “I” refers to User 9. Fusion returned “Security stamp,” which appears in User 4’s message. The reranker brought in User 9’s message at rank seven and answered “Platform alignment on access patterns.” It helped on this question. Over 128 development questions, the two methods each scored 41. Four answers improved and four regressed.
+> Consider the first example. A message posted on Sunday, July twenty-seventh, says “by Tuesday EOD.” The posting date is July twenty-seventh, but the deadline is July twenty-ninth. Retrieving the message and understanding its date are different problems. This motivates our two questions: can metadata improve selection, and can date grounding help when selection is fixed?
 >
-> Shing Yuet will show what happened when we kept retrieval fixed and clarified the date.
-
-Point to `Msg_17520` and `Msg_9070`. The corrected answer comes from the requested phase and speaker. The comparison applies the metadata features together. [Saved speaker case and reranking traces](../results/soft_rerank_20261118/analysis/review_cases.json) · [Paired reranking counts](../results/soft_rerank_20261118/analysis/summary.json)
-
-## 2 · Shing Yuet ZHANG · Ground the date
-
-**Trace the shared Top 10 into both answer paths. Point to the two question-type rows after the main score.**
-
-> Both arms use the same ten E5 messages in the same order, and the same answer model and judge. The rule uses each message’s posting date to make a relative date explicit. For “by Tuesday” in a Sunday, July 27 post, it writes July 29 next to the phrase. The raw answer used the posting date. With the annotation, the answer gave the deadline.
+> For selection, BM25 and E5 supply a shared pool of one hundred candidates. Both methods select ten messages and use the same redundancy penalty. The full reranker adds group, phase, speaker and responsibility features. This matched control examines the additional metadata heuristic, rather than merely combining two retrievers.
 >
-> On 299 held-out questions, automatic correctness rose from 84 to 111. There were 44 gains and 17 losses, for a net gain of 9.03 percentage points. Temporal questions went from 12 to 24 correct out of 57. Abstention went from 22 to 19 correct out of 40. The rule clarifies dates. It leaves the answerability decision to the model.
+> The speaker case shows a local success. “My blocker” refers to User Nine in the Review Engine phase. Fusion uses User Four's “Security stamp.” Reranking brings in User Nine's message at rank seven and returns “Platform alignment on access patterns.” Speaker and phase features act together, so we do not attribute the improvement to either alone.
 >
-> Qibo will show where the remaining failures come from.
+> Across all one hundred and twenty-eight development questions, matched fusion and the full reranker each score forty-one. Four answers improve and four regress. Metadata changes evidence sets without establishing a net improvement. Shing Yuet will now show the intervention that keeps retrieved evidence fixed.
 
-The overall paired 95% interval is [4.01, 14.05] percentage points. Use 2.55% extra logical input tokens and zero extra model calls to discuss cost. [Date rule](../scripts/prepare_date_annotation_qa.py) · [Saved paired and question-type scores](../results/date_verification_20261121/summary.json)
+Pointing pause: trace both purple branches before giving the null result. Do not describe the metadata comparison as held-out evaluation.
 
-## 3 · Qibo Cai · Explain the failure
+Evidence: [reranking summary](../results/soft_rerank_20261118/analysis/summary.json), [speaker cases](../results/soft_rerank_20261118/analysis/review_cases.json).
 
-**Point to one lost-evidence case and one evidence-use case. Finish on the conclusion.**
+## 2. Shing Yuet ZHANG — paired result and cost
 
-> When a single swap removed the only explicit order for duplicate handling, the model omitted that order. In another question, the swap found the feedback schema, yet the model still answered with the pilot-flow suggestion. The first failure comes from evidence selection. The second comes from how the model uses its evidence.
+> Both arms of our second experiment receive the same ten E5 message IDs in the same order. We checked this invariant on all two hundred and ninety-nine held-out pairs. The annotator makes selected relative dates explicit beside the original wording.
 >
-> Backfill gained one answer on the primary 88-question development set, with an interval that includes zero. Healthcare also has an interval that includes zero. We keep E5 with date annotation as the final method for the evaluated setting. The retrieval experiments tell us where evidence can be recovered or lost.
+> For “by Tuesday,” the weekday difference modulo seven gives the unique offset from zero to six. It selects the first matching day on or after the post, including the same day. This reasoning is valid only if the posting date is the intended anchor and the deadline falls in that window. It does not prove that the model chose the right event.
+>
+> Both arms use the same prompts, budgets, answer model and judge. Automated correctness rises from eighty-four to one hundred and eleven out of two hundred and ninety-nine. The ribbons separate sixty-seven answers correct in both arms, forty-four gains, seventeen losses, and one hundred and seventy-one wrong in both.
+>
+> The net difference is nine point zero three percentage points. The paired question-bootstrap interval is four point zero one to fourteen point zero five. It describes uncertainty conditional on the saved outputs, rather than repeated generation.
+>
+> The benefit is uneven. Temporal answers rise from twelve to twenty-four out of fifty-seven; correct abstentions fall from twenty-two to nineteen out of forty. Explicit dates can clarify a deadline without establishing answerability.
+>
+> The intervention adds two point five five percent logical input tokens and no extra logical model calls. Recorded logical request time rises by one point two four minutes, with the same measured peak model allocation. Logical time charges reused requests; incremental runtime depends on caching. Qibo will explain what remains unresolved.
 
-[Backfill cases](../results/dev128_conditional_backfill_20261120_153145/paired_per_question.jsonl) · [Healthcare date check](../results/healthcare_date_validation_20261121/date_verification/REPORT.md)
+Pointing pause: show gains and losses together, then the orange abstention row. Distinguish percentage points from percent improvement.
 
-## Q&A only
+Evidence: [formal comparison and resources](../results/final_eval299_20261119_210500/comparison.json), [paired verification](../submission/VERIFIED_EVIDENCE.json).
 
-- **Why did the replay scores change?** Open chapter 06 in the [offline demo](demo/index.html) only if asked. Across the two dev128 runs, E5 with dates stayed at 48/128, expanded retrieval went from 49/128 to 47/128, and version cues went from 49/128 to 50/128. All 384 paired answer requests matched. Thirty-one answers differed and three grade labels changed. All 354 identical judge requests kept their verdicts. The A baseline was reused, and the source of the generation differences remains open. The paired interval for the replay’s version-cue improvement over expanded retrieval includes zero. [Replay reconciliation](../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md)
-- **Why do abstention scores fall?** Explicit dates do not supply missing events or conditions. Abstention losses are an observed subgroup result. The experiment does not establish that annotation alone caused the model to be overconfident.
-- **How did you deal with judge errors?** Codex reviewed 69 cases against evidence, including all 61 automatic flips. The formal numbers remain the saved automatic results. [Review conclusions](../reports/defense_20261120/reliability/CONCLUSION.md)
+## 3. Qibo Cai — failures, scope and conclusion
+
+> The development case shows why a relevant new message can still hurt. Backfill removes message nineteen twenty-six from slot seven. It contains the required order: handle duplicates, then replay. After the swap, the answer omits that ordering requirement. Selection must preserve the set of evidence needed for the complete answer.
+>
+> Other reviewed cases retain or add relevant evidence without correcting the answer. We distinguish evidence selection from evidence use. The cases illustrate mechanisms; they do not estimate their population frequencies.
+>
+> The confidence intervals limit our conclusion. In the separate Healthcare domain, the automated score rises from forty to fifty out of one hundred and thirty, but its interval includes zero. We do not claim established general transfer.
+>
+> Because the same model generates and judges, we also compare explicit dates with single-date references. The table has two denominators. All eligible formal questions give twenty-three to forty-five matches out of ninety-four; unparseable answers count as no explicit match. Among sixty-three questions where both answers parse, matches rise from twenty-three to thirty-six. Those thirteen net gains include changed date values, while the full endpoint also rewards increased parseability.
+>
+> Strict Healthcare counts are nine to twenty-two out of fifty-one. The report also documents a fifty-two-question sensitivity set that relaxes one compound-question exclusion. The verifier traces saved answers to their source and reproduces both definitions.
+>
+> Our conclusion is that date annotation helps interpretation in this evaluated pipeline at small measured overhead. It does not recover missing evidence or guarantee the right event. Next steps are untouched evaluation of the full metadata reranker and blinded human adjudication. Thank you; we welcome questions.
+
+Pointing pause: indicate the two calendar columns explicitly. Finish with the interpretation/evidence distinction.
+
+Evidence: [backfill cases](../results/dev128_conditional_backfill_20261120_153145/paired_per_question.jsonl), [calendar snapshot](../submission/CALENDAR_VERIFICATION.json).
+
+## Short answers for Q&A
+
+- **Why 94 and 63 formal calendar questions?** Ninety-four pass the archived reference/question eligibility rule; sixty-three of those have two parseable saved answers. The latter is an answer-dependent diagnostic, not the full endpoint. Neither is general QA accuracy.
+- **Why Healthcare 51 versus 52?** Fifty-one is the original strict set. The reference-only sensitivity set adds multi_hop_39, excluded by the original compound/time-specific filter. Results are 9 to 22/51 versus 9 to 23/52. No answer or grade changed.
+- **Semantic improvement or formatting?** Both-parse gains support some corrected date values; the full endpoint also rewards explicitness. Neither establishes full semantics. The AI audit is partially blinded, not independent human validation.
+- **What does the formula guarantee?** A unique first matching weekday within zero to six days. The post must be the intended anchor. Quoted instructions, event confusion, later-week deadlines and time zones can violate the assumptions.
+- **Why did retrieval not improve?** Four gains and four losses. Features may rarely match, support may be absent, or a replacement may remove another required fact. These are diagnostics, not isolated causal frequencies.
+- **Does the CI measure model stability?** No. It resamples saved question outcomes, not repeated generations. Questions sharing conversations may also be dependent.
+- **Why unchanged memory?** The recorded E5 peak allocation is the same at the reported precision. This is a local observation, not a general zero-memory-cost guarantee.
+- **Can an examiner check the numbers offline?** From submission/, run python verify_evidence.py .. and python check_calendar.py .. --check. They need NumPy, but no model server or upstream download. The ZIP includes the records; the QR leads to a private repository.
+- **Why did replay scores change?** All 384 answer requests matched; A was reused, B/V produced 31 different answers and three changed grades. Scores were 48/49/49 originally and 48/47/50 on replay. The generation-variation source remains undetermined. Open [reconciliation](../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md) only if asked.
+
+## Rehearsal check
+
+Each member should explain their panel and trace one result to its source. Rehearse transitions, denominators, logical versus incremental cost, and AI review versus human adjudication. Use the poster for the main talk; the offline demo is backup material.

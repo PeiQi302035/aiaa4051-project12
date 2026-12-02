@@ -1,1 +1,3 @@
+# Preserve the byte-level evidence hashes on Windows and Unix.
+* text=auto eol=lf
 *.pdf binary

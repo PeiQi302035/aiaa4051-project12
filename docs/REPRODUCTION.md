@@ -77,20 +77,16 @@ Search each question ID in the paired predictions, then search for the message I
 
 Use a fresh run directory for new inference. The figures in the report and demo come from the archived outputs.
 
-The [final report PDF](../submission/COURSE_REPORT_FINAL.pdf) is the double-spaced edition of the group-selected merged report. Build it with pdfLaTeX from the repository root:
+The [final report PDF](../submission/COURSE_REPORT_FINAL.pdf) uses the NeurIPS 2015 style and is eight pages. From the repository root:
 
 ```bash
-report_build=$(mktemp -d)
-for pass in 1 2; do
-  pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$report_build" \
-    submission/COURSE_REPORT_FINAL.tex || exit 1
-done
+cd submission
+python verify_evidence.py ..
+python check_calendar.py .. --check
+tectonic COURSE_REPORT_FINAL.tex
+python render_poster.py
 ```
 
-The build writes the PDF to `$report_build`. Use ReportLab to rebuild the poster:
-
-```bash
-python submission/render_poster.py
-```
+These two verification commands need Python and NumPy, but no model server or upstream checkout. The first also checks the calendar snapshot. See the [submission README](../submission/README.md) for all four calendar denominators, the 51/52-question Healthcare sensitivity analysis, and the limits of saved-output verification. The original full-pipeline commands above still require the original upstream data, environment and model server. For pdfLaTeX, run twice from `submission/` so the local style file is found.
 
 Use the [defense instructions](../defense/README.md) to rebuild and check the offline presentation. The report links point to the evidence archived at commit `2296714`. The [historical Markdown](../reports/submission_20261120/COURSE_REPORT_FINAL.md) is a checksummed input for the date verifier. [Literature source ledger](literature_sources.json)
