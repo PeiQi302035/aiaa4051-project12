@@ -1,85 +1,79 @@
 # AIAA4051 Project 12 · Three-speaker defense script
 
-**Target time · 4 minutes 30 seconds, including handoffs.** Replace the two name placeholders before rehearsal. Text in italics is an operation cue. Read the block quotes aloud.
+**Target time: 4 minutes 30 seconds, including handoffs.** Open the [offline HTML](demo/index.html) and press **P** for presentation mode. Use the [poster](../submission/POSTER_FINAL.pdf) to show the speaker case and the paired subgroup rows. The [backup PDF](demo/DEFENSE_BACKUP.pdf) follows the same chapter numbers. Use chapter 06 or backup page 8 only in Q&A.
 
-| Speaker | Time | Offline HTML chapters | Backup PDF |
+| Speaker | Time | What to show | Backup |
 | --- | --- | --- | --- |
-| 1 | 0:00–1:10 · 70 sec | 01 Problem, 02 Method | Pages 1–2 |
-| 2 | 1:10–2:30 · 80 sec | 03 Results, 04 Checks | Pages 3–4 |
-| 3 | 2:30–4:30 · 120 sec | 05 Cases, 06 Dev Replay, 07 Conclusion | Pages 5–9 |
+| Peidong Wang | 0:00–1:20 · 80 sec | 01 Problem and the poster’s speaker case | Page 1 and poster |
+| Shing Yuet ZHANG | 1:20–3:00 · 100 sec | 02 Method and 03 Results | Pages 2–3 and poster |
+| Qibo Cai | 3:00–4:30 · 90 sec | 04 Checks, 05 Cases and 07 Conclusion | Pages 4–7, then page 9 |
 
-Open [the offline HTML](demo/index.html) and press **P** to enter presentation mode. The outgoing speaker advances to the next chapter after their handoff line. The labels below also work with the [nine-page backup PDF](demo/DEFENSE_BACKUP.pdf).
+## Peidong Wang · Retrieve the right evidence
 
-## Speaker 1 · Problem and method
+### 0:00–1:20 · Problem and speaker case
 
-### 0:00–0:23 · Chapter 01 · PDF page 1
+*Show 01 Problem. Point to the first column of the poster for the matched comparison and the speaker case, from Msg_17520 to Msg_9070.*
 
-*Point to “by Tuesday.”*
-
-> In a long group chat, finding a message is only half the job. The answer can depend on who spoke, which group they meant, and whether a date marks a request or a deadline. Our project tests how retrieval and date annotation help a model answer these questions.
-
-### 0:23–1:10 · Chapter 02 · PDF page 2
-
-*Show Original, switch to Date annotation, then expand the two recorded answers.*
-
-> We use E5 to retrieve ten messages. For the main comparison, both conditions receive the same ten messages in the same order. They use the same answering model and judge. The date rule uses each message’s own timestamp to resolve expressions such as “today,” “tomorrow,” and “by Tuesday.”
+> In a long group chat, the same topic can come up in several messages. A message may sound relevant while belonging to a different speaker or phase. We tested whether metadata could select better evidence, then asked whether date annotation could improve answers with the evidence held fixed.
 >
-> This Procurement message was posted on July twenty-seventh. Tuesday is July twenty-ninth. With the raw message, the model returned the posting date. With the annotation, it returned the deadline.
+> Take the question “What is the gating item I need resolved?” Here, “I” refers to User 9 in the Review Engine Implementation phase. Content fusion included User 4’s message and answered “Security stamp.” The full reranker brought in User 9’s message at rank seven and returned “Platform alignment on access patterns.”
 >
-> **Handoff.** [Speaker 2 name], how often did this help across the held-out questions?
-
-*Advance to 03 Results.*
-
-## Speaker 2 · Formal results and checks
-
-### 1:10–1:55 · Chapter 03 · PDF page 3
-
-*Keep Overall selected. Point to the two scores and the interval.*
-
-> On the same 299 held-out questions, E5 with raw messages scored 84. Adding dates raised that to 111, a gain of 9.03 percentage points. The paired 95 percent interval runs from 4.01 to 14.05 points.
+> That is one useful recovery. Across 128 development questions, matched fusion and metadata reranking each scored 41. The reranker had four gains and four losses. The candidate pool and context budget were the same.
 >
-> Forty-four answers moved from incorrect to correct, and seventeen went the other way. These are automatic grades. Our separate AI evidence review covered all 61 disagreements and eight sampled agreements. Nine reviewed questions still had an unresolved answer.
+> **Handoff.** Shing Yuet, what can we improve when the retrieved messages are already fixed?
 
-### 1:55–2:30 · Chapter 04 · PDF page 4
+*Advance to 02 Method.* [Saved speaker case](../results/soft_rerank_20261118/analysis/review_cases.json) · [Matched counts](../results/soft_rerank_20261118/analysis/summary.json)
 
-*Point to the calendar check, then to Healthcare.*
+## Shing Yuet ZHANG · Ground the date and show the result
 
-> We also checked the calendar value directly. On the 63 questions where both answers parsed as single dates, exact matches rose from 23 to 36. In Healthcare, the same automated judge scored 40 and 50 out of 130. That interval includes zero, and the abstention score fell.
+### 1:20–2:03 · Method
+
+*Switch from Original to Date annotation and expand the two recorded answers.*
+
+> Both formal conditions use the same ten E5 messages in the same order. The answer model and automated judge are also the same. The change is a deterministic date annotation inside each retrieved message.
 >
-> **Handoff.** [Speaker 3 name], what did we learn from changing which messages the model sees?
+> This Procurement message was posted on Sunday, July 27, and says “by Tuesday.” The rule ties “Tuesday” to that specific post and makes July 29 explicit in the text. With the raw message, the model returned the posting date. With the annotation, it returned the deadline.
 
-*Advance to 05 Cases.*
+### 2:03–3:00 · Results
 
-## Speaker 3 · Retrieval cases, development replay and conclusion
+*Show Overall first. Point to the poster’s Temporal and Abstention rows, or select **Question type** in HTML and open **Temporal reasoning**, then **Abstention**.*
 
-### 2:30–3:02 · Chapter 05 · PDF pages 5–7
-
-*Briefly show Evidence recovered, then select Evidence displaced and Evidence overlooked. Keep the full messages collapsed unless asked.*
-
-> A single-message swap sometimes recovered the missing deadline. In the duplicate-handling case, it removed the only message that said what should happen first. In the feedback case, the right schema entered the context, yet the model still answered with the pilot-flow suggestion.
+> On 299 held-out questions, the automatic score rose from 84 to 111, a gain of 9.03 percentage points. The paired 95 percent interval runs from 4.01 to 14.05 points. Forty-four answers improved and seventeen regressed.
 >
-> Those cases distinguish losing evidence during retrieval from overlooking evidence during answering. We also tested a broader retrieval variant that favors messages with version cues.
-
-### 3:02–4:15 · Chapter 06 Dev Replay · PDF page 8
-
-*Point across the two score columns, then to the explanation and the decision at the bottom.*
-
-> Both runs used the same 128 development questions. The E5 baseline with dates stayed at 48. Expanded retrieval went from 49 to 47, and adding version cues to that same pool went from 49 to 50.
+> Temporal questions went from 12 to 24 correct out of 57. Abstention went from 22 to 19 correct out of 40. These are descriptive subgroup results. Making a date explicit helps with the calendar calculation while the model still has to decide whether the evidence answers the question.
 >
-> We checked the actual inputs. The message order matched for each question and condition, and so did all 384 pairs of answer requests. The model gave 31 different answers. Three of those changes flipped a grade, and all 354 identical judge requests gave the same verdict. The differences arose during answer generation. Their underlying cause remains open.
->
-> Version cues tied the expanded-pool control in the original run. In the replay, the 95 percent interval for adding those cues still included zero. Our formal date comparison kept retrieval fixed and improved from 84 to 111 out of 299. That is the result behind our choice of E5 with date annotation.
+> **Handoff.** Qibo, where did we still see failures?
 
-*Advance to 07 Conclusion.*
+*Advance to 04 Checks.* [Date annotation and subgroup scores](../results/date_verification_20261121/REPORT.md) · [Full saved scores](../results/date_verification_20261121/summary.json)
 
-### 4:15–4:30 · Chapter 07 · PDF page 9
+## Qibo Cai · Diagnose the failures and conclude
 
-> Our final method is E5 with deterministic date annotation. The retrieval variants help explain where evidence gets lost or misused, and they remain development diagnostics. Thank you.
+### 3:00–3:31 · Checks
 
-## If asked about a concrete grading change
+*Show the shared calendar-only subset and the separate Healthcare check.*
 
-*Return to 06 Dev Replay and open the v1 UI case. The backup PDF shows the aggregate comparison on page 8.*
+> On the 63 questions where both answers could be parsed as single dates, exact date matches rose from 23 to 36. That is a check of calendar values on that subset. In Healthcare, the same automated judge scored 40 and then 50 out of 130. The paired interval crosses zero. Our AI evidence review is reported separately from the 299 automatic grades.
 
-> Both version-scored answers placed the two named states in the interface. The source says those states belong in logs and the interface should show one generic badge. The automated judge accepted the replay answer. Our AI evidence review flagged the same flaw in both.
+### 3:31–4:09 · Cases
 
-[Development reconciliation and original records](../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md) · [Formal date analysis](../results/date_verification_20261121/REPORT.md) · [Presentation running order](DEFENSE_ROUTE.md)
+*Move to 05 Cases. Show Evidence displaced and Evidence overlooked.*
+
+> The single-swap experiment shows two different failure points. On one question the swap removed the only message that specified which operation came first. The answer lost that ordering. On another question the correct feedback schema entered the context, but the answer still chose the pilot flow. That is a failure to use available evidence. The primary 88-question comparison gained one answer, and its interval includes zero.
+
+### 4:09–4:30 · Conclusion
+
+*Press **End** with focus outside any message panel, or select 07 Conclusion directly. In the backup PDF, jump to page 9.*
+
+> The metadata reranker recovered useful messages on individual questions and had no net gain over matched fusion on dev128. We selected E5 with deterministic date annotation for the evaluated setting. The rule makes relevant dates explicit. Selecting the right event and abstaining when evidence is missing remain separate tasks. Thank you.
+
+## Q&A only · Dev Replay
+
+*Open 06 Dev Replay or backup page 8 only if asked about the two development runs.*
+
+> E5 with dates stayed at 48 out of 128. Expanded retrieval went from 49 to 47, and version cues went from 49 to 50. All 384 paired answer requests matched. The A baseline was reused. Thirty-one answers differed and three grade labels changed. All 354 identical judge requests retained their verdicts. The differences were observed in generated answers, and their underlying cause remains open. The replay interval for version cues versus expanded retrieval includes zero.
+
+*If asked for a specific disagreement, open the v1 UI case.*
+
+> Both version-scored answers put the two named states into the interface. The source puts them in logs and asks the interface to show one generic badge. The automated judge accepted the replay answer. Our AI evidence review flagged the same flaw in both answers.
+
+[Replay reconciliation](../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md) · [Running order](DEFENSE_ROUTE.md)

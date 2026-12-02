@@ -62,7 +62,18 @@ def records(path):
 def data():
     formal = js('results/date_verification_20261121/summary.json')
     healthcare = js('results/healthcare_date_validation_20261121/date_verification/summary.json')
-    replay = js('results/event_memory_closeout_20261125/reconciliation_20261126/comparison.json')
+    rerank_base = 'results/soft_rerank_20261118/analysis/'
+    rerank = js(rerank_base + 'summary.json')
+    speaker_uid = 'Technology/user_implicit/user_implicit_26'
+    speaker = next(row for row in js(rerank_base + 'review_cases.json')['cases']
+                   if row['uid'] == speaker_uid and row['comparison'] == 'full_vs_fusion')
+    added = next(m for m in speaker['full_context'] if m['msg_node'] == 'Msg_9070')
+    distractor = next(m for m in speaker['other_context'] if m['msg_node'] == 'Msg_17520')
+    assert added['author'] in speaker['targets']['authors']
+    assert speaker['full_correct'] and not speaker['other_correct']
+    assert all(m['msg_node'] != added['msg_node'] for m in speaker['other_context'])
+    assert speaker['full_answer'].strip('<>') in added['formatted_passage']
+    assert speaker['other_answer'].strip('<>') in distractor['formatted_passage']
     dev = js('reports/submission_20261120/verified_counts.json')['dev_main_full_exposed'][0]
     paired = records('results/dev128_conditional_backfill_20261120_153145/paired_per_question.jsonl')
     base = 'results/final_eval299_20261119_210500/'
@@ -84,6 +95,11 @@ def data():
         'kept_wrong': sum(not qa[u]['correct'] and not qb[u]['correct'] for u in qa),
     }
     assert transitions == {'kept_correct': 67, 'gain': 44, 'loss': 17, 'kept_wrong': 171}
+    for question_type in ('temporal', 'abstention'):
+        subgroup = [u for u in qa if qa[u]['question_type'] == question_type]
+        scores = formal['automated_by_type'][question_type]
+        assert (len(subgroup), sum(qa[u]['correct'] for u in subgroup), sum(qb[u]['correct'] for u in subgroup)) == (
+            scores['n'], scores['raw'], scores['annotation'])
     for uid in ['Finance/multi_hop/multi_hop_1', 'Technology/multi_hop/multi_hop_13', 'Finance/multi_hop/multi_hop_17']:
         row = paired[uid]
         assert len(row['contexts']['A']) == len(row['contexts']['C']) == 10
@@ -91,7 +107,7 @@ def data():
         assert diff == [row['slot']]
         assert row['contexts']['A'][row['slot'] - 1] == row['removed_id']
         assert row['contexts']['C'][row['slot'] - 1] == row['inserted_id']
-    return formal, healthcare, replay, dev, paired, example, transitions
+    return formal, healthcare, rerank, (speaker, distractor, added), dev, paired, example, transitions
 
 
 def rect(c, x, top, w, h, fill=white, stroke=None, r=10):
@@ -199,7 +215,7 @@ def problem(c, x):
     txt(c, 'Weekday offset = (target weekday - post weekday) mod 7', x, 981, 20, MUTED, maxw=COL)
 
 
-def retrieval(c, x, replay):
+def retrieval(c, x, rerank, speaker_case):
     txt(c, 'Development alternative: metadata selection', x, 929, 24, VIOLET, True, maxw=COL)
     node(c, x + 221, 906, 290, 53, 'Question + history', fill=LAVENDER, size=23)
     node(c, x + 24, 819, 270, 55, 'BM25 [4]', 'lexical match', LIGHT)
@@ -216,29 +232,35 @@ def retrieval(c, x, replay):
     arrow(c, [(x + COL / 2, 540), (x + COL / 2, 505)], VIOLET)
     node(c, x + 216, 505, 300, 47, 'Select 10 messages', fill=LAVENDER, color=VIOLET, size=23)
     # Small, zero-based development chart: shared budget, actual saved counts.
-    txt(c, 'Development: correct out of 128', x, 425, 21, INK, True)
+    txt(c, f"Development: correct out of {rerank['questions']}", x, 437, 21, INK, True)
     start, width = x + 202, COL - 274
-    for i, (name, value, color) in enumerate([('BM25', 41, MUTED), ('E5', 44, BLUE), ('Fusion', 41, VIOLET), ('Full metadata', 41, VIOLET)]):
-        y = 392 - i * 29
+    methodspec = [('BM25', 'bm25', MUTED), ('E5', 'dense', BLUE),
+                  ('Fusion', 'fusion', VIOLET), ('Full metadata', 'full', VIOLET)]
+    for i, (name, method, color) in enumerate(methodspec):
+        value = rerank['methods'][method]['correct']
+        y = 407 - i * 28
         txt(c, name, x + 5, y - 6, 19, INK)
         line(c, start, y, start + width, y, LIGHT, 7)
         line(c, start, y, start + value / 50 * width, y, color, 7)
         c.setFillColor(color)
         c.circle(start + value / 50 * width, y, 6, fill=1, stroke=0)
         txt(c, str(value), x + COL - 11, y - 6, 21, color, True, 'right')
-    txt(c, '0', start, 284, 15, MUTED)
-    txt(c, '50', start + width, 284, 15, MUTED, anchor='right')
-    txt(c, 'No net gain beyond content fusion.', x, 249, 21, VIOLET, True)
-    modes = ('dense_inline', 'event_pool', 'event_version')
-    columns = (x + COL * .36, x + COL * .60, x + COL * .85)
-    for xpos, label in zip(columns, ('E5 + dates', 'Expanded pool', 'Version cues'), strict=True):
-        txt(c, label, xpos, 222, 17, MUTED, True, 'center')
-    line(c, x, 215, x + COL, 215, LINE)
-    for run, label, y in (('original', 'Original', 194), ('replay', 'Replay', 170)):
-        txt(c, label, x + 4, y, 18, INK)
-        for xpos, mode in zip(columns, modes, strict=True):
-            score = replay['by_condition'][mode][run]['overall']
-            txt(c, f"{score}/{replay['questions']}", xpos, y, 18, INK, True, 'center')
+    txt(c, '0', start, 303, 15, MUTED)
+    txt(c, '50', start + width, 303, 15, MUTED, anchor='right')
+    pair = rerank['full_vs']['fusion']
+    txt(c, f"No net gain vs. fusion: {pair['full_only']} gains, {pair['other_only']} losses.",
+        x, 274, 21, VIOLET, True, maxw=COL)
+    speaker, distractor, added = speaker_case
+    rect(c, x, 260, COL, 97, LAVENDER, r=9)
+    txt(c, 'Speaker + phase recover one answer', x+12, 237, 20, VIOLET, True, maxw=COL-24)
+    txt(c, 'Q: What is my blocker in Review Engine Implementation?',
+        x+12, 215, 17, INK, maxw=COL-24)
+    before = speaker['other_answer'].strip('<>')
+    after = speaker['full_answer'].strip('<>')
+    txt(c, f"Fusion: {distractor['author']}, {distractor['msg_node']} | {before}",
+        x+12, 194, 17, INK, maxw=COL-24)
+    txt(c, f"Rank {added['rank']}: {added['author']}, {added['msg_node']} | {after}",
+        x+12, 173, 17, INK, True, maxw=COL-24)
 
 
 def paired_method(c, x, example):
@@ -274,6 +296,8 @@ def paired_method(c, x, example):
     txt(c, example['B']['agent_answer'], right + bw / 2, 782, 27, TEAL, True, 'center')
     txt(c, 'wrong date', left + bw / 2, 760, 15, ORANGE, anchor='center')
     txt(c, 'correct deadline', right + bw / 2, 760, 15, TEAL, anchor='center')
+    txt(c, 'The rule anchors “Tuesday” to the message timestamp.',
+        x + COL / 2, 736, 17, MUTED, anchor='center', maxw=COL)
 
 
 def ribbon(c, x0, x1, a_top, a_bot, b_top, b_bot, color):
@@ -290,7 +314,7 @@ def ribbon(c, x0, x1, a_top, a_bot, b_top, b_bot, color):
 
 def outcome(c, x, formal, trans):
     txt(c, 'Paired outcomes on 299 held-out questions', x, 708, 23, INK, True, maxw=COL)
-    s, top, gap = .82, 630, 16
+    s, top, gap = .56, 635, 14
     raw_ok = (top, top - 84*s)
     raw_bad = (raw_ok[1] - gap, raw_ok[1] - gap - 215*s)
     ann_ok = (top, top - 111*s)
@@ -308,16 +332,29 @@ def outcome(c, x, formal, trans):
     for px, ok, bad in [(left, raw_ok, raw_bad), (right, ann_ok, ann_bad)]:
         rect(c, px, ok[0], barw, ok[0]-ok[1], TEAL, r=2)
         rect(c, px, bad[0], barw, bad[0]-bad[1], HexColor('#AEBFC4'), r=2)
-    txt(c, '67 correct in both', x + COL/2, 596, 20, INK, True, 'center')
-    txt(c, '171 incorrect in both', x + COL/2, 453, 21, MUTED, anchor='center')
-    txt(c, 'Ribbon widths encode question counts', x + COL/2, 355, 12.5, MUTED, anchor='center')
-    rect(c, x + 18, 351, 21, 21, TEAL, r=3)
-    txt(c, f"{trans['gain']} gains", x + 49, 333, 24, TEAL, True)
-    rect(c, x + 375, 351, 21, 21, ORANGE, r=3)
-    txt(c, f"{trans['loss']} losses", x + 406, 333, 24, ORANGE, True)
-    txt(c, '+9.03 pp', x, 263, 57, TEAL, True)
-    txt(c, 'paired 95% CI [4.01, 14.05]', x + COL, 273, 20, INK, anchor='right')
-    txt(c, 'Automatic grades; evidence review remains separate [9].', x, 230, 19, MUTED, maxw=COL)
+    txt(c, '67 correct in both', x + COL/2, 609, 20, INK, True, 'center')
+    txt(c, '171 incorrect in both', x + COL/2, 505, 21, MUTED, anchor='center')
+    txt(c, 'Ribbon widths encode question counts', x + COL/2, 438, 13, MUTED, anchor='center')
+    rect(c, x + 18, 426, 21, 21, TEAL, r=3)
+    txt(c, f"{trans['gain']} gains", x + 49, 408, 24, TEAL, True)
+    rect(c, x + 375, 426, 21, 21, ORANGE, r=3)
+    txt(c, f"{trans['loss']} losses", x + 406, 408, 24, ORANGE, True)
+    txt(c, '+9.03 pp', x, 353, 51, TEAL, True)
+    txt(c, 'paired 95% CI [4.01, 14.05]', x + COL, 360, 20, INK, anchor='right')
+    txt(c, 'Automatic grades under the same judge [9].', x, 325, 19, MUTED, maxw=COL)
+    rect(c, x, 313, COL, 102, LIGHT, r=9)
+    raw_x, dates_x, change_x = x + COL*.51, x + COL*.69, x + COL - 14
+    txt(c, 'QUESTION TYPE', x + 14, 288, 17, MUTED, True)
+    txt(c, 'RAW', raw_x, 288, 16, MUTED, True, 'right')
+    txt(c, 'WITH DATES', dates_x, 288, 16, MUTED, True, 'right')
+    txt(c, 'CHANGE', change_x, 288, 16, MUTED, True, 'right')
+    line(c, x + 13, 280, change_x, 280)
+    for key, label, color, y in [('temporal', 'Temporal', TEAL, 254), ('abstention', 'Abstention', ORANGE, 226)]:
+        row = formal['automated_by_type'][key]
+        txt(c, label, x + 14, y, 20, INK, True)
+        txt(c, f"{row['raw']}/{row['n']}", raw_x, y, 20, INK, anchor='right')
+        txt(c, f"{row['annotation']}/{row['n']}", dates_x, y, 20, color, True, 'right')
+        txt(c, f"{row['delta_pp']:+.1f} pp", change_x, y, 20, color, True, 'right')
     txt(c, '0 extra model calls   |   +2.55% logical input tokens', x, 194, 19, TEAL, True, maxw=COL)
     txt(c, 'Model peak 2.82 GiB   |   +1.24 logical request minutes', x, 169, 16, MUTED, maxw=COL)
 
@@ -419,7 +456,7 @@ def footer(c):
 
 
 def render(path):
-    formal,healthcare,replay,dev,paired,example,trans=data()
+    formal,healthcare,rerank,speaker_case,dev,paired,example,trans=data()
     c=Canvas(str(path),pagesize=(W,H),pageCompression=1,invariant=1)
     c.setTitle('Evidence Selection and Date Grounding in Multi-Party Conversation Memory')
     c.setAuthor('Peidong Wang; Shing Yuet ZHANG; Qibo Cai')
@@ -437,7 +474,7 @@ def render(path):
     txt(c,takeaway,EDGE,H-143,30,HexColor('#A8E4D6'),True,maxw=W-2*EDGE)
     txt(c,'Peidong Wang (50025488)   /   Shing Yuet ZHANG (50030108)   /   Qibo Cai (50026717)',EDGE,H-180,23,white)
     txt(c,'GroupMemBench  |  60,000 messages  |  128 development + 299 held-out questions  |  Separate Healthcare validation',EDGE,H-212,21,HexColor('#B8D2DB'),maxw=W-2*EDGE)
-    problem(c,X[0]);retrieval(c,X[0],replay)
+    problem(c,X[0]);retrieval(c,X[0],rerank,speaker_case)
     paired_method(c,X[1],example);outcome(c,X[1],formal,trans)
     evidence(c,X[2],paired,formal,healthcare,dev)
     footer(c)

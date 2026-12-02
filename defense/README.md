@@ -3,7 +3,7 @@
 - [Offline HTML](demo/index.html) · [Nine-page backup PDF](demo/DEFENSE_BACKUP.pdf)
 - [Three-person English script](OFFLINE_DEFENSE_SCRIPT.md) · [Running order](DEFENSE_ROUTE.md) · [Poster speaker notes](POSTER_SPEAKER_NOTES.md)
 
-Open the downloaded HTML in a browser. Press **P** for presentation mode and use the arrow keys. Before rehearsing, fill the two name placeholders and assign the three speaker slots.
+Open the downloaded HTML in a browser. Press **P** for presentation mode and use the arrow keys. Rehearse the named speaker order and jump directly from Cases to Conclusion. Dev Replay is reserved for Q&A.
 
 ## Rebuild and check
 
