@@ -77,7 +77,7 @@ Search each question ID in the paired predictions, then search for the message I
 
 Use a fresh run directory for new inference. The figures in the report and demo come from the archived outputs.
 
-The [final report PDF](../submission/COURSE_REPORT_FINAL.pdf) uses the NeurIPS 2015 style and is eight pages. From the repository root:
+The [final report PDF](../submission/COURSE_REPORT_FINAL.pdf) uses the supplied AIAA4051 NeurIPS 2026 course template (`neurips_2026_for_aiaa4051.sty`, options `empty,final`) and is eight pages. The [poster](../submission/POSTER_FINAL.pdf) is 560 × 860 mm, portrait; the renderer also creates the [print-named copy](../submission/print/Qibo_Cai-50026717.pdf). From the repository root:
 
 ```bash
 cd submission

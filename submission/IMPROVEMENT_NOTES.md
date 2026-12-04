@@ -23,7 +23,7 @@ This revision improves reporting and saved-output verification. It does not add 
 
 ## Checks
 
-The report is eight pages and the poster is one A1 portrait page. Both were rendered and visually inspected. The poster renderer checks string widths and font glyph support. The saved-results verifier checks the main comparisons, resource counts and calendar snapshot without model calls.
+The current report is eight pages and the poster is one 56 × 86 cm portrait page. Both were rendered and visually inspected. The poster renderer checks string widths and font glyph support. The saved-results verifier checks the main comparisons, resource counts and calendar snapshot without model calls.
 
 The original evidence files under results/, data/ and reports/ are preserved byte-for-byte. The archive change manifest is maintained beside the backup when the final files are installed.
 
@@ -36,3 +36,9 @@ These changes address assessable reporting, analysis, theory explanation and pre
 ## Portrait redesign — 4 December 2026
 
 Reorganized the poster into a navy-and-white portrait layout with two columns, separate research questions, matched three-stage method diagrams, a zero-based comparison chart, compact baseline and cost tables, and a source-linked speaker case. All experimental scores and the report are unchanged. Poster speaker notes and rebuild instructions follow the new layout.
+
+## Print dimensions and course report template — 4 December 2026
+
+Adapted the portrait design to the TA's required **56 cm width × 86 cm height**. Adjusted column widths and title typography to fit the actual page geometry. The default renderer creates a byte-identical `print/Qibo_Cai-50026717.pdf` for the required filename convention. See `PRINTING.md` for actual-size printing instructions.
+
+Migrated the report from the earlier NeurIPS 2015 style to the exact `neurips_2026_for_aiaa4051.sty` in the supplied `AIAA_4051_report.zip`, with its `empty,final` options. The style file is unchanged; `TEMPLATE_PROVENANCE.json` records its SHA-256. The report remains eight pages. All eight pages and the poster were rendered and visually inspected, and the saved-evidence and calendar checks passed again. No experimental answers, grades or model runs were added or altered.

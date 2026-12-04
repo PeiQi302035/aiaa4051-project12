@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Render the Project 12 A1 portrait poster from the verified project snapshots."""
+"""Render the Project 12 56 x 86 cm print poster from the verified project snapshots."""
 import argparse
 import json
+import shutil
 from pathlib import Path
 
 import reportlab
@@ -18,7 +19,7 @@ from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.graphics.shapes import Drawing
 
 ROOT = Path(__file__).resolve().parent
-W, H = 594 * mm, 841 * mm
+W, H = 560 * mm, 860 * mm
 M, GAP = 48, 34
 CW = (W - 2*M - GAP)/2
 L, R = M, M + CW + GAP
@@ -103,12 +104,12 @@ def header(c):
     box(c,0,0,W,250,NAVY,r=0)
     text(c,"HKUST(GZ)  |  AIAA 4051 NLP",M,23,19,white,True)
     text(c,"PROJECT 12  /  GROUPMEMBENCH",W-M,23,19,white,True,"right")
-    text(c,"Evidence Selection and Date Grounding",W/2,68,56,white,True,"center",W-2*M)
-    text(c,"in Multi-Party Conversation Memory",W/2,132,49,white,True,"center",W-2*M)
+    text(c,"Evidence Selection and Date Grounding",W/2,68,52,white,True,"center",W-2*M)
+    text(c,"in Multi-Party Conversation Memory",W/2,132,46,white,True,"center",W-2*M)
     text(c,"Peidong Wang (50025488)   |   Shing Yuet ZHANG (50030108)   |   Qibo Cai (50026717)",
-         W/2,210,21,white,False,"center",W-2*M)
+         W/2,210,20,white,False,"center",W-2*M)
     section(c,"Introduction & Motivation",M,275,W-2*M)
-    para(c,"A relevant message can still lead to the wrong answer: its speaker, conversational phase or "
+    para(c,"A relevant message can still yield a wrong answer: its speaker, phase or "
          "deadline may be misinterpreted. We separate <b>finding the right evidence</b> from "
          "<b>interpreting fixed evidence</b> in long multi-party conversations [1].",
          M+5,335,W-2*M-10,23,31,bottom=402)
@@ -312,15 +313,20 @@ def render(path):
     c=Canvas(str(path),pagesize=(W,H),pageCompression=1,invariant=1)
     c.setTitle("Evidence Selection and Date Grounding in Multi-Party Conversation Memory")
     c.setAuthor("Peidong Wang; Shing Yuet ZHANG; Qibo Cai")
-    c.setSubject("AIAA 4051 Project 12; A1 portrait research poster")
+    c.setSubject("AIAA 4051 Project 12; 56 x 86 cm portrait research poster")
     header(c);framing(c);methodology(c);results(c,ev,formal,rr)
     cases(c,calendar,formal,health);footer(c,formal,snapshot["literature"])
     c.showPage();c.save()
-    print(json.dumps({"poster":str(path),"format":"A1 portrait","size_mm":[594,841],
+    print(json.dumps({"poster":str(path),"format":"56 x 86 cm portrait","size_mm":[560,860],
                       "formal_correct":ev["formal_correct"],"fixed_context_pairs":299}))
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",nargs="?",type=Path,default=ROOT/"POSTER_FINAL.pdf")
-    render(parser.parse_args().output)
+    output = parser.parse_args().output
+    render(output)
+    if output.resolve() == (ROOT / "POSTER_FINAL.pdf").resolve():
+        print_copy = ROOT / "print" / "Qibo_Cai-50026717.pdf"
+        print_copy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(output, print_copy)
