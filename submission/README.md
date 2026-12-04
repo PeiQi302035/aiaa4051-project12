@@ -1,7 +1,7 @@
 # Project 12 submission
 
 - [Final English report](COURSE_REPORT_FINAL.pdf), eight pages in NeurIPS 2015 format
-- [Final English poster](POSTER_FINAL.pdf), A1 landscape (841 × 594 mm)
+- [Final English poster](POSTER_FINAL.pdf), A1 portrait (594 × 841 mm)
 - [Reproduction guide](../docs/REPRODUCTION.md) and [poster speaker notes](../defense/POSTER_SPEAKER_NOTES.md)
 
 ## Recount saved evidence (no model, server or upstream download)
@@ -40,6 +40,12 @@ python render_poster.py
 ```
 
 The poster reads its original [frozen data](POSTER_DATA.json) and the verified calendar snapshot. The bundled style file is NeurIPS 2015. With pdfLaTeX, run twice from this directory so it can find that style file. The report's pinned online evidence links and poster QR require private-repository access; all evidence cited by relative path is included in this archive.
+
+[Poster preview](POSTER_PREVIEW.png)
+
+## Poster design
+
+The portrait poster uses a navy header, two columns, and paired three-stage method diagrams. Its figures, case and scores come from Project 12; other groups' posters supplied visual references only. The report retains the NeurIPS 2015 style used in the preceding submission.
 
 ## Poster session
 

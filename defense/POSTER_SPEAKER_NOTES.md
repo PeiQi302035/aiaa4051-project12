@@ -4,9 +4,9 @@ Target: 7.5 minutes including pointing and handovers; reserve 2.5 minutes for qu
 
 | Time | Speaker | Point to |
 | --- | --- | --- |
-| 0:00–2:30 | Peidong Wang | Task, Tuesday timeline, purple retrieval comparison, speaker case |
-| 2:30–5:00 | Shing Yuet ZHANG | Fixed Top 10, paired outcomes, subgroup trade-off, resource box |
-| 5:00–7:30 | Qibo Cai | Lost-evidence case, confidence intervals, calendar subsets, conclusion |
+| 0:00–2:30 | Peidong Wang | Top task panel, left methodology, speaker case |
+| 2:30–5:00 | Shing Yuet ZHANG | Right methodology, main result bars, resource box, concluding subgroup trade-off |
+| 5:00–7:30 | Qibo Cai | Speaker case interpretation, Healthcare interval, calendar subsets, conclusion |
 
 ## 1. Peidong Wang — selection versus interpretation
 
@@ -20,7 +20,7 @@ Target: 7.5 minutes including pointing and handovers; reserve 2.5 minutes for qu
 >
 > Across all one hundred and twenty-eight development questions, matched fusion and the full reranker each score forty-one. Four answers improve and four regress. Metadata changes evidence sets without establishing a net improvement. Shing Yuet will now show the intervention that keeps retrieved evidence fixed.
 
-Pointing pause: trace both purple branches before giving the null result. Do not describe the metadata comparison as held-out evaluation.
+Pointing pause: trace the two matched selectors in the left method column before giving the null result. Do not describe the metadata comparison as held-out evaluation.
 
 Evidence: [reranking summary](../results/soft_rerank_20261118/analysis/summary.json), [speaker cases](../results/soft_rerank_20261118/analysis/review_cases.json).
 
@@ -30,7 +30,7 @@ Evidence: [reranking summary](../results/soft_rerank_20261118/analysis/summary.j
 >
 > For “by Tuesday,” the weekday difference modulo seven gives the unique offset from zero to six. It selects the first matching day on or after the post, including the same day. This reasoning is valid only if the posting date is the intended anchor and the deadline falls in that window. It does not prove that the model chose the right event.
 >
-> Both arms use the same prompts, budgets, answer model and judge. Automated correctness rises from eighty-four to one hundred and eleven out of two hundred and ninety-nine. The ribbons separate sixty-seven answers correct in both arms, forty-four gains, seventeen losses, and one hundred and seventy-one wrong in both.
+> Both arms use the same prompts, budgets, answer model and judge. Automated correctness rises from eighty-four to one hundred and eleven out of two hundred and ninety-nine. The paired-count box records forty-four gains and seventeen losses; sixty-seven answers stay correct and one hundred and seventy-one stay wrong.
 >
 > The net difference is nine point zero three percentage points. The paired question-bootstrap interval is four point zero one to fourteen point zero five. It describes uncertainty conditional on the saved outputs, rather than repeated generation.
 >
@@ -38,13 +38,13 @@ Evidence: [reranking summary](../results/soft_rerank_20261118/analysis/summary.j
 >
 > The intervention adds two point five five percent logical input tokens and no extra logical model calls. Recorded logical request time rises by one point two four minutes, with the same measured peak model allocation. Logical time charges reused requests; incremental runtime depends on caching. Qibo will explain what remains unresolved.
 
-Pointing pause: show gains and losses together, then the orange abstention row. Distinguish percentage points from percent improvement.
+Pointing pause: show gains and losses together, then the abstention contrast in the bottom conclusion band. Distinguish percentage points from percent improvement.
 
 Evidence: [formal comparison and resources](../results/final_eval299_20261119_210500/comparison.json), [paired verification](../submission/VERIFIED_EVIDENCE.json).
 
 ## 3. Qibo Cai — failures, scope and conclusion
 
-> The development case shows why a relevant new message can still hurt. Backfill removes message nineteen twenty-six from slot seven. It contains the required order: handle duplicates, then replay. After the swap, the answer omits that ordering requirement. Selection must preserve the set of evidence needed for the complete answer.
+> The speaker case illustrates a local recovery, but four gains and four losses cancel out across development questions. A separate backfill case in the report shows the opposite outcome: removing message nineteen twenty-six from slot seven loses the instruction to handle duplicates before replay. Selection must preserve the set of evidence needed for the complete answer.
 >
 > Other reviewed cases retain or add relevant evidence without correcting the answer. We distinguish evidence selection from evidence use. The cases illustrate mechanisms; they do not estimate their population frequencies.
 >

@@ -23,7 +23,7 @@ This revision improves reporting and saved-output verification. It does not add 
 
 ## Checks
 
-The report is eight pages and the poster is one A1 landscape page. Both were rendered and visually inspected. The poster renderer checks string widths and font glyph support. The saved-results verifier checks the main comparisons, resource counts and calendar snapshot without model calls.
+The report is eight pages and the poster is one A1 portrait page. Both were rendered and visually inspected. The poster renderer checks string widths and font glyph support. The saved-results verifier checks the main comparisons, resource counts and calendar snapshot without model calls.
 
 The original evidence files under results/, data/ and reports/ are preserved byte-for-byte. The archive change manifest is maintained beside the backup when the final files are installed.
 
@@ -32,3 +32,7 @@ The original evidence files under results/, data/ and reports/ are preserved byt
 Independent blinded human adjudication, untouched evaluation of the full metadata reranker and repeated generation runs still require new work. The archived AI review is partially blinded and is not human validation. The calendar analysis reuses the saved parser and dispute flags, with question-level bootstrap conditional on the saved answers. Shared conversation dependence remains a limitation. The private-repository QR requires access, so the archive includes the cited evidence.
 
 These changes address assessable reporting, analysis, theory explanation and presentation gaps; the evaluator and live presentation determine the actual grade.
+
+## Portrait redesign — 4 December 2026
+
+Reorganized the poster into a navy-and-white portrait layout with two columns, separate research questions, matched three-stage method diagrams, a zero-based comparison chart, compact baseline and cost tables, and a source-linked speaker case. All experimental scores and the report are unchanged. Poster speaker notes and rebuild instructions follow the new layout.

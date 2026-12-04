@@ -7,7 +7,7 @@ We studied how language models retrieve and use evidence from long multi-party c
 | Material | Open |
 | --- | --- |
 | Final English report | [Report PDF](submission/COURSE_REPORT_FINAL.pdf) |
-| Final English poster | [A1 landscape poster PDF](submission/POSTER_FINAL.pdf) |
+| Final English poster | [A1 portrait poster PDF](submission/POSTER_FINAL.pdf) |
 | Offline defense | [Download the standalone HTML](defense/demo/index.html) · [Backup PDF](defense/demo/DEFENSE_BACKUP.pdf) |
 | Rehearsal | [English defense script](defense/OFFLINE_DEFENSE_SCRIPT.md) · [Speaker order](defense/DEFENSE_ROUTE.md) · [Poster speaker notes](defense/POSTER_SPEAKER_NOTES.md) |
 | Reproduction | [Results and reproduction guide](docs/REPRODUCTION.md) · [Experiment archive index](results/README.md) |
