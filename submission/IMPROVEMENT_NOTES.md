@@ -42,3 +42,7 @@ Reorganized the poster into a navy-and-white portrait layout with two columns, s
 Adapted the portrait design to the TA's required **56 cm width × 86 cm height**. Adjusted column widths and title typography to fit the actual page geometry. The default renderer creates a byte-identical `print/poster.pdf` using the requested filename. See `PRINTING.md` for actual-size printing instructions.
 
 Migrated the report from the earlier NeurIPS 2015 style to the exact `neurips_2026_for_aiaa4051.sty` in the supplied `AIAA_4051_report.zip`, with its `empty,final` options. The style file is unchanged; `TEMPLATE_PROVENANCE.json` records its SHA-256. The report remains eight pages. All eight pages and the poster were rendered and visually inspected, and the saved-evidence and calendar checks passed again. No experimental answers, grades or model runs were added or altered.
+
+## More visual explanation — 4 December 2026
+
+Replaced text-heavy panels with a speaker-sensitive chat diagram, shared-candidate retrieval diagram and three-day calendar. Development baselines now use bars, the paired results use a 2×2 count matrix, and the lower panels add a six-category before/after plot and a Healthcare confidence interval. The speaker case appears in the opening panel; the speaker notes follow this layout. All illustrations are vector content, and all chart values come from the existing frozen snapshots. The page remains 56 × 86 cm, and the print file remains `poster.pdf`. The report and experimental evidence are unchanged.

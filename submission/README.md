@@ -47,7 +47,9 @@ The poster reads its original [frozen data](POSTER_DATA.json) and the verified c
 
 ## Poster design
 
-The portrait poster uses a navy header, two columns, and paired three-stage method diagrams, with geometry designed for the required 560 × 860 mm page. Its figures, case and scores come from Project 12; other groups' posters supplied visual references only. The report uses the course-specific template from `AIAA_4051_report.zip`; example-paper text and figures are not part of this report.
+The portrait poster uses a navy header and two columns on the required 560 × 860 mm page. Vector illustrations show the speaker-sensitive group-chat case, shared-candidate retrieval, and a three-day calendar. Charts show four held-out conditions, development baselines, paired outcomes, all six question types, and the Healthcare confidence interval. All plots use saved project scores; the case diagram shortens the question for display. Other groups' posters supplied visual references only. The report uses the course-specific template from `AIAA_4051_report.zip`; example-paper text and figures are not part of this report.
+
+The question-type plot shows descriptive percentages and changes in percentage points; it does not display subgroup confidence intervals. The paired outcome matrix is categorical, with counts printed in each cell. Its cell areas do not represent counts. The renderer checks that the six type counts sum to the held-out totals.
 
 ## Poster session
 

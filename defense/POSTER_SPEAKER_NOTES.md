@@ -4,9 +4,9 @@ Target: 7.5 minutes including pointing and handovers; reserve 2.5 minutes for qu
 
 | Time | Speaker | Point to |
 | --- | --- | --- |
-| 0:00–2:30 | Peidong Wang | Top task panel, left methodology, speaker case |
-| 2:30–5:00 | Shing Yuet ZHANG | Right methodology, main result bars, resource box, concluding subgroup trade-off |
-| 5:00–7:30 | Qibo Cai | Speaker case interpretation, Healthcare interval, calendar subsets, conclusion |
+| 0:00–2:30 | Peidong Wang | Top-left chat diagram, research questions, left retrieval diagram |
+| 2:30–5:00 | Shing Yuet ZHANG | Right calendar diagram, main result bars, paired matrix, resource box and lower-left question-type plot |
+| 5:00–7:30 | Qibo Cai | Speaker case interpretation, lower-right Healthcare interval, calendar subsets and conclusion |
 
 ## 1. Peidong Wang — selection versus interpretation
 
@@ -30,7 +30,7 @@ Evidence: [reranking summary](../results/soft_rerank_20261118/analysis/summary.j
 >
 > For “by Tuesday,” the weekday difference modulo seven gives the unique offset from zero to six. It selects the first matching day on or after the post, including the same day. This reasoning is valid only if the posting date is the intended anchor and the deadline falls in that window. It does not prove that the model chose the right event.
 >
-> Both arms use the same prompts, budgets, answer model and judge. Automated correctness rises from eighty-four to one hundred and eleven out of two hundred and ninety-nine. The paired-count box records forty-four gains and seventeen losses; sixty-seven answers stay correct and one hundred and seventy-one stay wrong.
+> Both arms use the same prompts, budgets, answer model and judge. Automated correctness rises from eighty-four to one hundred and eleven out of two hundred and ninety-nine. The paired-outcome matrix records forty-four gains and seventeen losses; sixty-seven answers stay correct and one hundred and seventy-one stay wrong.
 >
 > The net difference is nine point zero three percentage points. The paired question-bootstrap interval is four point zero one to fourteen point zero five. It describes uncertainty conditional on the saved outputs, rather than repeated generation.
 >
@@ -38,7 +38,7 @@ Evidence: [reranking summary](../results/soft_rerank_20261118/analysis/summary.j
 >
 > The intervention adds two point five five percent logical input tokens and no extra logical model calls. Recorded logical request time rises by one point two four minutes, with the same measured peak model allocation. Logical time charges reused requests; incremental runtime depends on caching. Qibo will explain what remains unresolved.
 
-Pointing pause: show gains and losses together, then the abstention contrast in the bottom conclusion band. Distinguish percentage points from percent improvement.
+Pointing pause: show gains and losses together in the matrix, then the temporal and abstention contrasts in the lower-left question-type plot. Hollow blue markers are raw answers; filled teal markers are annotated answers. An overlapping pair means no aggregate change. Distinguish percentage points from percent improvement.
 
 Evidence: [formal comparison and resources](../results/final_eval299_20261119_210500/comparison.json), [paired verification](../submission/VERIFIED_EVIDENCE.json).
 
