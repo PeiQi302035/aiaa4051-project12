@@ -2,7 +2,7 @@
 
 - [Final English report](COURSE_REPORT_FINAL.pdf), eight pages using the supplied AIAA4051 NeurIPS 2026 course template
 - [Final English poster](POSTER_FINAL.pdf), **56 × 86 cm portrait**
-- [Print submission PDF](print/Qibo_Cai-50026717.pdf), identical poster with the required teammate-name/student-ID filename
+- [Print submission PDF](print/poster.pdf), identical poster named as requested
 - [Printing instructions](PRINTING.md) and [template provenance](TEMPLATE_PROVENANCE.json)
 - [Reproduction guide](../docs/REPRODUCTION.md) and [poster speaker notes](../defense/POSTER_SPEAKER_NOTES.md)
 
@@ -41,7 +41,7 @@ tectonic COURSE_REPORT_FINAL.tex
 python render_poster.py
 ```
 
-The poster reads its original [frozen data](POSTER_DATA.json) and the verified calendar snapshot. The default renderer also refreshes `print/Qibo_Cai-50026717.pdf`. The report loads the supplied, unmodified `neurips_2026_for_aiaa4051.sty` with `[empty,final]`, as in the course template. The older `nips15submit_e.sty` is retained only for historical builds and is not used by the current report. With pdfLaTeX, run twice from this directory. The report's pinned online evidence links and poster QR require private-repository access; all evidence cited by relative path is included in this archive.
+The poster reads its original [frozen data](POSTER_DATA.json) and the verified calendar snapshot. The default renderer also refreshes `print/poster.pdf`. The report loads the supplied, unmodified `neurips_2026_for_aiaa4051.sty` with `[empty,final]`, as in the course template. The older `nips15submit_e.sty` is retained only for historical builds and is not used by the current report. With pdfLaTeX, run twice from this directory. The report's pinned online evidence links and poster QR require private-repository access; all evidence cited by relative path is included in this archive.
 
 [Poster preview](POSTER_PREVIEW.png)
 

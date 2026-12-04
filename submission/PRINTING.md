@@ -1,7 +1,7 @@
 # Poster printing
 
 - **Finished page:** 56 cm wide × 86 cm high (560 × 860 mm), portrait, one page.
-- **File to submit:** [Qibo_Cai-50026717.pdf](print/Qibo_Cai-50026717.pdf). The filename uses teammate Qibo Cai's name and student ID, as printed in the author line.
+- **File to submit:** [poster.pdf](print/poster.pdf). The filename follows the requested name.
 - **Canonical copy:** [POSTER_FINAL.pdf](POSTER_FINAL.pdf). These two PDFs are byte-identical.
 - **Print setting:** actual size / 100% on custom 560 × 860 mm paper. Do not select an A1 or A0 preset or scale the page to fit another size.
 - The navy header reaches the top and side page edges. The PDF has no added bleed or crop marks; if the print shop needs bleed, request it separately while retaining the required finished dimensions.

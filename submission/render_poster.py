@@ -327,6 +327,6 @@ if __name__=="__main__":
     output = parser.parse_args().output
     render(output)
     if output.resolve() == (ROOT / "POSTER_FINAL.pdf").resolve():
-        print_copy = ROOT / "print" / "Qibo_Cai-50026717.pdf"
+        print_copy = ROOT / "print" / "poster.pdf"
         print_copy.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(output, print_copy)
