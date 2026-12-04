@@ -51,6 +51,8 @@ The portrait poster uses a navy header and two columns on the required 560 × 86
 
 The question-type plot shows descriptive percentages and changes in percentage points; it does not display subgroup confidence intervals. The paired outcome matrix is categorical, with counts printed in each cell. Its cell areas do not represent counts. The renderer checks that the six type counts sum to the held-out totals.
 
+The current layout gives the method diagrams more vertical space. Message tiles are square; documents and calendar pages use portrait proportions. Research questions use taller side-by-side cards, and selected messages are shown in two rows. The page and text are not stretched to achieve these proportions.
+
 ## Poster session
 
 Use the [7.5-minute, three-person walkthrough](../defense/POSTER_SPEAKER_NOTES.md). Leave about 2.5 minutes within the ten-minute session for questions. The [change record](IMPROVEMENT_NOTES.md) lists the material added in this revision.

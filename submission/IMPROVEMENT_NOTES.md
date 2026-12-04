@@ -46,3 +46,7 @@ Migrated the report from the earlier NeurIPS 2015 style to the exact `neurips_20
 ## More visual explanation — 4 December 2026
 
 Replaced text-heavy panels with a speaker-sensitive chat diagram, shared-candidate retrieval diagram and three-day calendar. Development baselines now use bars, the paired results use a 2×2 count matrix, and the lower panels add a six-category before/after plot and a Healthcare confidence interval. The speaker case appears in the opening panel; the speaker notes follow this layout. All illustrations are vector content, and all chart values come from the existing frozen snapshots. The page remains 56 × 86 cm, and the print file remains `poster.pdf`. The report and experimental evidence are unchanged.
+
+## Diagram proportions — 4 December 2026
+
+Increased method-panel height from 404 to 509 points. Replaced flattened candidate tiles with squares, rearranged one-row message strips into two-row grids, and made document and calendar icons taller. Research questions now sit in taller side-by-side cards; the paired-outcome cells stack their count and label. Reflowed the surrounding content without scaling the page or stretching the text. The 560 × 860 mm print size and all experimental scores remain unchanged.

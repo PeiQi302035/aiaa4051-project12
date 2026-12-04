@@ -113,10 +113,10 @@ def avatar(c,x,y,tone):
 
 def document_stack(c,x,y,label,tone):
     for offset in [12,6,0]:
-        box(c,x+offset,y-offset,78,72,white,tone,r=4)
-    for i,w in enumerate([46,54,33]):
+        box(c,x+offset,y-offset,78,100,white,tone,r=4)
+    for i,w in enumerate([46,54,33,46,29]):
         line(c,x+12,y+19+i*14,x+12+w,y+19+i*14,tone,3)
-    text(c,label,x+45,y+84,20,tone,True,'center')
+    text(c,label,x+45,y+111,20,tone,True,'center')
 
 
 def message_grid(c,x,y,cols,rows,cell,gap,tone,height=None):
@@ -127,13 +127,13 @@ def message_grid(c,x,y,cols,rows,cell,gap,tone,height=None):
 
 
 def calendar_day(c,x,y,day,date,tone,fill):
-    box(c,x,y,118,105,fill,tone,r=7)
-    box(c,x,y,118,28,tone,r=0)
-    for bx in [x+27,x+91]:
+    box(c,x,y,104,134,fill,tone,r=7)
+    box(c,x,y,104,30,tone,r=0)
+    for bx in [x+24,x+80]:
         line(c,bx,y-6,bx,y+9,tone,4)
-    text(c,day,x+59,y+3,16,white,True,'center')
-    text(c,str(date),x+59,y+35,38,tone,True,'center')
-    text(c,'JUL 2025',x+59,y+82,12,GREY,False,'center')
+    text(c,day,x+52,y+5,17,white,True,'center')
+    text(c,str(date),x+52,y+47,43,tone,True,'center')
+    text(c,'JUL 2025',x+52,y+107,13,GREY,False,'center')
 
 
 def header(c):
@@ -149,111 +149,101 @@ def header(c):
 
 def framing(c):
     text(c,'A SPEAKER-SENSITIVE CASE',L+5,333,20,NAVY,True)
-    avatar(c,L+39,395,NAVY)
-    box(c,L+84,365,CW-89,74,PALE,RULE,r=12)
-    text(c,'QUERY / User_9 / shortened',L+101,373,13,GREY,True)
-    text(c,'Which item is blocking my work?',L+101,395,22,INK,True,width=CW-123)
-    center=L+84+(CW-89)/2
-    line(c,center,440,center,453,NAVY,2)
+    avatar(c,L+59,400,NAVY)
+    box(c,L+112,365,CW-156,82,PALE,RULE,r=12)
+    text(c,'QUERY / User_9 / shortened',L+130,376,13,GREY,True)
+    text(c,'Which item is blocking my work?',L+130,403,21,INK,True,width=CW-192)
+    center=L+112+(CW-156)/2
+    line(c,center,448,center,462,NAVY,2)
     for x,tone in [(L+CW*.25,ORANGE),(L+CW*.75,TEAL)]:
-        line(c,center,453,x,453,tone,2)
-        arrow(c,x,453,x,468,tone)
-        avatar(c,x,497,tone)
-    gap=22; w=(CW-gap)/2
+        line(c,center,462,x,462,tone,2)
+        arrow(c,x,462,x,473,tone)
+        avatar(c,x,501,tone)
+    inset=14; gap=32; w=(CW-gap-2*inset)/2
     for x,tone,fill,user,answer,phase in [
-        (L,ORANGE,SAND,'User_4 / Msg_17520','Security stamp','Define Requirements'),
-        (L+w+gap,TEAL,MINT,'User_9 / Msg_9070','Platform alignment on access patterns','Review Engine Implementation')]:
-        box(c,x,531,w,100,fill,tone,r=10)
-        text(c,user,x+13,540,17,tone,True,width=w-26)
-        para(c,answer,x+13,565,w-26,20,24,tone,bottom=613)
-        text(c,phase,x+13,614,12,GREY,width=w-26)
-    text(c,'Fusion: wrong owner  |  Reranker: User_9, rank 7',L+4,640,17,GREY,width=CW-8)
+        (L+inset,ORANGE,SAND,'User_4 / Msg_17520','Security stamp','Define Requirements'),
+        (L+inset+w+gap,TEAL,MINT,'User_9 / Msg_9070','Platform alignment on access patterns','Review Engine Implementation')]:
+        box(c,x,536,w,104,fill,tone,r=10)
+        text(c,user,x+13,547,17,tone,True,width=w-26)
+        para(c,answer,x+13,574,w-26,19,23,tone,bottom=621)
+        text(c,phase,x+13,623,12,GREY,width=w-26)
+    text(c,'Fusion: wrong owner  |  Reranker: User_9, rank 7',L+14,647,16,GREY,width=CW-28)
 
-    text(c,'TWO DIFFERENT FAILURE POINTS [1]',R+5,333,20,NAVY,True)
-    box(c,R,369,CW,97,PALE,r=8)
-    dot(c,R+38,408,23,BLUE); text(c,'1',R+38,391,29,white,True,'center')
-    text(c,'Find the right evidence',R+78,380,24,BLUE,True)
-    para(c,'Do speaker, group and phase cues improve selection beyond content fusion?',
-         R+78,414,CW-94,20,24,bottom=464)
-    box(c,R,482,CW,97,MINT,r=8)
-    dot(c,R+38,522,23,TEAL); text(c,'2',R+38,505,29,white,True,'center')
-    text(c,'Interpret fixed evidence',R+78,493,24,TEAL,True)
-    para(c,'Do explicit dates help when the same ten messages stay in the same order?',
-         R+78,527,CW-94,20,24,bottom=577)
-    para(c,'<b>Task:</b> answer from group history, or abstain.<br/>'
-         '<b>Dev / held out:</b> Finance 65 / 149; Technology 63 / 150.',
-         R+5,594,CW-10,19,25,bottom=648)
-
-    labels=[('60,000','historical messages'),('128','development questions'),
-            ('299','held-out questions'),('130','Healthcare transfer')]
-    gap=18; bw=(W-2*M-3*gap)/4
-    for i,(num,label) in enumerate(labels):
-        x=M+i*(bw+gap)
-        box(c,x,674,bw,64,PALE,r=5)
-        text(c,num,x+15,679,27,NAVY,True)
-        text(c,label,x+bw-13,711,15,GREY,False,'right')
+    text(c,'TASK: Answer from group history, or abstain [1].',R+5,333,19,NAVY,True,width=CW-10)
+    gap=24; w=(CW-gap)/2
+    for x,tone,fill,num,title,question in [
+        (R,BLUE,PALE,'1','Find the right<br/>evidence','Do speaker, group and phase cues beat content fusion?'),
+        (R+w+gap,TEAL,MINT,'2','Interpret fixed<br/>evidence','Do dates help with the same ten messages in the same order?')]:
+        box(c,x,370,w,215,fill,r=12)
+        dot(c,x+w/2,410,24,tone)
+        text(c,num,x+w/2,392,31,white,True,'center')
+        para(c,'<b>'+title+'</b>',x+17,445,w-34,23,27,tone,bottom=500,align=TA_CENTER)
+        para(c,question,x+22,511,w-44,18,23,INK,bottom=581,align=TA_CENTER)
+    for x,y,num,label in [(R+8,602,'60,000','messages'),(R+CW/2+10,602,'128','dev questions'),
+                          (R+8,634,'299','held out'),(R+CW/2+10,634,'130','Healthcare')]:
+        text(c,num,x,y,23,NAVY,True)
+        label_x=x+(105 if num=='60,000' else 62)
+        text(c,label,label_x,y+5,16,GREY)
     text(c,'No question overlap; shared corpora.  4-bit Qwen3-4B answers and judges [10]; fixed prompts, seeds, budgets; T = 0.2.',
-         W/2,747,17,GREY,False,'center',W-2*M)
+         W/2,665,16,GREY,False,'center',W-2*M)
 
 
 def methodology(c):
-    section(c,'Methodology: Two Controlled Comparisons',M,774,W-2*M)
-    text(c,'RQ1  Metadata-aware selection',L+CW/2,831,25,BLUE,True,'center',CW)
-    text(c,'RQ2  Date grounding with fixed evidence',R+CW/2,831,24,TEAL,True,'center',CW)
-    box(c,L,875,CW,404,PALE,RULE,r=10)
-    box(c,R,875,CW,404,MINT,RULE,r=10)
+    section(c,'Methodology: Two Controlled Comparisons',M,701,W-2*M)
+    text(c,'RQ1  Metadata-aware selection',L+CW/2,757,25,BLUE,True,'center',CW)
+    text(c,'RQ2  Date grounding with fixed evidence',R+CW/2,757,24,TEAL,True,'center',CW)
+    box(c,L,800,CW,509,PALE,RULE,r=12)
+    box(c,R,800,CW,509,MINT,RULE,r=12)
 
-    document_stack(c,L+29,904,'BM25 [4]',BLUE)
-    document_stack(c,L+194,904,'E5 [5]',TEAL)
-    text(c,'+',L+174,925,24,NAVY,True,'center')
-    arrow(c,L+297,938,L+396,938,NAVY)
-    message_grid(c,L+430,908,10,10,14,2,BLUE,height=7)
-    text(c,'100 candidates',L+514,883,18,NAVY,True,'center')
-    # Both selectors consume the same pool. The diagram does not depict learned weights.
-    mid=L+514
-    line(c,mid,998,mid,1025,BLUE,2)
+    document_stack(c,L+39,842,'BM25 [4]',BLUE)
+    document_stack(c,L+214,842,'E5 [5]',TEAL)
+    text(c,'+',L+178,880,29,NAVY,True,'center')
+    arrow(c,L+320,898,L+440,898,NAVY)
+    message_grid(c,L+474,843,10,10,10,2,BLUE)
+    text(c,'100 candidates',L+533,812,19,NAVY,True,'center')
+    mid=L+533
+    line(c,mid,965,mid,995,BLUE,2)
     for x,tone,title,sub in [
-        (L+15,BLUE,'Matched fusion','RRF [6] - redundancy'),
-        (L+CW/2+10,TEAL,'Full metadata','RRF + cues - redundancy')]:
-        w=CW/2-25
-        line(c,mid,1025,x+w/2,1025,tone,2)
-        arrow(c,x+w/2,1025,x+w/2,1042,tone)
-        box(c,x,1043,w,71,white,tone,r=8)
-        text(c,title,x+w/2,1051,22,tone,True,'center',w-16)
-        text(c,sub,x+w/2,1085,16,GREY,False,'center',w-16)
-        arrow(c,x+w/2,1115,x+w/2,1131,tone)
-        message_grid(c,x+(w-257)/2,1135,10,1,23,3,tone)
-        text(c,'10 selected messages',x+w/2,1168,18,tone,True,'center')
-    text(c,'Same pool + 0.10 Jaccard penalty; then answer QA.',L+CW/2,1204,19,INK,False,'center',CW-20)
-    text(c,'Metadata cues: group .10 / phase .25 / speaker .15',L+CW/2,1234,16,GREY,False,'center',CW-20)
-    text(c,'Responsibility .15; weights are heuristic.',L+CW/2,1256,16,GREY,False,'center',CW-20)
+        (L+20,BLUE,'Matched fusion','RRF [6] - redundancy'),
+        (L+CW/2+15,TEAL,'Full metadata','RRF + cues - redundancy')]:
+        w=CW/2-35
+        line(c,mid,995,x+w/2,995,tone,2)
+        arrow(c,x+w/2,995,x+w/2,1012,tone)
+        box(c,x,1014,w,98,white,tone,r=10)
+        text(c,title,x+w/2,1033,23,tone,True,'center',w-16)
+        text(c,sub,x+w/2,1076,16,GREY,False,'center',w-16)
+        arrow(c,x+w/2,1114,x+w/2,1134,tone)
+        message_grid(c,x+(w-150)/2,1139,5,2,26,5,tone)
+        text(c,'10 selected messages',x+w/2,1208,18,tone,True,'center')
+    text(c,'Same pool + 0.10 Jaccard penalty; then answer QA.',L+CW/2,1233,18,INK,False,'center',CW-20)
+    text(c,'Metadata: group .10 / phase .25 / speaker .15',L+CW/2,1260,16,GREY,False,'center',CW-20)
+    text(c,'Responsibility .15; weights are heuristic.',L+CW/2,1282,15,GREY,False,'center',CW-20)
 
-    text(c,'E5 once: same ordered Top 10 on 299 / 299 pairs',R+CW/2,885,19,TEAL,True,'center',CW-20)
-    gx=R+(CW-287)/2
-    message_grid(c,gx,916,10,1,26,3,TEAL)
-    line(c,R+CW/2,946,R+CW/2,954,TEAL,2)
-    for x,tone,fill,label,detail in [
-        (R+15,BLUE,white,'RAW CONTEXT','by Tuesday EOD'),
-        (R+CW/2+10,TEAL,white,'ANNOTATED CONTEXT','by Tuesday EOD (2025-07-29)')]:
-        w=CW/2-25
-        line(c,R+CW/2,954,x+w/2,954,tone,2)
-        arrow(c,x+w/2,954,x+w/2,969,tone)
-        box(c,x,970,w,64,fill,tone,r=7)
-        text(c,label,x+10,978,13,tone,True)
-        para(c,detail,x+10,999,w-20,17,20,bottom=1031)
-    text(c,'Msg_17526: post on Sunday; deadline by Tuesday',R+CW/2,1041,17,INK,True,'center',CW-20)
-    xs=[R+68,R+CW/2-59,R+CW-186]
-    for x,day,date,tone,fill in [(xs[0],'SUN',27,BLUE,white),(xs[1],'MON',28,GREY,white),(xs[2],'TUE',29,TEAL,white)]:
-        calendar_day(c,x,1078,day,date,tone,fill)
-    arrow(c,xs[0]+126,1135,xs[1]-10,1135,TEAL)
-    arrow(c,xs[1]+126,1135,xs[2]-10,1135,TEAL)
+    text(c,'E5 once: same ordered Top 10 on 299 / 299 pairs',R+CW/2,812,19,TEAL,True,'center',CW-20)
+    gx=R+(CW-150)/2
+    message_grid(c,gx,847,5,2,26,5,TEAL)
+    line(c,R+CW/2,907,R+CW/2,918,TEAL,2)
+    for x,tone,label,detail in [
+        (R+20,BLUE,'RAW CONTEXT','by Tuesday EOD'),
+        (R+CW/2+15,TEAL,'ANNOTATED CONTEXT','by Tuesday EOD<br/><b>(2025-07-29)</b>')]:
+        w=CW/2-35
+        line(c,R+CW/2,918,x+w/2,918,tone,2)
+        arrow(c,x+w/2,918,x+w/2,934,tone)
+        box(c,x,936,w,85,white,tone,r=9)
+        text(c,label,x+14,946,13,tone,True)
+        para(c,detail,x+14,974,w-28,18,21,bottom=1017)
+    text(c,'Msg_17526: post on Sunday; deadline by Tuesday',R+CW/2,1034,17,INK,True,'center',CW-20)
+    xs=[R+70,R+CW/2-52,R+CW-174]
+    for x,day,date,tone in [(xs[0],'SUN',27,BLUE),(xs[1],'MON',28,GREY),(xs[2],'TUE',29,TEAL)]:
+        calendar_day(c,x,1070,day,date,tone,white)
     for x1,x2 in zip(xs,xs[1:]):
-        text(c,'+1 day',(x1+118+x2)/2,1110,12,TEAL,True,'center')
-    text(c,'k = (target weekday - post weekday) mod 7',R+CW/2,1193,18,INK,True,'center',CW-20)
-    text(c,'k in {0,...,6}; valid posting anchor required [7].',R+CW/2,1220,16,GREY,False,'center',CW-20)
-    text(c,'Raw answer: Jul 27',R+18,1249,19,ORANGE,True)
-    arrow(c,R+CW*.48,1262,R+CW*.55,1262,TEAL)
-    text(c,'With dates: Jul 29',R+CW-18,1249,19,TEAL,True,'right')
+        arrow(c,x1+114,1144,x2-10,1144,TEAL)
+        text(c,'+1 day',(x1+104+x2)/2,1118,13,TEAL,True,'center')
+    text(c,'k = (target weekday - post weekday) mod 7',R+CW/2,1220,18,INK,True,'center',CW-20)
+    text(c,'k in {0,...,6}; valid posting anchor required [7].',R+CW/2,1248,16,GREY,False,'center',CW-20)
+    text(c,'Raw answer: Jul 27',R+18,1282,19,ORANGE,True)
+    arrow(c,R+CW*.48,1295,R+CW*.55,1295,TEAL)
+    text(c,'With dates: Jul 29',R+CW-18,1282,19,TEAL,True,'right')
 
 
 def results(c,ev,formal,rr):
@@ -280,21 +270,21 @@ def results(c,ev,formal,rr):
         text(c,f'{score:.2f}%',L+CW,y,20,color,True,'right')
     text(c,'Automated correctness (%)',start+chartw/2,1678,14,GREY,False,'center')
     # A categorical 2x2 count matrix: area is not proportional to the counts.
-    table=L+200; cell=(CW-200-10)/2
+    table=L+280; cell=(CW-280-12)/2
     text(c,'PAIRED OUTCOMES',L,1712,14,NAVY,True)
     text(c,'After: correct',table+cell/2,1710,15,GREY,False,'center')
-    text(c,'After: incorrect',table+cell+10+cell/2,1710,15,GREY,False,'center')
+    text(c,'After: incorrect',table+cell+12+cell/2,1710,15,GREY,False,'center')
     text(c,'Raw correct',L+5,1743,17,INK)
-    text(c,'Raw incorrect',L+5,1790,17,INK)
+    text(c,'Raw incorrect',L+5,1799,17,INK)
     counts=formal['official_automated_judge']
     for x,y,value,label,tone,fill in [
         (table,1735,counts['both_correct'],'stay correct',BLUE,PALE),
-        (table+cell+10,1735,counts['raw_only'],'losses',ORANGE,SAND),
-        (table,1782,counts['annotation_only'],'gains',TEAL,MINT),
-        (table+cell+10,1782,counts['both_wrong'],'stay incorrect',GREY,PALE)]:
-        box(c,x,y,cell,40,fill,r=4)
-        text(c,str(value),x+10,y+4,25,tone,True)
-        text(c,label,x+cell-9,y+13,14,tone,False,'right')
+        (table+cell+12,1735,counts['raw_only'],'losses',ORANGE,SAND),
+        (table,1789,counts['annotation_only'],'gains',TEAL,MINT),
+        (table+cell+12,1789,counts['both_wrong'],'stay incorrect',GREY,PALE)]:
+        box(c,x,y,cell,48,fill,r=5)
+        text(c,str(value),x+cell/2,y+1,25,tone,True,'center')
+        text(c,label,x+cell/2,y+31,12,tone,False,'center')
 
     text(c,'Development baselines (n = 128)',R,1367,23,NAVY,True)
     bx=R+196; bw=CW-196-112
@@ -419,8 +409,12 @@ def render(path):
     c.setTitle("Evidence Selection and Date Grounding in Multi-Party Conversation Memory")
     c.setAuthor("Peidong Wang; Shing Yuet ZHANG; Qibo Cai")
     c.setSubject("AIAA 4051 Project 12; 56 x 86 cm portrait research poster")
-    header(c);framing(c);methodology(c);results(c,ev,formal,rr)
+    header(c);framing(c);methodology(c)
+    # Reflow lower panels down 30 pt; text and diagrams retain their native proportions.
+    c.saveState();c.translate(0,-30)
+    results(c,ev,formal,rr)
     cases(c,calendar,formal,health);footer(c,formal,snapshot["literature"])
+    c.restoreState()
     c.showPage();c.save()
     print(json.dumps({"poster":str(path),"format":"56 x 86 cm portrait","size_mm":[560,860],
                       "formal_correct":ev["formal_correct"],"fixed_context_pairs":299}))
