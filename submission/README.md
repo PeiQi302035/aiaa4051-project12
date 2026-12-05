@@ -53,4 +53,4 @@ The two date cases at the bottom show a supported Procurement deadline (`Msg_175
 
 ## Poster session
 
-Use the [7.5-minute, three-person walkthrough](../defense/POSTER_SPEAKER_NOTES.md). Leave about 2.5 minutes within the ten-minute session for questions. The [change record](IMPROVEMENT_NOTES.md) lists the material added in this revision.
+Use the [ten-minute, three-person walkthrough](../defense/POSTER_SPEAKER_NOTES.md). The timed script includes pointing and handoffs. The same file has a separate Q&A section for rehearsal. The [change record](IMPROVEMENT_NOTES.md) lists the material added in this revision.

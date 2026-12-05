@@ -9,10 +9,10 @@ We studied how language models retrieve and use evidence from long multi-party c
 | Final English report | [Report PDF](submission/COURSE_REPORT_FINAL.pdf) |
 | Final English poster | [56 × 86 cm portrait poster PDF](submission/POSTER_FINAL.pdf) · [Printable PDF](submission/print/poster.pdf) |
 | Offline defense | [Download the standalone HTML](defense/demo/index.html) · [Backup PDF](defense/demo/DEFENSE_BACKUP.pdf) |
-| Rehearsal | [English defense script](defense/OFFLINE_DEFENSE_SCRIPT.md) · [Speaker order](defense/DEFENSE_ROUTE.md) · [Poster speaker notes](defense/POSTER_SPEAKER_NOTES.md) |
+| Rehearsal | [10-minute three-speaker English script and Q&A](defense/POSTER_SPEAKER_NOTES.md) · [Offline demo script](defense/OFFLINE_DEFENSE_SCRIPT.md) · [Offline demo speaker order](defense/DEFENSE_ROUTE.md) |
 | Reproduction | [Results and reproduction guide](docs/REPRODUCTION.md) · [Experiment archive index](results/README.md) |
 
-On GitHub, use **Download raw file** on the HTML file and open it locally. The presentation works offline. The [submission index](submission/README.md) groups the final deliverables. The [defense index](defense/README.md) groups the onsite materials.
+On GitHub, use **Download raw file** on the rehearsal script or HTML file to save a local copy. The HTML presentation works offline. The [submission index](submission/README.md) groups the final deliverables. The [defense index](defense/README.md) groups the onsite materials.
 
 ## Main findings
 
