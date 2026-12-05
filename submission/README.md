@@ -41,17 +41,15 @@ tectonic COURSE_REPORT_FINAL.tex
 python render_poster.py
 ```
 
-The poster reads its original [frozen data](POSTER_DATA.json) and the verified calendar snapshot. The default renderer also refreshes `print/poster.pdf`. The report loads the supplied, unmodified `neurips_2026_for_aiaa4051.sty` with `[empty,final]`, as in the course template. The older `nips15submit_e.sty` is retained only for historical builds and is not used by the current report. With pdfLaTeX, run twice from this directory. The report's pinned online evidence links and poster QR require private-repository access; all evidence cited by relative path is included in this archive.
+The poster reads its [frozen data](POSTER_DATA.json), the verified calendar snapshot and the saved [299-question QA and retrieval records](../results/final_eval299_20261119_210500/) for its two date cases. The default renderer also refreshes `print/poster.pdf`. The report loads the supplied, unmodified `neurips_2026_for_aiaa4051.sty` with `[empty,final]`, as in the course template. The older `nips15submit_e.sty` is retained only for historical builds and is not used by the current report. With pdfLaTeX, run twice from this directory. The report's pinned online evidence links and poster QR require private-repository access; all evidence cited by relative path is included in this archive.
 
 [Poster preview](POSTER_PREVIEW.png)
 
 ## Poster design
 
-The portrait poster uses a navy header and two columns on the required 560 × 860 mm page. Vector illustrations show the speaker-sensitive group-chat case, shared-candidate retrieval, and a three-day calendar. Charts show four held-out conditions, development baselines, paired outcomes, all six question types, and the Healthcare confidence interval. All plots use saved project scores; the case diagram shortens the question for display. Other groups' posters supplied visual references only. The report uses the course-specific template from `AIAA_4051_report.zip`; example-paper text and figures are not part of this report.
+The 560 × 860 mm portrait poster keeps each method beside its own results. RQ1 uses the left column for dev128 metadata reranking and the speaker recovery. RQ2 uses the right column for held-out date annotation, paired counts, calendar matches and costs. The three headline cards give the overall, temporal and abstention results. Temporal and abstention changes are descriptive subgroup comparisons. The renderer checks that the six archived category counts sum to the held-out totals.
 
-The question-type plot shows descriptive percentages and changes in percentage points; it does not display subgroup confidence intervals. The paired outcome matrix is categorical, with counts printed in each cell. Its cell areas do not represent counts. The renderer checks that the six type counts sum to the held-out totals.
-
-The current layout gives the method diagrams more vertical space. Message tiles are square; documents and calendar pages use portrait proportions. Research questions use taller side-by-side cards, and selected messages are shown in two rows. The page and text are not stretched to achieve these proportions.
+The two date cases at the bottom show a supported Procurement deadline (`Msg_17526`) and an unsupported exact timestamp (`Msg_23136`). Case questions are shortened for display. The excerpts, inserted dates, ranks and complete saved answers can be traced to the frozen QA and retrieval records. The [AI evidence review](../reports/defense_20261120/reliability/AI_REVIEW_TABLE.md) agrees with the automated verdicts for these two pairs.
 
 ## Poster session
 
