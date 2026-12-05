@@ -1,6 +1,6 @@
 # AIAA4051 Project 12 · Three-speaker defense script
 
-**Target time: 4 minutes 30 seconds, including handoffs.** Open the [offline HTML](demo/index.html) and press **P** for presentation mode. Use the [poster](../submission/POSTER_FINAL.pdf) to show the speaker case and the paired subgroup rows. The [backup PDF](demo/DEFENSE_BACKUP.pdf) follows the same chapter numbers. Use chapter 06 or backup page 8 only in Q&A.
+**Target time: 4 minutes 30 seconds, including handoffs.** Open the [offline HTML](demo/index.html) and press **P** for presentation mode. The [poster](../submission/POSTER_FINAL.pdf) shows the speaker case and the three result cards directly below the title. The [report](../submission/COURSE_REPORT_FINAL.pdf) pairs the speaker and group cases. The [backup PDF](demo/DEFENSE_BACKUP.pdf) follows the same chapter numbers. Use chapter 06 or backup page 8 only in Q&A.
 
 | Speaker | Time | What to show | Backup |
 | --- | --- | --- | --- |
@@ -14,15 +14,15 @@
 
 *Show 01 Problem. Point to the first column of the poster for the matched comparison and the speaker case, from Msg_17520 to Msg_9070.*
 
-> In a long group chat, the same topic can come up in several messages. A message may sound relevant while belonging to a different speaker or phase. We tested whether metadata could select better evidence, then asked whether date annotation could improve answers with the evidence held fixed.
+> In a long group chat, a relevant-looking message can belong to a different speaker or phase. Our first experiment tests metadata reranking on 128 development questions. Our second tests date annotation with fixed evidence on 299 held-out questions.
 >
-> Take the question “What is the gating item I need resolved?” Here, “I” refers to User 9 in the Review Engine Implementation phase. Content fusion included User 4’s message and answered “Security stamp.” The full reranker brought in User 9’s message at rank seven and returned “Platform alignment on access patterns.”
+> Take the question “What is the gating item I need resolved?” Here, “I” refers to User 9 in Review Engine Implementation. Fusion used User 4’s “Security stamp” from an earlier phase. The reranker brought in message 9070 at rank seven, matching both speaker and phase. It answered “Platform alignment on access patterns.”
 >
-> That is one useful recovery. Across 128 development questions, matched fusion and metadata reranking each scored 41. The reranker had four gains and four losses. The candidate pool and context budget were the same.
+> The report pairs this with a channel recovery. Message 15937 enters at rank nine from the Regulatory Compliance Program and the field-map answer changes from July 16 to July 17. Across dev128, matched fusion and metadata reranking each scored 41, with four gains and four losses on the same candidate pool and context budget.
 >
 > **Handoff.** Shing Yuet, what can we improve when the retrieved messages are already fixed?
 
-*Advance to 02 Method.* [Saved speaker case](../results/soft_rerank_20261118/analysis/review_cases.json) · [Matched counts](../results/soft_rerank_20261118/analysis/summary.json)
+*Advance to 02 Method.* [Saved speaker and group cases](../results/soft_rerank_20261118/analysis/review_cases.json) · [Matched counts](../results/soft_rerank_20261118/analysis/summary.json)
 
 ## Shing Yuet ZHANG · Ground the date and show the result
 
@@ -36,7 +36,7 @@
 
 ### 2:03–3:00 · Results
 
-*Show Overall first. Point to the poster’s Temporal and Abstention rows, or select **Question type** in HTML and open **Temporal reasoning**, then **Abstention**.*
+*Show Overall first. On the poster, point to the overall, Temporal and Abstention cards below the title. In HTML, select **Question type** to show the two subgroups.*
 
 > On 299 held-out questions, the automatic score rose from 84 to 111, a gain of 9.03 percentage points. The paired 95 percent interval runs from 4.01 to 14.05 points. Forty-four answers improved and seventeen regressed.
 >
@@ -50,9 +50,9 @@
 
 ### 3:00–3:31 · Checks
 
-*Show the shared calendar-only subset and the separate Healthcare check.*
+*Show the calendar-only check. The report and poster include both denominators.*
 
-> On the 63 questions where both answers could be parsed as single dates, exact date matches rose from 23 to 36. That is a check of calendar values on that subset. In Healthcare, the same automated judge scored 40 and then 50 out of 130. The paired interval crosses zero. Our AI evidence review is reported separately from the 299 automatic grades.
+> Exact calendar matches rose from 23 to 45 on all 94 eligible held-out questions. Among the 63 where both answers supplied parseable dates, matches rose from 23 to 36. That comparison checks date values. The AI evidence review and the 299-question automated score are reported separately.
 
 ### 3:31–4:09 · Cases
 
@@ -77,3 +77,7 @@
 > Both version-scored answers put the two named states into the interface. The source puts them in logs and asks the interface to show one generic badge. The automated judge accepted the replay answer. Our AI evidence review flagged the same flaw in both answers.
 
 [Replay reconciliation](../results/event_memory_closeout_20261125/reconciliation_20261126/RECONCILIATION.md) · [Running order](DEFENSE_ROUTE.md)
+
+## Q&A only · Healthcare
+
+> On the separate Healthcare set, automated correctness rose from 40 to 50 out of 130. The paired 95 percent interval is minus 0.77 to plus 16.15 percentage points, so the overall transfer effect remains uncertain.

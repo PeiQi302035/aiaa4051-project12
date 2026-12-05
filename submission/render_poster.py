@@ -23,6 +23,7 @@ W, H = 560 * mm, 860 * mm
 M, GAP = 48, 34
 CW = (W - 2*M - GAP)/2
 L, R = M, M + CW + GAP
+INTRO_SHIFT = 140
 NAVY = HexColor("#092F68")
 BLUE = HexColor("#2D6BB9")
 TEAL = HexColor("#168176")
@@ -136,7 +137,7 @@ def calendar_day(c,x,y,day,date,tone,fill):
     text(c,'JUL 2025',x+52,y+107,13,GREY,False,'center')
 
 
-def header(c):
+def header(c, formal):
     box(c,0,0,W,250,NAVY,r=0)
     text(c,'HKUST(GZ)  |  AIAA 4051 NLP',M,23,19,white,True)
     text(c,'PROJECT 12  /  GROUPMEMBENCH',W-M,23,19,white,True,'right')
@@ -144,10 +145,35 @@ def header(c):
     text(c,'in Multi-Party Conversation Memory',W/2,132,46,white,True,'center',W-2*M)
     text(c,'Peidong Wang (50025488)   |   Shing Yuet ZHANG (50030108)   |   Qibo Cai (50026717)',
          W/2,210,20,white,False,'center',W-2*M)
-    section(c,'Motivation: Who Said What, and When?',M,275,W-2*M)
+
+    score = formal['official_automated_judge']
+    lo, hi = formal['paired_95_ci_pp']
+    types = formal['automated_by_type']
+    main_w = CW - 80
+    gap = 18
+    type_w = (W - 2*M - main_w - 2*gap)/2
+    box(c,M,266,main_w,127,MINT,r=9)
+    text(c,'HELD-OUT 299  |  E5 RAW TO E5 + DATES',M+18,277,18,TEAL,True,width=main_w-36)
+    text(c,f"{score['raw']} / {score['n']} to {score['annotation']} / {score['n']}",
+         M+18,306,41,TEAL,True,width=main_w-36)
+    text(c,f"{score['delta_pp']:+.2f} pp  |  paired 95% CI [{lo:.2f}, {hi:.2f}]  |  automated judge [9]",
+         M+18,363,16,INK,width=main_w-36)
+    for i, (key, label, tone, fill) in enumerate([
+        ('temporal','TEMPORAL',TEAL,MINT),
+        ('abstention','ABSTENTION',ORANGE,SAND),
+    ]):
+        x = M + main_w + gap + i*(type_w+gap)
+        row = types[key]
+        delta = 100*(row['annotation']-row['raw'])/row['n']
+        box(c,x,266,type_w,127,fill,r=9)
+        text(c,label,x+17,277,18,tone,True,width=type_w-34)
+        text(c,f"{row['raw']} / {row['n']} to {row['annotation']} / {row['n']}",
+             x+17,313,28,tone,True,width=type_w-34)
+        text(c,f'{delta:+.1f} pp  |  held-out subgroup',x+17,363,16,INK,width=type_w-34)
 
 
 def framing(c):
+    section(c,'Motivation: Who Said What, and When?',M,275,W-2*M)
     text(c,'A SPEAKER-SENSITIVE CASE',L+5,333,20,NAVY,True)
     avatar(c,L+59,400,NAVY)
     box(c,L+112,365,CW-156,82,PALE,RULE,r=12)
@@ -167,7 +193,7 @@ def framing(c):
         text(c,user,x+13,547,17,tone,True,width=w-26)
         para(c,answer,x+13,574,w-26,19,23,tone,bottom=621)
         text(c,phase,x+13,623,12,GREY,width=w-26)
-    text(c,'Fusion: wrong owner  |  Reranker: User_9, rank 7',L+14,647,16,GREY,width=CW-28)
+    text(c,'Fusion: wrong speaker and phase  |  Full: both cues, rank 7',L+14,647,16,GREY,width=CW-28)
 
     text(c,'TASK: Answer from group history, or abstain [1].',R+5,333,19,NAVY,True,width=CW-10)
     gap=24; w=(CW-gap)/2
@@ -190,8 +216,8 @@ def framing(c):
 
 def methodology(c):
     section(c,'Methodology: Two Controlled Comparisons',M,701,W-2*M)
-    text(c,'RQ1  Metadata-aware selection',L+CW/2,757,25,BLUE,True,'center',CW)
-    text(c,'RQ2  Date grounding with fixed evidence',R+CW/2,757,24,TEAL,True,'center',CW)
+    text(c,'RQ1  Dev128 metadata reranking',L+CW/2,757,25,BLUE,True,'center',CW)
+    text(c,'RQ2  Held-out 299 date annotation',R+CW/2,757,24,TEAL,True,'center',CW)
     box(c,L,800,CW,509,PALE,RULE,r=12)
     box(c,R,800,CW,509,MINT,RULE,r=12)
 
@@ -247,31 +273,27 @@ def methodology(c):
 
 
 def results(c,ev,formal,rr):
-    section(c,'Results & Computational Efficiency',M,1303,W-2*M)
-    box(c,L,1362,CW,89,MINT,r=5)
-    delta=(ev['formal_correct']['dense_inline']-ev['formal_correct']['dense'])*100/299
-    text(c,f'+{delta:.2f} pp',L+18,1368,45,TEAL,True)
-    text(c,'84 / 299  to  111 / 299',L+CW-18,1380,24,TEAL,True,'right')
-    text(c,'Paired 95% CI [4.01, 14.05]  |  automated judge [9]',L+18,1423,18,GREY,width=CW-36)
-    text(c,'Four frozen held-out conditions',L,1464,22,NAVY,True,width=CW)
+    section(c,'Results & Computational Efficiency',M,1303+INTRO_SHIFT,W-2*M)
+    text(c,'RQ2  Four frozen held-out conditions',L,1495,22,NAVY,True,width=CW)
     labelw=200; start=L+labelw; chartw=CW-labelw-118
     for tick in [0,10,20,30,40]:
         x=start+tick/40*chartw
-        line(c,x,1504,x,1652,RULE)
-        text(c,str(tick),x,1657,14,GREY,False,'center')
+        line(c,x,1538,x,1658,RULE)
+        text(c,str(tick),x,1662,14,GREY,False,'center')
     for i,(label,key,color) in enumerate([
         ('E5 raw','dense',BLUE),('E5 + dates','dense_inline',TEAL),
         ('Reply/date raw','reply_phase_action_date',BLUE),
         ('Reply/date + dates','reply_phase_action_date_inline',TEAL)]):
-        y=1509+i*36
+        y=1540+i*29
         score=100*ev['formal_correct'][key]/299
         text(c,label,L,y,18,INK,key=='dense_inline',width=labelw-9)
         box(c,start,y+1,score/40*chartw,26,color,r=0)
         text(c,f'{score:.2f}%',L+CW,y,20,color,True,'right')
     text(c,'Automated correctness (%)',start+chartw/2,1678,14,GREY,False,'center')
+    text(c,'Reply/date is a separate retrieval variant.',L,1695,15,GREY,width=CW)
     # A categorical 2x2 count matrix: area is not proportional to the counts.
     table=L+280; cell=(CW-280-12)/2
-    text(c,'PAIRED OUTCOMES',L,1712,14,NAVY,True)
+    text(c,'E5 PAIRED OUTCOMES',L,1712,14,NAVY,True)
     text(c,'After: correct',table+cell/2,1710,15,GREY,False,'center')
     text(c,'After: incorrect',table+cell+12+cell/2,1710,15,GREY,False,'center')
     text(c,'Raw correct',L+5,1743,17,INK)
@@ -286,33 +308,33 @@ def results(c,ev,formal,rr):
         text(c,str(value),x+cell/2,y+1,25,tone,True,'center')
         text(c,label,x+cell/2,y+31,12,tone,False,'center')
 
-    text(c,'Development baselines (n = 128)',R,1367,23,NAVY,True)
+    text(c,'RQ1  Dev128 metadata reranking',R,1495,22,NAVY,True,width=CW)
     bx=R+196; bw=CW-196-112
     for tick in [0,10,20,30,40,50]:
         x=bx+tick/50*bw
-        line(c,x,1412,x,1558,RULE)
-        text(c,str(tick),x,1562,13,GREY,False,'center')
+        line(c,x,1538,x,1658,RULE)
+        text(c,str(tick),x,1662,13,GREY,False,'center')
     for i,(label,key) in enumerate([('BM25','bm25'),('E5','dense'),('Matched fusion','fusion'),('Full metadata','full')]):
-        y=1417+35*i; value=rr['methods'][key]['correct']
+        y=1540+29*i; value=rr['methods'][key]['correct']
         color=TEAL if key=='full' else BLUE
         text(c,label,R,y,19,INK,width=188)
         box(c,bx,y+1,bw*value/50,25,color,r=0)
         text(c,f'{value} / 128',R+CW,y,19,color,True,'right')
-    text(c,'Correct answers (count)',bx+bw/2,1581,14,GREY,False,'center')
-    text(c,'No net gain: 4 gains, 4 losses vs. fusion.',R+5,1606,21,ORANGE,True,width=CW-10)
-    text(c,'Ablations: -person 41 / -group 40 / -group & phase 41',R+5,1635,17,GREY,width=CW-10)
-    box(c,R,1667,CW,157,PALE,r=5)
+    text(c,'Correct answers (count)',bx+bw/2,1678,14,GREY,False,'center')
+    text(c,'No net gain: 4 gains, 4 losses vs. fusion.',R+5,1699,20,ORANGE,True,width=CW-10)
+    text(c,'Ablations: -person 41 / -group 40 / -group & phase 41',R+5,1723,16,GREY,width=CW-10)
+    box(c,R,1748,CW,89,PALE,r=5)
     cost=ev['resource_costs']
     token_increase=(cost['dense_inline']['logical_input_tokens']/cost['dense']['logical_input_tokens']-1)*100
-    text(c,f'+{token_increase:.2f}%',R+18,1680,34,TEAL,True)
-    text(c,'input tokens',R+18,1721,18,GREY)
-    text(c,'0',R+CW*.48,1680,34,TEAL,True,'center')
-    text(c,'extra model calls',R+CW*.48,1721,18,GREY,False,'center')
-    text(c,'2.817 GiB',R+CW-18,1686,26,NAVY,True,'right')
-    text(c,'peak model allocation',R+CW-18,1721,16,GREY,False,'right')
-    line(c,R+18,1753,R+CW-18,1753)
-    text(c,'+1.24 logical request minutes  |  Apple M5, 16 GiB',R+18,1765,18,INK,width=CW-36)
-    text(c,'Logical costs charge reused requests; no index rebuild.',R+18,1794,16,GREY,width=CW-36)
+    text(c,f'+{token_increase:.2f}%',R+18,1754,25,TEAL,True)
+    text(c,'E5 + dates input tokens',R+18,1783,14,GREY)
+    text(c,'0',R+CW*.48,1754,25,TEAL,True,'center')
+    text(c,'extra logical model calls',R+CW*.48,1783,14,GREY,False,'center')
+    text(c,'2.817 GiB',R+CW-18,1754,25,NAVY,True,'right')
+    text(c,'peak model allocation',R+CW-18,1783,14,GREY,False,'right')
+    line(c,R+18,1801,R+CW-18,1801)
+    text(c,'+1.24 logical minutes (includes reused requests)  |  Apple M5, 16 GiB',
+         R+18,1808,15,INK,width=CW-36)
 
 
 def cases(c,calendar,formal,health):
@@ -372,11 +394,11 @@ def cases(c,calendar,formal,health):
          R+5,2140,CW-10,16,19,bottom=2200)
 
 
-def footer(c,formal,lit):
+def footer(c,lit):
     box(c,M,2207,W-2*M,81,NAVY,r=0)
     text(c,"Date grounding helps interpretation; evidence sufficiency still matters.",
          W/2,2217,27,white,True,"center",W-2*M-26)
-    text(c,"Temporal: 12 to 24 / 57   |   Abstention: 22 to 19 / 40   |   Preserve answerability checks.",
+    text(c,"The right message, the right event and sufficient evidence still matter.",
          W/2,2258,19,white,False,"center",W-2*M-26)
     refs={r["id"]:r for r in lit["references"]}
     text(c,"SELECTED REFERENCES  /  numbering follows the report",M,2297,12,GREY,True)
@@ -409,11 +431,14 @@ def render(path):
     c.setTitle("Evidence Selection and Date Grounding in Multi-Party Conversation Memory")
     c.setAuthor("Peidong Wang; Shing Yuet ZHANG; Qibo Cai")
     c.setSubject("AIAA 4051 Project 12; 56 x 86 cm portrait research poster")
-    header(c);framing(c);methodology(c)
-    # Reflow lower panels down 30 pt; text and diagrams retain their native proportions.
+    header(c,formal)
+    c.saveState();c.translate(0,-INTRO_SHIFT)
+    framing(c);methodology(c)
+    c.restoreState()
+    # The lower panels keep their original spacing below the compact results section.
     c.saveState();c.translate(0,-30)
     results(c,ev,formal,rr)
-    cases(c,calendar,formal,health);footer(c,formal,snapshot["literature"])
+    cases(c,calendar,formal,health);footer(c,snapshot["literature"])
     c.restoreState()
     c.showPage();c.save()
     print(json.dumps({"poster":str(path),"format":"56 x 86 cm portrait","size_mm":[560,860],

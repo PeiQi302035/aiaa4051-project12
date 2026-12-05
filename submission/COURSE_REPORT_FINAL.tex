@@ -128,7 +128,6 @@ Total & 60,000 & 128 & 299\\
 \end{table}
 
 Table~\ref{tab:2} summarizes the data. Question IDs are sampled without overlap between development and held-out partitions and stratified by domain/category (seed 42); the partitions share historical corpora. A 32-question pilot uses development questions. The four formal held-out conditions were frozen before held-out inference. Healthcare (130 questions) is a separate synthetic-domain transfer check. Reference answers are used for scoring, not retrieval or answer generation; question categories and synthetic decision/noise flags are excluded from retrieval and generation. \repo{data/splits/split_ids.json}{Split IDs}; \repo{results/final_eval299_20261119_210500/run_manifest.json}{run manifest}.
-\newpage
 \subsection{Answer generation and scoring}
 The same local 4-bit Qwen3-4B answers and judges with fixed prompts, temperature 0.2, question/role seeds, 512/256 output-token budgets and thinking disabled. Judging strips one outer angle-bracket pair under the frozen rule. We report automated correctness under this local protocol, not independently validated human accuracy. \repo{scripts/prepare_date_annotation_qa.py}{Annotator}; \repo{results/final_eval299_20261119_210500/baseline_config.json}{QA settings}.
 \section{Results}
@@ -216,7 +215,6 @@ Reply/date + dates & 640,708 & 68.01 & 38.79 & 2.832\\
 \runin{Measurement} On an Apple M5 with 16 GiB unified memory, the entire QA run takes 3 h 28 min 35 s wall clock and peaks at 178.6 MiB coordinator RSS. Shared retrieval, prechecks and output writes take 12.56 s at 1.22 GiB peak RSS. MLX model allocation and process RSS describe different scopes. Logical input tokens and request time include the measured costs of replayed requests. New request time depends on which condition populated the cache first and cannot be used to rank standalone runtimes. The four conditions represent 1,196 logical QA pairs. Exact input reuse avoids 232 answer calls and 509 judge calls by matching model revision, role, full prompt, decoding settings and seed. \repo{results/final_eval299_20261119_210500/comparison.json}{Per-condition records}.
 
 \runin{Efficiency choice} Inserting dates after retrieval preserves the index, context count and logical call budget. E5+dates adds 15,959 input tokens (2.55\%) and 1.24 logical request minutes (1.8\%) for 27 net additional answers judged correct at the same measured peak allocation. Amortized over the test set, this is about 591 input tokens and 2.8 seconds of logical request time per net additional judged-correct answer. Reply/date annotation adds 15,801 tokens for 26 net gains. The 4-bit model fits the local environment; we did not isolate its speed, memory or accuracy effects.
-\newpage
 \section{Failure analysis}\label{sec:analysis}
 \subsection{Two distinct levels of evidence}
 
@@ -251,9 +249,24 @@ Known omissions and suspected gaps total 65/96; only 29 have identified support 
 
 \subsection{Representative evidence trajectories}
 
-\runin{Group recovery (Finance temporal\_31)} Fusion uses similar fields from another project and answers July 16. Group scoring inserts the Regulatory Compliance Program's Msg\_15937 at rank 9, displacing an AML message. Posted July 17, it asks Ops to publish the final field map today once the backup owner is explicit. The answer becomes July 17, matching the reference.
+\begin{table}[!htbp]
+\small\centering
+\caption{Two evidence recoveries on dev128. Both reranked answers match their references. \repo{results/soft_rerank_20261118/analysis/review_cases.json}{Case records}.}\label{tab:rerank-cases}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+\textbf{Question} & \textbf{Matched content fusion} & \textbf{Full metadata reranker}\\
+\midrule
+\textbf{Speaker and phase}\newline Technology\newline user\_implicit\_26
+& Answers ``Security stamp'', the gating item from User\_4's Msg\_17520 (Define Requirements, rank 5).
+& Drops Msg\_17520 and adds User\_9's Msg\_9070 (Review Engine Implementation, rank 7). Answers ``Platform alignment on access patterns'', User\_9's gating item.\\[3pt]
+\textbf{Group}\newline Finance\newline temporal\_31
+& Includes AML project wording (Msg\_5922, rank 9) and answers July 16 for the Regulatory Compliance Program's field map.
+& Adds the Regulatory Compliance Program's Msg\_15937 at rank 9. On July 17 it asks Ops to publish the field map ``today, but only after backup-owner is explicit.'' Answers July 17.\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\runin{Speaker and phase recovery (Technology user\_implicit\_26)} ``I'' refers to User\_9. Fusion answers ``Security stamp'' from User\_4's Msg\_17520 (Define Requirements). Reranking adds User\_9's Msg\_9070 at rank 7 and drops Msg\_17520. The answer becomes ``Platform alignment on access patterns'', User\_9's gating item in Review Engine Implementation. Both speaker and phase bonuses apply; neither is isolated.
+Msg\_9070 receives speaker and phase bonuses. In the group case the reranker also adds Msg\_19110, which confirms Ops ownership. These are changes to the full context. Across dev128, the four gains are offset by four losses (Table~\ref{tab:3}).
 
 \runin{Evidence loss and use failure} Fusion and full reranking both omit the ordering instruction in Msg\_1926 (Technology multi\_hop\_13); the omission cannot be attributed to metadata alone. In Finance temporal\_34, Msg\_18926 moves from rank 7 to 3, yet the answer changes from the correct July 5 to July 25. This is a regression despite evidence being present, not a causal demonstration of position bias. \repo{results/soft_rerank_20261118/analysis/review_cases.json}{Case records}.
 
