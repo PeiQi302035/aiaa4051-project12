@@ -1,63 +1,46 @@
 # AIAA4051 Project 12 · Evidence Selection and Date Grounding
 
-We studied how language models retrieve and use evidence from long multi-party conversations. Our final method retrieves ten messages with E5 and adds absolute dates next to relative date expressions using each message's timestamp. It uses the same local 4-bit Qwen3-4B answer model and judge as the raw-context baseline.
+We studied how language models retrieve evidence from multi-party conversations in GroupMemBench. Our final system retrieves ten messages with E5 and annotates relative dates using each message's timestamp. The raw and annotated contexts use the same ordered messages, local 4-bit Qwen3-4B answer model, and judge.
 
-## Course deliverables
+**Course materials** · [Final report (PDF)](submission/COURSE_REPORT_FINAL.pdf) · [Final poster (56 × 86 cm, PDF)](submission/POSTER_FINAL.pdf)
 
-| Material | Open |
+## Main results
+
+| Held-out comparison | Original automated scores |
 | --- | --- |
-| Final English report | [Report PDF](submission/COURSE_REPORT_FINAL.pdf) |
-| Final English poster | [56 × 86 cm portrait poster PDF](submission/POSTER_FINAL.pdf) · [Printable PDF](submission/print/poster.pdf) |
-| Offline defense | [Download the standalone HTML](defense/demo/index.html) · [Backup PDF](defense/demo/DEFENSE_BACKUP.pdf) |
-| Rehearsal | [10-minute three-speaker English script and Q&A](defense/POSTER_SPEAKER_NOTES.md) · [Offline demo script](defense/OFFLINE_DEFENSE_SCRIPT.md) · [Offline demo speaker order](defense/DEFENSE_ROUTE.md) |
-| Reproduction | [Results and reproduction guide](docs/REPRODUCTION.md) · [Experiment archive index](results/README.md) |
+| Date annotation on fixed E5 contexts | **84/299 → 111/299**, +9.03 percentage points, paired 95% CI [+4.01, +14.05] |
+| Raw retrieval with the same answer and judge settings | BM25 **103/299**, E5 **84/299**, full metadata reranking **97/299** |
 
-On GitHub, use **Download raw file** on the rehearsal script or HTML file to save a local copy. The HTML presentation works offline. The [submission index](submission/README.md) groups the final deliverables. The [defense index](defense/README.md) groups the onsite materials.
+The full reranker's paired intervals against both raw baselines include zero. On the matched development comparison, metadata reranking and content fusion each scored 41/128, with four gains and four losses. The report describes the six question types, evidence cases, and the limits of the automated judge.
 
-## Main findings
+## Code review map
 
-| Comparison | Original automated results |
+| What to review | Start here |
 | --- | --- |
-| **Formal held-out** · Finance and Technology, 299 questions | E5 raw **84/299** → E5 with dates **111/299**, **+9.03 percentage points** (paired 95% CI **[+4.01, +14.05]**) |
-| Development · 128 questions | BM25 **41/128**, E5 **44/128**, matched content fusion **41/128**, full metadata reranker **41/128**. Reranking had four gains and four losses against matched fusion. |
-| Development backfill · 88 questions outside rule development | A **34/88** → C **35/88** (paired 95% CI **[-3.41, +5.68]** percentage points). Backfill remains a development diagnostic. |
-| Separate Healthcare transfer check · 130 questions | E5 raw **40/130** → E5 with dates **50/130** (paired 95% CI **[-0.77, +16.15]** percentage points). |
+| Content-only BM25 and E5 | [Retrievers](src/group_memory/retrieval.py) · [Retrieval entry point](scripts/run_retrieval.py) |
+| Speaker, group, phase, and responsibility cues | [Metadata scorer](src/group_memory/soft_rerank.py) · [Frozen weights](configs/soft_rerank_v1.json) · [299-question comparison](scripts/run_part3_eval299.py) |
+| Timestamp-based annotation and unchanged Top 10 | [Date annotation](scripts/prepare_date_annotation_qa.py) · [Paired context builder](scripts/prepare_final_eval299.py) · [Pipeline tests](tests/test_date_annotation_pipeline.py) |
+| QA, judge and verification | [Baseline prompt construction](scripts/run_qa.py) · [Paired QA runner](scripts/run_final_eval299.py) · [Independent date parser](src/group_memory/date_verification.py) |
+| Frozen inputs | [Baseline settings](configs/baseline.json) · [Question splits](data/splits/split_ids.json) · [Upstream provenance](vendor/provenance.json) |
 
-We reproduced BM25 and E5, tested speaker and group cues against matched content fusion, and isolated date annotation by holding the ten ordered messages fixed. Codex reviewed all 61 formal score flips and eight sampled agreements. The [AI review](reports/defense_20261120/reliability/CONCLUSION.md) and [deterministic date check](results/date_verification_20261121/REPORT.md) are reported separately from the original automated scores.
+## Run the tests
 
-## Repository map
+From the repository root, with Python 3.12 available:
 
-| Path | Contents |
-| --- | --- |
-| [submission/](submission/README.md) | Final report, poster and their sources |
-| [defense/](defense/README.md) | Offline presentation, backup and rehearsal materials |
-| [reports/](reports/README.md) | Paired evidence reviews and saved-result verifier |
-| [results/](results/README.md) | Frozen run manifests, saved answers, original grades and diagnostics |
-| [src/group_memory/](src/group_memory/) | Retrieval, metadata reranking, backfill and date-answer verification |
-| [scripts/](scripts/) · [configs/](configs/) | Experiment entry points and configurations |
-| [data/splits/](data/splits/) · [vendor/](vendor/) | Frozen question lists and upstream provenance |
-| [tests/](tests/) · [docs/](docs/) | Regression tests, environment setup and literature sources |
-
-## Verify saved results
-
-For the report and poster, the bundled records can be checked with Python 3.10+ and NumPy, without a model server or upstream download:
-
-```bash
-python submission/verify_evidence.py .
-python submission/check_calendar.py . --check
-```
-
-These checks cover the formal scores, paired intervals, resource costs, source-answer links and calendar subset definitions. The [submission guide](submission/README.md) documents the strict Healthcare denominator of 51 and the 52-question sensitivity analysis; the [revision notes](submission/IMPROVEMENT_NOTES.md) describe the final report and poster updates.
-
-For the original full verification suite, set up the pinned GroupMemBench checkout and project environment from the repository root. These checks do not load model weights or run inference.
-
-```bash
+```sh
 bash scripts/fetch_upstream.sh
-bash scripts/setup_environment.sh /path/to/python3.12
-.venv/bin/python -m unittest discover -s tests -q
-.venv/bin/python reports/submission_20261120/verify_saved_results.py
-audit_dir=$(mktemp -d)
-.venv/bin/python scripts/verify_date_answers.py --output-dir "$audit_dir/formal"
+bash scripts/setup_environment.sh python3.12
+PYTHONPATH=src .venv/bin/python -B -m unittest discover -s tests -q
 ```
 
-See the [reproduction guide](docs/REPRODUCTION.md) for model setup, retrieval and QA commands, and exact input records. Upstream benchmark code is MIT-licensed and its conversation data is CC BY 4.0. The split uses seed 42 and searches 30,000 historical messages per main domain. Model weights, the benchmark corpus and rebuildable indexes are set up locally. [Environment details](docs/MODELS_AND_ENVIRONMENT.md)
+The tests use the pinned GroupMemBench source and dataset and make no model calls. To try BM25 retrieval alone after setup:
+
+```sh
+.venv/bin/python -B scripts/run_retrieval.py --method bm25 --domains Finance --split dev --limit 2
+```
+
+Dense retrieval uses local E5 weights fetched by [download_embedding.py](scripts/download_embedding.py). The QA runners require the model settings in [baseline.json](configs/baseline.json). GroupMemBench publishes its benchmark code under MIT and its synthetic conversation data under CC BY 4.0. [Pinned upstream source and data](https://github.com/UCSB-NLP-Chang/GroupMemBench/tree/461f00c3e8a1a4a3a2ed5814b729014502c4702f)
+
+## Check archived results
+
+The report links to immutable Git commits for the archived Finance/Technology scores, representative cases, and date audits. Use the [archived reproduction guide](https://github.com/PeiQi302035/aiaa4051-project12/blob/8d1a37f7c59c1df512421845adc465727308bd79/docs/REPRODUCTION.md) in a separate checkout of that revision to replay those summaries. The frozen Part 3 runner is available above for review. Its preparation and exact request reuse require the original run inputs, local weights and caches. Detailed Part 3 outputs are in the team's local experiment archive.

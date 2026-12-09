@@ -1,6 +1,0 @@
-{
-  "matched_original_A": 29,
-  "ordered_context_text_same": true,
-  "original_A_sha256": "ec65e3891c6ba650b98912cff34faee495ffc4f45164c1518ba409d6efa13e45",
-  "command": "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_conditional_backfill.py verify --run-dir results/dev_conditional_backfill_20261120_151947"
-}

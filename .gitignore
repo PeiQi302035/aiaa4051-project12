@@ -1,50 +1,18 @@
-.venv/
-.venv-mlx/
+.venv*/
 .env
-__pycache__/
-*.pyc
-*.egg-info/
-.DS_Store
-models/*
-!models/.gitkeep
-stores/*
-!stores/.gitkeep
-results/*
-!results/.gitkeep
-!results/README.md
-logs/*
-!logs/.gitkeep
-
-# Upstream and generated artifacts are fetched or rebuilt locally.
-/vendor/GroupMemBench/
-/data/processed/*
-!/data/processed/.gitkeep
 .env.*
 !.env.example
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
 
-# New report outputs stay ignored until deliberately selected for the course archive.
-/reports/*
-!/reports/README.md
-!/reports/submission_20261120/
-/reports/submission_20261120/*
-!/reports/submission_20261120/*.py
-!/reports/defense_20261120/
-/reports/defense_20261120/*
-!/reports/defense_20261120/*.py
-!/reports/defense_20261120/*.cjs
-!/reports/defense_20261120/demo_source.html
-
-# Archived date verification and Healthcare validation. Keep replay databases and logs local.
-!/results/date_verification_20261121/
-!/results/healthcare_date_validation_20261121/
-/results/healthcare_date_validation_20261121/*.log
-/results/healthcare_date_validation_20261121/qa.lock
-/results/healthcare_date_validation_20261121/qa.sqlite3*
-!/reports/submission_20261120/WORKFLOW.svg
-/results/.date-audit-release.*/
-
-# Development-only event retrieval closeout. Checkpoints and console logs stay local.
-!/results/event_memory_closeout_20261125/
-/results/event_memory_closeout_20261125/*.log
-/results/event_memory_closeout_20261125/qa.lock
-/results/event_memory_closeout_20261125/qa.sqlite3*
+# Local datasets, model weights, indexes, outputs, and presentation files.
+/vendor/GroupMemBench/
+/data/processed/
+/models/
+/stores/
+/logs/
+/reports/
+/results/
+/defense/

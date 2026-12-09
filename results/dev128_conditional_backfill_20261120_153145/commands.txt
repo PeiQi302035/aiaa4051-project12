@@ -1,6 +1,0 @@
-/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_dev128_backfill_validation.py freeze --run-dir results/dev128_conditional_backfill_20261120_153145
-/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_dev128_backfill_validation.py retrieve --run-dir results/dev128_conditional_backfill_20261120_153145
-/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_dev128_backfill_validation.py prepare-qa --run-dir results/dev128_conditional_backfill_20261120_153145
-.venv-mlx/bin/python scripts/measure_command.py --output results/dev128_conditional_backfill_20261120_153145/process_resources.json --log results/dev128_conditional_backfill_20261120_153145/qa.log -- .venv/bin/python scripts/run_dev128_backfill_validation.py run --run-dir results/dev128_conditional_backfill_20261120_153145
-/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/summarize_dev128_backfill_validation.py --run-dir results/dev128_conditional_backfill_20261120_153145
-.venv/bin/python -m unittest discover -s tests
