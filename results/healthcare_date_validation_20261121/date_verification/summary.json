@@ -1,0 +1,172 @@
+{
+  "official_automated_judge": {
+    "n": 130,
+    "raw": 40,
+    "annotation": 50,
+    "both_correct": 30,
+    "both_wrong": 70,
+    "annotation_only": 20,
+    "raw_only": 10,
+    "delta_pp": 7.6923076923076925
+  },
+  "paired_95_ci_pp": [
+    -0.7692307692307693,
+    16.153846153846153
+  ],
+  "pipeline_integrity": {
+    "verified_question_pairs": 130,
+    "messages_per_condition": 10,
+    "ordered_ids": "identical",
+    "original_text": "preserved by trace replay",
+    "verified_answer_request_hashes": 260
+  },
+  "bootstrap": {
+    "seed": 299211,
+    "draws": 50000,
+    "unit": "question"
+  },
+  "automated_by_type": {
+    "abstention": {
+      "n": 19,
+      "raw": 12,
+      "annotation": 10,
+      "both_correct": 9,
+      "both_wrong": 6,
+      "annotation_only": 1,
+      "raw_only": 3,
+      "delta_pp": -10.526315789473685,
+      "paired_95_ci_pp": [
+        -31.57894736842105,
+        10.526315789473685
+      ]
+    },
+    "knowledge_update": {
+      "n": 17,
+      "raw": 6,
+      "annotation": 3,
+      "both_correct": 3,
+      "both_wrong": 11,
+      "annotation_only": 0,
+      "raw_only": 3,
+      "delta_pp": -17.647058823529413,
+      "paired_95_ci_pp": [
+        -35.294117647058826,
+        0.0
+      ]
+    },
+    "multi_hop": {
+      "n": 48,
+      "raw": 12,
+      "annotation": 19,
+      "both_correct": 9,
+      "both_wrong": 26,
+      "annotation_only": 10,
+      "raw_only": 3,
+      "delta_pp": 14.583333333333334,
+      "paired_95_ci_pp": [
+        0.0,
+        29.166666666666668
+      ]
+    },
+    "temporal": {
+      "n": 37,
+      "raw": 8,
+      "annotation": 16,
+      "both_correct": 7,
+      "both_wrong": 20,
+      "annotation_only": 9,
+      "raw_only": 1,
+      "delta_pp": 21.62162162162162,
+      "paired_95_ci_pp": [
+        5.405405405405405,
+        37.83783783783784
+      ]
+    },
+    "term_ambiguity": {
+      "n": 7,
+      "raw": 1,
+      "annotation": 1,
+      "both_correct": 1,
+      "both_wrong": 6,
+      "annotation_only": 0,
+      "raw_only": 0,
+      "delta_pp": 0.0,
+      "paired_95_ci_pp": null
+    },
+    "user_implicit": {
+      "n": 2,
+      "raw": 1,
+      "annotation": 1,
+      "both_correct": 1,
+      "both_wrong": 1,
+      "annotation_only": 0,
+      "raw_only": 0,
+      "delta_pp": 0.0,
+      "paired_95_ci_pp": null
+    }
+  },
+  "annotation": {
+    "questions_with_insertions": 129,
+    "messages_with_insertions": 669,
+    "total_insertions": 741
+  },
+  "date_eligibility": {
+    "compound_or_time_specific_question": 1,
+    "eligible": 51,
+    "reference_free_text_time_or_qualified_answer": 78
+  },
+  "eligible": 51,
+  "date_scored": {
+    "raw": {
+      "parsed": 33,
+      "correct": 9,
+      "judge_disagreements": 0,
+      "unparsed_reasons": {
+        "free_text_time_or_qualified_answer": 11,
+        "missing_four_digit_year": 2,
+        "multiple_date_expressions": 1,
+        "relative_date_without_anchor": 4
+      }
+    },
+    "annotation": {
+      "parsed": 44,
+      "correct": 22,
+      "judge_disagreements": 0,
+      "unparsed_reasons": {
+        "free_text_time_or_qualified_answer": 6,
+        "multiple_date_expressions": 1
+      }
+    }
+  },
+  "date_paired": {
+    "n": 31,
+    "raw": 9,
+    "annotation": 16,
+    "both_correct": 8,
+    "both_wrong": 14,
+    "annotation_only": 8,
+    "raw_only": 1,
+    "delta_pp": 22.580645161290324
+  },
+  "automated_flip_verification_coverage": {
+    "both_calendar_values_verified": 9,
+    "one_or_both_answers_unverified": 6,
+    "reference_or_question_outside_rule": 15
+  },
+  "ai_reviewed_questions": 0,
+  "ai_unresolved": [],
+  "human_review": "not_performed_in_this_audit",
+  "inputs_sha256": {
+    "results/healthcare_date_validation_20261121/run_manifest.json": "0cb91a93cd79355e83444cca317c90a6edd53192f6b7e8a73478a1c9aaa2c2c1",
+    "results/healthcare_date_validation_20261121/reference_answers.json": "19153ce4d6dbfd140a26bb83303041bf2cec482f1a0cd94a9c8159e9b907b035",
+    "results/healthcare_date_validation_20261121/annotation_trace.json": "59cac0dac34b65e1e0f420d09f872b45a1397227f6cb762c0160f6131014c9fb",
+    "results/healthcare_date_validation_20261121/baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "results/healthcare_date_validation_20261121/agent_system.txt": "c2019778844ba90e854d80bf25a9a0a316c50538acb9c12ce6dd070b7013865d",
+    "results/healthcare_date_validation_20261121/qa_dense.jsonl": "fb922a58505b827c4b0a8ffb8b011e1066f87ba22a01c93d7a213a69ae7f7ba2",
+    "results/healthcare_date_validation_20261121/qa_dense_inline.jsonl": "ef508acef331323e9fe3e7cfd3ad340608fab5b743478d56b79a43585f701a9d",
+    "results/healthcare_date_validation_20261121/retrieval_dense.jsonl": "ac80cd792d3ee5f13ced7e944724998d21f8c3dc9c696bee70f2225f14aee4b0",
+    "results/healthcare_date_validation_20261121/retrieval_dense_inline.jsonl": "0711b041001df0a8e76ce545237071dc11ebd3b014bbf842aa9a808833e6ebfd",
+    "src/group_memory/date_verification.py": "b6cd0824cd15a9477906914e0ebb6e6fdb0ad50edaf9f5edf8a2d33cebc871fd",
+    "scripts/verify_date_answers.py": "b85ffa064796f0744c70d20b927cf8a1591de07d73a6613c159b6989f3476823"
+  }
+}

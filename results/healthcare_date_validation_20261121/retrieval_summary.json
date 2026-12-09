@@ -1,0 +1,10 @@
+{
+  "index_build_seconds": 49.01690929196775,
+  "embedding_cache_hit": false,
+  "device": "mps",
+  "preparation_seconds": 51.45145220903214,
+  "questions": 130,
+  "questions_annotated": 129,
+  "max_agent_prompt_tokens": 1553,
+  "max_judge_prefix_tokens": 163
+}

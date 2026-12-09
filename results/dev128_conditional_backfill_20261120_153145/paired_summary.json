@@ -1,0 +1,872 @@
+{
+  "command": "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/summarize_dev128_backfill_validation.py --run-dir results/dev128_conditional_backfill_20261120_153145",
+  "automatic": {
+    "main": {
+      "all": {
+        "n": 88,
+        "A_correct": 34,
+        "C_correct": 35,
+        "A_accuracy": 0.38636363636363635,
+        "C_accuracy": 0.3977272727272727,
+        "A_only": 2,
+        "C_only": 3,
+        "both_correct": 32,
+        "both_wrong": 51,
+        "delta_pp": 1.1363636363636365,
+        "paired_bootstrap_95_pp": [
+          -3.409090909090909,
+          5.681818181818182
+        ],
+        "triggered": 17,
+        "changed": 17
+      },
+      "abstention": {
+        "n": 9,
+        "A_correct": 6,
+        "C_correct": 6,
+        "A_accuracy": 0.6666666666666666,
+        "C_accuracy": 0.6666666666666666,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 6,
+        "both_wrong": 3,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      },
+      "knowledge_update": {
+        "n": 13,
+        "A_correct": 3,
+        "C_correct": 3,
+        "A_accuracy": 0.23076923076923078,
+        "C_accuracy": 0.23076923076923078,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 3,
+        "both_wrong": 10,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 4,
+        "changed": 4
+      },
+      "multi_hop": {
+        "n": 22,
+        "A_correct": 12,
+        "C_correct": 12,
+        "A_accuracy": 0.5454545454545454,
+        "C_accuracy": 0.5454545454545454,
+        "A_only": 2,
+        "C_only": 2,
+        "both_correct": 10,
+        "both_wrong": 8,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          -18.181818181818183,
+          18.181818181818183
+        ],
+        "triggered": 4,
+        "changed": 4
+      },
+      "temporal": {
+        "n": 9,
+        "A_correct": 2,
+        "C_correct": 3,
+        "A_accuracy": 0.2222222222222222,
+        "C_accuracy": 0.3333333333333333,
+        "A_only": 0,
+        "C_only": 1,
+        "both_correct": 2,
+        "both_wrong": 6,
+        "delta_pp": 11.11111111111111,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          33.333333333333336
+        ],
+        "triggered": 3,
+        "changed": 3
+      },
+      "term_ambiguity": {
+        "n": 25,
+        "A_correct": 5,
+        "C_correct": 5,
+        "A_accuracy": 0.2,
+        "C_accuracy": 0.2,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 5,
+        "both_wrong": 20,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      },
+      "user_implicit": {
+        "n": 10,
+        "A_correct": 6,
+        "C_correct": 6,
+        "A_accuracy": 0.6,
+        "C_accuracy": 0.6,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 6,
+        "both_wrong": 4,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      }
+    },
+    "full": {
+      "all": {
+        "n": 128,
+        "A_correct": 48,
+        "C_correct": 51,
+        "A_accuracy": 0.375,
+        "C_accuracy": 0.3984375,
+        "A_only": 3,
+        "C_only": 6,
+        "both_correct": 45,
+        "both_wrong": 74,
+        "delta_pp": 2.34375,
+        "paired_bootstrap_95_pp": [
+          -2.34375,
+          7.03125
+        ],
+        "triggered": 26,
+        "changed": 26
+      },
+      "abstention": {
+        "n": 17,
+        "A_correct": 11,
+        "C_correct": 11,
+        "A_accuracy": 0.6470588235294118,
+        "C_accuracy": 0.6470588235294118,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 11,
+        "both_wrong": 6,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      },
+      "knowledge_update": {
+        "n": 21,
+        "A_correct": 7,
+        "C_correct": 6,
+        "A_accuracy": 0.3333333333333333,
+        "C_accuracy": 0.2857142857142857,
+        "A_only": 1,
+        "C_only": 0,
+        "both_correct": 6,
+        "both_wrong": 14,
+        "delta_pp": -4.761904761904762,
+        "paired_bootstrap_95_pp": [
+          -14.285714285714286,
+          0.0
+        ],
+        "triggered": 7,
+        "changed": 7
+      },
+      "multi_hop": {
+        "n": 26,
+        "A_correct": 13,
+        "C_correct": 13,
+        "A_accuracy": 0.5,
+        "C_accuracy": 0.5,
+        "A_only": 2,
+        "C_only": 2,
+        "both_correct": 11,
+        "both_wrong": 11,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          -15.384615384615385,
+          15.384615384615385
+        ],
+        "triggered": 5,
+        "changed": 5
+      },
+      "temporal": {
+        "n": 25,
+        "A_correct": 5,
+        "C_correct": 9,
+        "A_accuracy": 0.2,
+        "C_accuracy": 0.36,
+        "A_only": 0,
+        "C_only": 4,
+        "both_correct": 5,
+        "both_wrong": 16,
+        "delta_pp": 16.0,
+        "paired_bootstrap_95_pp": [
+          4.0,
+          32.0
+        ],
+        "triggered": 8,
+        "changed": 8
+      },
+      "term_ambiguity": {
+        "n": 27,
+        "A_correct": 5,
+        "C_correct": 5,
+        "A_accuracy": 0.18518518518518517,
+        "C_accuracy": 0.18518518518518517,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 5,
+        "both_wrong": 22,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      },
+      "user_implicit": {
+        "n": 12,
+        "A_correct": 7,
+        "C_correct": 7,
+        "A_accuracy": 0.5833333333333334,
+        "C_accuracy": 0.5833333333333334,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 7,
+        "both_wrong": 5,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      }
+    },
+    "exposed": {
+      "all": {
+        "n": 40,
+        "A_correct": 14,
+        "C_correct": 16,
+        "A_accuracy": 0.35,
+        "C_accuracy": 0.4,
+        "A_only": 1,
+        "C_only": 3,
+        "both_correct": 13,
+        "both_wrong": 23,
+        "delta_pp": 5.0,
+        "paired_bootstrap_95_pp": [
+          -5.0,
+          15.0
+        ],
+        "triggered": 9,
+        "changed": 9
+      },
+      "abstention": {
+        "n": 8,
+        "A_correct": 5,
+        "C_correct": 5,
+        "A_accuracy": 0.625,
+        "C_accuracy": 0.625,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 5,
+        "both_wrong": 3,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 0,
+        "changed": 0
+      },
+      "knowledge_update": {
+        "n": 8,
+        "A_correct": 4,
+        "C_correct": 3,
+        "A_accuracy": 0.5,
+        "C_accuracy": 0.375,
+        "A_only": 1,
+        "C_only": 0,
+        "both_correct": 3,
+        "both_wrong": 4,
+        "delta_pp": -12.5,
+        "paired_bootstrap_95_pp": [
+          -37.5,
+          0.0
+        ],
+        "triggered": 3,
+        "changed": 3
+      },
+      "multi_hop": {
+        "n": 4,
+        "A_correct": 1,
+        "C_correct": 1,
+        "A_accuracy": 0.25,
+        "C_accuracy": 0.25,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 1,
+        "both_wrong": 3,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 1,
+        "changed": 1
+      },
+      "temporal": {
+        "n": 16,
+        "A_correct": 3,
+        "C_correct": 6,
+        "A_accuracy": 0.1875,
+        "C_accuracy": 0.375,
+        "A_only": 0,
+        "C_only": 3,
+        "both_correct": 3,
+        "both_wrong": 10,
+        "delta_pp": 18.75,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          37.5
+        ],
+        "triggered": 5,
+        "changed": 5
+      },
+      "term_ambiguity": {
+        "n": 2,
+        "A_correct": 0,
+        "C_correct": 0,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 2,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 0,
+        "changed": 0
+      },
+      "user_implicit": {
+        "n": 2,
+        "A_correct": 1,
+        "C_correct": 1,
+        "A_accuracy": 0.5,
+        "C_accuracy": 0.5,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 1,
+        "both_wrong": 1,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 0,
+        "changed": 0
+      }
+    },
+    "changed": {
+      "all": {
+        "n": 26,
+        "A_correct": 5,
+        "C_correct": 8,
+        "A_accuracy": 0.19230769230769232,
+        "C_accuracy": 0.3076923076923077,
+        "A_only": 3,
+        "C_only": 6,
+        "both_correct": 2,
+        "both_wrong": 15,
+        "delta_pp": 11.538461538461538,
+        "paired_bootstrap_95_pp": [
+          -11.538461538461538,
+          34.61538461538461
+        ],
+        "triggered": 26,
+        "changed": 26
+      },
+      "abstention": {
+        "n": 2,
+        "A_correct": 2,
+        "C_correct": 2,
+        "A_accuracy": 1.0,
+        "C_accuracy": 1.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 2,
+        "both_wrong": 0,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      },
+      "knowledge_update": {
+        "n": 7,
+        "A_correct": 1,
+        "C_correct": 0,
+        "A_accuracy": 0.14285714285714285,
+        "C_accuracy": 0.0,
+        "A_only": 1,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 6,
+        "delta_pp": -14.285714285714286,
+        "paired_bootstrap_95_pp": [
+          -42.857142857142854,
+          0.0
+        ],
+        "triggered": 7,
+        "changed": 7
+      },
+      "multi_hop": {
+        "n": 5,
+        "A_correct": 2,
+        "C_correct": 2,
+        "A_accuracy": 0.4,
+        "C_accuracy": 0.4,
+        "A_only": 2,
+        "C_only": 2,
+        "both_correct": 0,
+        "both_wrong": 1,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          -80.0,
+          80.0
+        ],
+        "triggered": 5,
+        "changed": 5
+      },
+      "temporal": {
+        "n": 8,
+        "A_correct": 0,
+        "C_correct": 4,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.5,
+        "A_only": 0,
+        "C_only": 4,
+        "both_correct": 0,
+        "both_wrong": 4,
+        "delta_pp": 50.0,
+        "paired_bootstrap_95_pp": [
+          12.5,
+          87.5
+        ],
+        "triggered": 8,
+        "changed": 8
+      },
+      "term_ambiguity": {
+        "n": 2,
+        "A_correct": 0,
+        "C_correct": 0,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 2,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      },
+      "user_implicit": {
+        "n": 2,
+        "A_correct": 0,
+        "C_correct": 0,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 2,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      }
+    },
+    "main_changed": {
+      "all": {
+        "n": 17,
+        "A_correct": 4,
+        "C_correct": 5,
+        "A_accuracy": 0.23529411764705882,
+        "C_accuracy": 0.29411764705882354,
+        "A_only": 2,
+        "C_only": 3,
+        "both_correct": 2,
+        "both_wrong": 10,
+        "delta_pp": 5.882352941176471,
+        "paired_bootstrap_95_pp": [
+          -17.647058823529413,
+          29.41176470588235
+        ],
+        "triggered": 17,
+        "changed": 17
+      },
+      "abstention": {
+        "n": 2,
+        "A_correct": 2,
+        "C_correct": 2,
+        "A_accuracy": 1.0,
+        "C_accuracy": 1.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 2,
+        "both_wrong": 0,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      },
+      "knowledge_update": {
+        "n": 4,
+        "A_correct": 0,
+        "C_correct": 0,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 4,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 4,
+        "changed": 4
+      },
+      "multi_hop": {
+        "n": 4,
+        "A_correct": 2,
+        "C_correct": 2,
+        "A_accuracy": 0.5,
+        "C_accuracy": 0.5,
+        "A_only": 2,
+        "C_only": 2,
+        "both_correct": 0,
+        "both_wrong": 0,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          -100.0,
+          100.0
+        ],
+        "triggered": 4,
+        "changed": 4
+      },
+      "temporal": {
+        "n": 3,
+        "A_correct": 0,
+        "C_correct": 1,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.3333333333333333,
+        "A_only": 0,
+        "C_only": 1,
+        "both_correct": 0,
+        "both_wrong": 2,
+        "delta_pp": 33.333333333333336,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          100.0
+        ],
+        "triggered": 3,
+        "changed": 3
+      },
+      "term_ambiguity": {
+        "n": 2,
+        "A_correct": 0,
+        "C_correct": 0,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 2,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      },
+      "user_implicit": {
+        "n": 2,
+        "A_correct": 0,
+        "C_correct": 0,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 2,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 2,
+        "changed": 2
+      }
+    },
+    "exposed_changed": {
+      "all": {
+        "n": 9,
+        "A_correct": 1,
+        "C_correct": 3,
+        "A_accuracy": 0.1111111111111111,
+        "C_accuracy": 0.3333333333333333,
+        "A_only": 1,
+        "C_only": 3,
+        "both_correct": 0,
+        "both_wrong": 5,
+        "delta_pp": 22.22222222222222,
+        "paired_bootstrap_95_pp": [
+          -22.22222222222222,
+          66.66666666666667
+        ],
+        "triggered": 9,
+        "changed": 9
+      },
+      "abstention": {
+        "n": 0
+      },
+      "knowledge_update": {
+        "n": 3,
+        "A_correct": 1,
+        "C_correct": 0,
+        "A_accuracy": 0.3333333333333333,
+        "C_accuracy": 0.0,
+        "A_only": 1,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 2,
+        "delta_pp": -33.333333333333336,
+        "paired_bootstrap_95_pp": [
+          -100.0,
+          0.0
+        ],
+        "triggered": 3,
+        "changed": 3
+      },
+      "multi_hop": {
+        "n": 1,
+        "A_correct": 0,
+        "C_correct": 0,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.0,
+        "A_only": 0,
+        "C_only": 0,
+        "both_correct": 0,
+        "both_wrong": 1,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "triggered": 1,
+        "changed": 1
+      },
+      "temporal": {
+        "n": 5,
+        "A_correct": 0,
+        "C_correct": 3,
+        "A_accuracy": 0.0,
+        "C_accuracy": 0.6,
+        "A_only": 0,
+        "C_only": 3,
+        "both_correct": 0,
+        "both_wrong": 2,
+        "delta_pp": 60.0,
+        "paired_bootstrap_95_pp": [
+          20.0,
+          100.0
+        ],
+        "triggered": 5,
+        "changed": 5
+      },
+      "term_ambiguity": {
+        "n": 0
+      },
+      "user_implicit": {
+        "n": 0
+      }
+    }
+  },
+  "AI_review_changed_only": {
+    "main": {
+      "reviewed_changed": 17,
+      "C_only": 3,
+      "A_only": 1,
+      "net_confirmed": 2,
+      "unresolved": 0,
+      "original_sufficient_changed": 4,
+      "sufficient_to_partial_or_missing": 1,
+      "abstention_regressions": 0,
+      "review_outcomes": {
+        "拒答保持": 2,
+        "补位后仍缺直接证据": 4,
+        "补证据后答对": 2,
+        "裁判或参考答案争议": 1,
+        "补充佐证后答对": 1,
+        "补到局部线索仍答错": 2,
+        "补证据后仍答错": 3,
+        "充足证据未用全": 1,
+        "挤掉必要证据": 1
+      }
+    },
+    "full": {
+      "reviewed_changed": 26,
+      "C_only": 6,
+      "A_only": 1,
+      "net_confirmed": 5,
+      "unresolved": 0,
+      "original_sufficient_changed": 5,
+      "sufficient_to_partial_or_missing": 1,
+      "abstention_regressions": 0,
+      "review_outcomes": {
+        "拒答保持": 2,
+        "补位后仍缺直接证据": 7,
+        "补证据后答对": 4,
+        "补证据后仍答错": 4,
+        "裁判或参考答案争议": 2,
+        "补充佐证后答对": 2,
+        "补到局部线索仍答错": 3,
+        "充足证据未用全": 1,
+        "挤掉必要证据": 1
+      }
+    },
+    "exposed": {
+      "reviewed_changed": 9,
+      "C_only": 3,
+      "A_only": 0,
+      "net_confirmed": 3,
+      "unresolved": 0,
+      "original_sufficient_changed": 1,
+      "sufficient_to_partial_or_missing": 0,
+      "abstention_regressions": 0,
+      "review_outcomes": {
+        "补位后仍缺直接证据": 3,
+        "补证据后仍答错": 1,
+        "补证据后答对": 2,
+        "裁判或参考答案争议": 1,
+        "补到局部线索仍答错": 1,
+        "补充佐证后答对": 1
+      }
+    },
+    "changed": {
+      "reviewed_changed": 26,
+      "C_only": 6,
+      "A_only": 1,
+      "net_confirmed": 5,
+      "unresolved": 0,
+      "original_sufficient_changed": 5,
+      "sufficient_to_partial_or_missing": 1,
+      "abstention_regressions": 0,
+      "review_outcomes": {
+        "拒答保持": 2,
+        "补位后仍缺直接证据": 7,
+        "补证据后答对": 4,
+        "补证据后仍答错": 4,
+        "裁判或参考答案争议": 2,
+        "补充佐证后答对": 2,
+        "补到局部线索仍答错": 3,
+        "充足证据未用全": 1,
+        "挤掉必要证据": 1
+      }
+    },
+    "main_changed": {
+      "reviewed_changed": 17,
+      "C_only": 3,
+      "A_only": 1,
+      "net_confirmed": 2,
+      "unresolved": 0,
+      "original_sufficient_changed": 4,
+      "sufficient_to_partial_or_missing": 1,
+      "abstention_regressions": 0,
+      "review_outcomes": {
+        "拒答保持": 2,
+        "补位后仍缺直接证据": 4,
+        "补证据后答对": 2,
+        "裁判或参考答案争议": 1,
+        "补充佐证后答对": 1,
+        "补到局部线索仍答错": 2,
+        "补证据后仍答错": 3,
+        "充足证据未用全": 1,
+        "挤掉必要证据": 1
+      }
+    },
+    "exposed_changed": {
+      "reviewed_changed": 9,
+      "C_only": 3,
+      "A_only": 0,
+      "net_confirmed": 3,
+      "unresolved": 0,
+      "original_sufficient_changed": 1,
+      "sufficient_to_partial_or_missing": 0,
+      "abstention_regressions": 0,
+      "review_outcomes": {
+        "补位后仍缺直接证据": 3,
+        "补证据后仍答错": 1,
+        "补证据后答对": 2,
+        "裁判或参考答案争议": 1,
+        "补到局部线索仍答错": 1,
+        "补充佐证后答对": 1
+      }
+    }
+  },
+  "bootstrap": {
+    "replicates": 20000,
+    "seed": 42128,
+    "level": 0.95,
+    "resampling": "paired UIDs within each reported row"
+  },
+  "answer_truncations": {
+    "A": 0,
+    "C": 0
+  },
+  "judge_truncations": {
+    "A": 0,
+    "C": 0
+  },
+  "unclear_judges": {
+    "A": 0,
+    "C": 0
+  },
+  "audit_sha256": {
+    "ai_context_review.tsv": "a8e38a7f6ad4b206bebb72d441e612a01d37d442456da28b1a3d4f61ce6d026d",
+    "ai_answer_review.tsv": "fcc211afe5ccba7175bd69eccc97a80780065944c1e9fc5fcefac9a1ea28eaf1"
+  }
+}

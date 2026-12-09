@@ -1,0 +1,5 @@
+.venv-mlx/bin/python scripts/manage_mlx_server.py start
+.venv/bin/python -B scripts/run_part3_eval299.py freeze --run-dir results/part3_eval299_20261208
+.venv/bin/python -B scripts/run_part3_eval299.py prepare --run-dir results/part3_eval299_20261208
+.venv/bin/python -B scripts/run_part3_eval299.py qa --run-dir results/part3_eval299_20261208
+.venv/bin/python -B scripts/run_part3_eval299.py summarize --run-dir results/part3_eval299_20261208

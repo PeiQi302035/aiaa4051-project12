@@ -1,0 +1,28 @@
+{
+  "domains": {
+    "Finance": {
+      "eval_questions": 149,
+      "date_rule_reorders": 7,
+      "dev_prompts_reproduced": 64,
+      "corpus_messages": 30000,
+      "cache_hit": true,
+      "setup_seconds": 0.32429779204539955,
+      "shared_e5_seconds": 1.6413393425755203,
+      "reply_and_date_seconds": 0.3707841648720205,
+      "annotation_seconds": 0.04585162887815386
+    },
+    "Technology": {
+      "eval_questions": 150,
+      "date_rule_reorders": 1,
+      "dev_prompts_reproduced": 64,
+      "corpus_messages": 30000,
+      "cache_hit": true,
+      "setup_seconds": 0.35999545792583376,
+      "shared_e5_seconds": 2.017074867268093,
+      "reply_and_date_seconds": 0.4482962059555575,
+      "annotation_seconds": 0.058308542356826365
+    }
+  },
+  "peak_agent_input_tokens": 2373,
+  "max_judge_prefix_tokens": 176
+}

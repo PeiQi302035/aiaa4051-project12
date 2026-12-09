@@ -1,0 +1,722 @@
+{
+  "final_questions": 299,
+  "logical_predictions": 1196,
+  "verdict_disagreement_questions": 82,
+  "conditions": {
+    "dense": {
+      "correct": 84,
+      "total": 299,
+      "accuracy": 0.2809364548494983,
+      "bracket_pairs_removed": 120,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "judge_unclear": 0,
+      "breakdown": {
+        "domain": {
+          "Finance": {
+            "correct": 47,
+            "total": 149,
+            "accuracy": 0.31543624161073824
+          },
+          "Technology": {
+            "correct": 37,
+            "total": 150,
+            "accuracy": 0.24666666666666667
+          }
+        },
+        "question_type": {
+          "abstention": {
+            "correct": 22,
+            "total": 40,
+            "accuracy": 0.55
+          },
+          "knowledge_update": {
+            "correct": 7,
+            "total": 47,
+            "accuracy": 0.14893617021276595
+          },
+          "multi_hop": {
+            "correct": 19,
+            "total": 63,
+            "accuracy": 0.30158730158730157
+          },
+          "temporal": {
+            "correct": 12,
+            "total": 57,
+            "accuracy": 0.21052631578947367
+          },
+          "term_ambiguity": {
+            "correct": 13,
+            "total": 61,
+            "accuracy": 0.21311475409836064
+          },
+          "user_implicit": {
+            "correct": 11,
+            "total": 31,
+            "accuracy": 0.3548387096774194
+          }
+        }
+      },
+      "resources": {
+        "agent": {
+          "logical": {
+            "requests": 299,
+            "request_seconds": 3120.2590567872394,
+            "input_tokens": 581239,
+            "output_tokens": 59574,
+            "peak_mlx_allocated_bytes": 3024920988,
+            "peak_model_process_rss_bytes": 69304320
+          },
+          "new": {
+            "requests": 299,
+            "request_seconds": 3120.2590567872394,
+            "input_tokens": 581239,
+            "output_tokens": 59574,
+            "peak_mlx_allocated_bytes": 3024920988,
+            "peak_model_process_rss_bytes": 69304320
+          },
+          "replayed_requests": 0
+        },
+        "judge": {
+          "logical": {
+            "requests": 299,
+            "request_seconds": 971.2544332424877,
+            "input_tokens": 45617,
+            "output_tokens": 28144,
+            "peak_mlx_allocated_bytes": 2754380004,
+            "peak_model_process_rss_bytes": 69271552
+          },
+          "new": {
+            "requests": 299,
+            "request_seconds": 971.2544332424877,
+            "input_tokens": 45617,
+            "output_tokens": 28144,
+            "peak_mlx_allocated_bytes": 2754380004,
+            "peak_model_process_rss_bytes": 69271552
+          },
+          "replayed_requests": 0
+        }
+      }
+    },
+    "reply_phase_action_date": {
+      "correct": 81,
+      "total": 299,
+      "accuracy": 0.2709030100334448,
+      "bracket_pairs_removed": 119,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "judge_unclear": 0,
+      "breakdown": {
+        "domain": {
+          "Finance": {
+            "correct": 43,
+            "total": 149,
+            "accuracy": 0.28859060402684567
+          },
+          "Technology": {
+            "correct": 38,
+            "total": 150,
+            "accuracy": 0.25333333333333335
+          }
+        },
+        "question_type": {
+          "abstention": {
+            "correct": 17,
+            "total": 40,
+            "accuracy": 0.425
+          },
+          "knowledge_update": {
+            "correct": 8,
+            "total": 47,
+            "accuracy": 0.1702127659574468
+          },
+          "multi_hop": {
+            "correct": 22,
+            "total": 63,
+            "accuracy": 0.3492063492063492
+          },
+          "temporal": {
+            "correct": 12,
+            "total": 57,
+            "accuracy": 0.21052631578947367
+          },
+          "term_ambiguity": {
+            "correct": 11,
+            "total": 61,
+            "accuracy": 0.18032786885245902
+          },
+          "user_implicit": {
+            "correct": 11,
+            "total": 31,
+            "accuracy": 0.3548387096774194
+          }
+        }
+      },
+      "resources": {
+        "agent": {
+          "logical": {
+            "requests": 299,
+            "request_seconds": 3109.822228662204,
+            "input_tokens": 579436,
+            "output_tokens": 59178,
+            "peak_mlx_allocated_bytes": 3024920988,
+            "peak_model_process_rss_bytes": 69386240
+          },
+          "new": {
+            "requests": 196,
+            "request_seconds": 2070.6074578325497,
+            "input_tokens": 371633,
+            "output_tokens": 40197,
+            "peak_mlx_allocated_bytes": 3024920548,
+            "peak_model_process_rss_bytes": 69386240
+          },
+          "replayed_requests": 103
+        },
+        "judge": {
+          "logical": {
+            "requests": 299,
+            "request_seconds": 971.1842704570154,
+            "input_tokens": 45471,
+            "output_tokens": 28163,
+            "peak_mlx_allocated_bytes": 2754380004,
+            "peak_model_process_rss_bytes": 69271552
+          },
+          "new": {
+            "requests": 116,
+            "request_seconds": 392.3800260858843,
+            "input_tokens": 18258,
+            "output_tokens": 11289,
+            "peak_mlx_allocated_bytes": 2748383444,
+            "peak_model_process_rss_bytes": 69206016
+          },
+          "replayed_requests": 183
+        }
+      }
+    },
+    "dense_inline": {
+      "correct": 111,
+      "total": 299,
+      "accuracy": 0.3712374581939799,
+      "bracket_pairs_removed": 111,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "judge_unclear": 0,
+      "breakdown": {
+        "domain": {
+          "Finance": {
+            "correct": 64,
+            "total": 149,
+            "accuracy": 0.42953020134228187
+          },
+          "Technology": {
+            "correct": 47,
+            "total": 150,
+            "accuracy": 0.31333333333333335
+          }
+        },
+        "question_type": {
+          "abstention": {
+            "correct": 19,
+            "total": 40,
+            "accuracy": 0.475
+          },
+          "knowledge_update": {
+            "correct": 8,
+            "total": 47,
+            "accuracy": 0.1702127659574468
+          },
+          "multi_hop": {
+            "correct": 29,
+            "total": 63,
+            "accuracy": 0.4603174603174603
+          },
+          "temporal": {
+            "correct": 24,
+            "total": 57,
+            "accuracy": 0.42105263157894735
+          },
+          "term_ambiguity": {
+            "correct": 20,
+            "total": 61,
+            "accuracy": 0.32786885245901637
+          },
+          "user_implicit": {
+            "correct": 11,
+            "total": 31,
+            "accuracy": 0.3548387096774194
+          }
+        }
+      },
+      "resources": {
+        "agent": {
+          "logical": {
+            "requests": 299,
+            "request_seconds": 3206.0494983302196,
+            "input_tokens": 597049,
+            "output_tokens": 61070,
+            "peak_mlx_allocated_bytes": 3024921032,
+            "peak_model_process_rss_bytes": 69287936
+          },
+          "new": {
+            "requests": 277,
+            "request_seconds": 2980.8564548760187,
+            "input_tokens": 553319,
+            "output_tokens": 56960,
+            "peak_mlx_allocated_bytes": 3024921032,
+            "peak_model_process_rss_bytes": 69287936
+          },
+          "replayed_requests": 22
+        },
+        "judge": {
+          "logical": {
+            "requests": 299,
+            "request_seconds": 959.9425765419146,
+            "input_tokens": 45766,
+            "output_tokens": 27493,
+            "peak_mlx_allocated_bytes": 2748383444,
+            "peak_model_process_rss_bytes": 69271552
+          },
+          "new": {
+            "requests": 190,
+            "request_seconds": 646.5037079559406,
+            "input_tokens": 30481,
+            "output_tokens": 18364,
+            "peak_mlx_allocated_bytes": 2748383444,
+            "peak_model_process_rss_bytes": 69206016
+          },
+          "replayed_requests": 109
+        }
+      }
+    },
+    "reply_phase_action_date_inline": {
+      "correct": 107,
+      "total": 299,
+      "accuracy": 0.35785953177257523,
+      "bracket_pairs_removed": 104,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "judge_unclear": 0,
+      "breakdown": {
+        "domain": {
+          "Finance": {
+            "correct": 60,
+            "total": 149,
+            "accuracy": 0.40268456375838924
+          },
+          "Technology": {
+            "correct": 47,
+            "total": 150,
+            "accuracy": 0.31333333333333335
+          }
+        },
+        "question_type": {
+          "abstention": {
+            "correct": 19,
+            "total": 40,
+            "accuracy": 0.475
+          },
+          "knowledge_update": {
+            "correct": 6,
+            "total": 47,
+            "accuracy": 0.1276595744680851
+          },
+          "multi_hop": {
+            "correct": 28,
+            "total": 63,
+            "accuracy": 0.4444444444444444
+          },
+          "temporal": {
+            "correct": 24,
+            "total": 57,
+            "accuracy": 0.42105263157894735
+          },
+          "term_ambiguity": {
+            "correct": 16,
+            "total": 61,
+            "accuracy": 0.26229508196721313
+          },
+          "user_implicit": {
+            "correct": 14,
+            "total": 31,
+            "accuracy": 0.45161290322580644
+          }
+        }
+      },
+      "resources": {
+        "agent": {
+          "logical": {
+            "requests": 299,
+            "request_seconds": 3122.986627870123,
+            "input_tokens": 595084,
+            "output_tokens": 58824,
+            "peak_mlx_allocated_bytes": 3041370192,
+            "peak_model_process_rss_bytes": 69287936
+          },
+          "new": {
+            "requests": 192,
+            "request_seconds": 2031.9266074956395,
+            "input_tokens": 376305,
+            "output_tokens": 38770,
+            "peak_mlx_allocated_bytes": 3041370192,
+            "peak_model_process_rss_bytes": 69287936
+          },
+          "replayed_requests": 107
+        },
+        "judge": {
+          "logical": {
+            "requests": 299,
+            "request_seconds": 957.8426344993059,
+            "input_tokens": 45624,
+            "output_tokens": 27400,
+            "peak_mlx_allocated_bytes": 2743369988,
+            "peak_model_process_rss_bytes": 69271552
+          },
+          "new": {
+            "requests": 82,
+            "request_seconds": 295.4612033677986,
+            "input_tokens": 13383,
+            "output_tokens": 8300,
+            "peak_mlx_allocated_bytes": 2743369924,
+            "peak_model_process_rss_bytes": 69222400
+          },
+          "replayed_requests": 217
+        }
+      }
+    }
+  },
+  "matched": {
+    "annotation_on_e5": {
+      "before": "dense",
+      "after": "dense_inline",
+      "gained": 44,
+      "lost": 17,
+      "both_correct": 67,
+      "both_incorrect": 171,
+      "net_gain": 27,
+      "percentage_point_change": 9.03010033444816,
+      "exact_paired_two_sided_p": 0.0007299045109347684,
+      "uids": {
+        "gained": [
+          "Finance/abstention/abstention_41",
+          "Finance/abstention/abstention_46",
+          "Finance/knowledge_update/knowledge_update_12",
+          "Finance/multi_hop/multi_hop_14",
+          "Finance/multi_hop/multi_hop_15",
+          "Finance/multi_hop/multi_hop_19",
+          "Finance/multi_hop/multi_hop_38",
+          "Finance/multi_hop/multi_hop_45",
+          "Finance/multi_hop/multi_hop_47",
+          "Finance/temporal/temporal_3",
+          "Finance/temporal/temporal_5",
+          "Finance/temporal/temporal_7",
+          "Finance/temporal/temporal_8",
+          "Finance/temporal/temporal_9",
+          "Finance/temporal/temporal_19",
+          "Finance/temporal/temporal_24",
+          "Finance/temporal/temporal_28",
+          "Finance/temporal/temporal_38",
+          "Finance/temporal/temporal_41",
+          "Finance/term_ambiguity/term_ambiguity_4",
+          "Finance/term_ambiguity/term_ambiguity_11",
+          "Finance/term_ambiguity/term_ambiguity_25",
+          "Finance/term_ambiguity/term_ambiguity_31",
+          "Finance/term_ambiguity/term_ambiguity_37",
+          "Finance/user_implicit/user_implicit_3",
+          "Finance/user_implicit/user_implicit_8",
+          "Technology/abstention/abstention_18",
+          "Technology/abstention/abstention_47",
+          "Technology/knowledge_update/knowledge_update_6",
+          "Technology/multi_hop/multi_hop_6",
+          "Technology/multi_hop/multi_hop_8",
+          "Technology/multi_hop/multi_hop_15",
+          "Technology/multi_hop/multi_hop_38",
+          "Technology/multi_hop/multi_hop_39",
+          "Technology/temporal/temporal_6",
+          "Technology/temporal/temporal_10",
+          "Technology/temporal/temporal_21",
+          "Technology/temporal/temporal_25",
+          "Technology/term_ambiguity/term_ambiguity_2",
+          "Technology/term_ambiguity/term_ambiguity_12",
+          "Technology/term_ambiguity/term_ambiguity_13",
+          "Technology/term_ambiguity/term_ambiguity_16",
+          "Technology/term_ambiguity/term_ambiguity_35",
+          "Technology/term_ambiguity/term_ambiguity_42"
+        ],
+        "lost": [
+          "Finance/abstention/abstention_37",
+          "Finance/abstention/abstention_38",
+          "Finance/abstention/abstention_43",
+          "Finance/multi_hop/multi_hop_29",
+          "Finance/temporal/temporal_39",
+          "Finance/term_ambiguity/term_ambiguity_1",
+          "Finance/term_ambiguity/term_ambiguity_23",
+          "Finance/term_ambiguity/term_ambiguity_34",
+          "Finance/user_implicit/user_implicit_7",
+          "Technology/abstention/abstention_2",
+          "Technology/abstention/abstention_27",
+          "Technology/abstention/abstention_39",
+          "Technology/abstention/abstention_46",
+          "Technology/knowledge_update/knowledge_update_33",
+          "Technology/temporal/temporal_14",
+          "Technology/term_ambiguity/term_ambiguity_43",
+          "Technology/user_implicit/user_implicit_20"
+        ]
+      }
+    },
+    "annotation_on_reply_date": {
+      "before": "reply_phase_action_date",
+      "after": "reply_phase_action_date_inline",
+      "gained": 37,
+      "lost": 11,
+      "both_correct": 70,
+      "both_incorrect": 181,
+      "net_gain": 26,
+      "percentage_point_change": 8.695652173913043,
+      "exact_paired_two_sided_p": 0.00022224496262168714,
+      "uids": {
+        "gained": [
+          "Finance/abstention/abstention_45",
+          "Finance/abstention/abstention_46",
+          "Finance/multi_hop/multi_hop_5",
+          "Finance/multi_hop/multi_hop_38",
+          "Finance/multi_hop/multi_hop_45",
+          "Finance/temporal/temporal_3",
+          "Finance/temporal/temporal_5",
+          "Finance/temporal/temporal_8",
+          "Finance/temporal/temporal_9",
+          "Finance/temporal/temporal_11",
+          "Finance/temporal/temporal_16",
+          "Finance/temporal/temporal_28",
+          "Finance/temporal/temporal_38",
+          "Finance/temporal/temporal_41",
+          "Finance/term_ambiguity/term_ambiguity_11",
+          "Finance/term_ambiguity/term_ambiguity_13",
+          "Finance/term_ambiguity/term_ambiguity_25",
+          "Finance/term_ambiguity/term_ambiguity_37",
+          "Finance/term_ambiguity/term_ambiguity_41",
+          "Finance/user_implicit/user_implicit_3",
+          "Finance/user_implicit/user_implicit_8",
+          "Technology/abstention/abstention_18",
+          "Technology/abstention/abstention_27",
+          "Technology/multi_hop/multi_hop_8",
+          "Technology/multi_hop/multi_hop_15",
+          "Technology/multi_hop/multi_hop_38",
+          "Technology/temporal/temporal_6",
+          "Technology/temporal/temporal_11",
+          "Technology/temporal/temporal_18",
+          "Technology/temporal/temporal_21",
+          "Technology/temporal/temporal_25",
+          "Technology/temporal/temporal_30",
+          "Technology/term_ambiguity/term_ambiguity_13",
+          "Technology/term_ambiguity/term_ambiguity_16",
+          "Technology/term_ambiguity/term_ambiguity_35",
+          "Technology/user_implicit/user_implicit_1",
+          "Technology/user_implicit/user_implicit_11"
+        ],
+        "lost": [
+          "Finance/abstention/abstention_38",
+          "Finance/temporal/temporal_17",
+          "Finance/term_ambiguity/term_ambiguity_23",
+          "Finance/user_implicit/user_implicit_7",
+          "Technology/abstention/abstention_34",
+          "Technology/knowledge_update/knowledge_update_6",
+          "Technology/knowledge_update/knowledge_update_30",
+          "Technology/temporal/temporal_14",
+          "Technology/temporal/temporal_15",
+          "Technology/term_ambiguity/term_ambiguity_25",
+          "Technology/term_ambiguity/term_ambiguity_43"
+        ]
+      }
+    },
+    "retrieval_on_original": {
+      "before": "dense",
+      "after": "reply_phase_action_date",
+      "gained": 12,
+      "lost": 15,
+      "both_correct": 69,
+      "both_incorrect": 203,
+      "net_gain": -3,
+      "percentage_point_change": -1.0033444816053512,
+      "exact_paired_two_sided_p": 0.7011080384254456,
+      "uids": {
+        "gained": [
+          "Finance/temporal/temporal_7",
+          "Finance/temporal/temporal_17",
+          "Finance/temporal/temporal_19",
+          "Technology/knowledge_update/knowledge_update_6",
+          "Technology/knowledge_update/knowledge_update_13",
+          "Technology/multi_hop/multi_hop_6",
+          "Technology/multi_hop/multi_hop_39",
+          "Technology/multi_hop/multi_hop_41",
+          "Technology/temporal/temporal_10",
+          "Technology/temporal/temporal_15",
+          "Technology/term_ambiguity/term_ambiguity_12",
+          "Technology/user_implicit/user_implicit_2"
+        ],
+        "lost": [
+          "Finance/abstention/abstention_18",
+          "Finance/abstention/abstention_37",
+          "Finance/temporal/temporal_16",
+          "Finance/temporal/temporal_39",
+          "Finance/term_ambiguity/term_ambiguity_14",
+          "Finance/term_ambiguity/term_ambiguity_34",
+          "Finance/term_ambiguity/term_ambiguity_41",
+          "Technology/abstention/abstention_2",
+          "Technology/abstention/abstention_27",
+          "Technology/abstention/abstention_39",
+          "Technology/knowledge_update/knowledge_update_33",
+          "Technology/temporal/temporal_11",
+          "Technology/temporal/temporal_18",
+          "Technology/temporal/temporal_30",
+          "Technology/user_implicit/user_implicit_20"
+        ]
+      }
+    },
+    "retrieval_on_annotated": {
+      "before": "dense_inline",
+      "after": "reply_phase_action_date_inline",
+      "gained": 14,
+      "lost": 18,
+      "both_correct": 93,
+      "both_incorrect": 174,
+      "net_gain": -4,
+      "percentage_point_change": -1.3377926421404682,
+      "exact_paired_two_sided_p": 0.5966148958541453,
+      "uids": {
+        "gained": [
+          "Finance/abstention/abstention_43",
+          "Finance/abstention/abstention_45",
+          "Finance/multi_hop/multi_hop_5",
+          "Finance/multi_hop/multi_hop_29",
+          "Finance/temporal/temporal_11",
+          "Finance/term_ambiguity/term_ambiguity_1",
+          "Finance/term_ambiguity/term_ambiguity_13",
+          "Technology/abstention/abstention_27",
+          "Technology/abstention/abstention_46",
+          "Technology/knowledge_update/knowledge_update_13",
+          "Technology/multi_hop/multi_hop_41",
+          "Technology/user_implicit/user_implicit_1",
+          "Technology/user_implicit/user_implicit_2",
+          "Technology/user_implicit/user_implicit_11"
+        ],
+        "lost": [
+          "Finance/abstention/abstention_18",
+          "Finance/abstention/abstention_41",
+          "Finance/knowledge_update/knowledge_update_12",
+          "Finance/multi_hop/multi_hop_14",
+          "Finance/multi_hop/multi_hop_15",
+          "Finance/multi_hop/multi_hop_19",
+          "Finance/multi_hop/multi_hop_47",
+          "Finance/temporal/temporal_24",
+          "Finance/term_ambiguity/term_ambiguity_4",
+          "Finance/term_ambiguity/term_ambiguity_14",
+          "Finance/term_ambiguity/term_ambiguity_31",
+          "Technology/abstention/abstention_34",
+          "Technology/abstention/abstention_47",
+          "Technology/knowledge_update/knowledge_update_6",
+          "Technology/knowledge_update/knowledge_update_30",
+          "Technology/term_ambiguity/term_ambiguity_2",
+          "Technology/term_ambiguity/term_ambiguity_25",
+          "Technology/term_ambiguity/term_ambiguity_42"
+        ]
+      }
+    },
+    "combined_vs_e5_original": {
+      "before": "dense",
+      "after": "reply_phase_action_date_inline",
+      "gained": 40,
+      "lost": 17,
+      "both_correct": 67,
+      "both_incorrect": 175,
+      "net_gain": 23,
+      "percentage_point_change": 7.6923076923076925,
+      "exact_paired_two_sided_p": 0.003201543767450382,
+      "uids": {
+        "gained": [
+          "Finance/abstention/abstention_45",
+          "Finance/abstention/abstention_46",
+          "Finance/multi_hop/multi_hop_5",
+          "Finance/multi_hop/multi_hop_38",
+          "Finance/multi_hop/multi_hop_45",
+          "Finance/temporal/temporal_3",
+          "Finance/temporal/temporal_5",
+          "Finance/temporal/temporal_7",
+          "Finance/temporal/temporal_8",
+          "Finance/temporal/temporal_9",
+          "Finance/temporal/temporal_11",
+          "Finance/temporal/temporal_19",
+          "Finance/temporal/temporal_28",
+          "Finance/temporal/temporal_38",
+          "Finance/temporal/temporal_41",
+          "Finance/term_ambiguity/term_ambiguity_11",
+          "Finance/term_ambiguity/term_ambiguity_13",
+          "Finance/term_ambiguity/term_ambiguity_25",
+          "Finance/term_ambiguity/term_ambiguity_37",
+          "Finance/user_implicit/user_implicit_3",
+          "Finance/user_implicit/user_implicit_8",
+          "Technology/abstention/abstention_18",
+          "Technology/knowledge_update/knowledge_update_13",
+          "Technology/multi_hop/multi_hop_6",
+          "Technology/multi_hop/multi_hop_8",
+          "Technology/multi_hop/multi_hop_15",
+          "Technology/multi_hop/multi_hop_38",
+          "Technology/multi_hop/multi_hop_39",
+          "Technology/multi_hop/multi_hop_41",
+          "Technology/temporal/temporal_6",
+          "Technology/temporal/temporal_10",
+          "Technology/temporal/temporal_21",
+          "Technology/temporal/temporal_25",
+          "Technology/term_ambiguity/term_ambiguity_12",
+          "Technology/term_ambiguity/term_ambiguity_13",
+          "Technology/term_ambiguity/term_ambiguity_16",
+          "Technology/term_ambiguity/term_ambiguity_35",
+          "Technology/user_implicit/user_implicit_1",
+          "Technology/user_implicit/user_implicit_2",
+          "Technology/user_implicit/user_implicit_11"
+        ],
+        "lost": [
+          "Finance/abstention/abstention_18",
+          "Finance/abstention/abstention_37",
+          "Finance/abstention/abstention_38",
+          "Finance/temporal/temporal_39",
+          "Finance/term_ambiguity/term_ambiguity_14",
+          "Finance/term_ambiguity/term_ambiguity_23",
+          "Finance/term_ambiguity/term_ambiguity_34",
+          "Finance/user_implicit/user_implicit_7",
+          "Technology/abstention/abstention_2",
+          "Technology/abstention/abstention_34",
+          "Technology/abstention/abstention_39",
+          "Technology/knowledge_update/knowledge_update_30",
+          "Technology/knowledge_update/knowledge_update_33",
+          "Technology/temporal/temporal_14",
+          "Technology/term_ambiguity/term_ambiguity_25",
+          "Technology/term_ambiguity/term_ambiguity_43",
+          "Technology/user_implicit/user_implicit_20"
+        ]
+      }
+    }
+  },
+  "qa_elapsed_seconds_including_any_restarts": 12513.147384,
+  "qa_process_wall_seconds_last_invocation": 12514.884954583016,
+  "qa_process_peak_rss_bytes_last_invocation": 187285504,
+  "retrieval_wall_seconds": 12.557511291000992,
+  "retrieval_peak_rss_bytes": 1313390592,
+  "all_executed": {
+    "agent": {
+      "requests": 964,
+      "request_seconds": 10203.649576991447,
+      "input_tokens": 1882496,
+      "output_tokens": 195501,
+      "peak_mlx_allocated_bytes": 3041370192,
+      "peak_model_process_rss_bytes": 69386240
+    },
+    "judge": {
+      "requests": 687,
+      "request_seconds": 2305.5993706521112,
+      "input_tokens": 107739,
+      "output_tokens": 66097,
+      "peak_mlx_allocated_bytes": 2754380004,
+      "peak_model_process_rss_bytes": 69271552
+    }
+  }
+}

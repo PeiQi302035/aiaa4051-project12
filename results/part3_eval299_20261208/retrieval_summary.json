@@ -1,0 +1,33 @@
+{
+  "domains": {
+    "Finance": {
+      "counts": {
+        "reproduced_dev_bm25": 65,
+        "questions": 149,
+        "group_feature_available": 2,
+        "speaker_feature_available": 12,
+        "reproduced_dev_full": 23
+      },
+      "timings_including_dev_reproduction": {
+        "bm25_seconds": 10.486068831058219,
+        "dense_and_full_seconds": 5.071846213017125
+      }
+    },
+    "Technology": {
+      "counts": {
+        "questions": 150,
+        "group_feature_available": 8,
+        "speaker_feature_available": 21,
+        "reproduced_dev_bm25": 63,
+        "reproduced_dev_full": 19
+      },
+      "timings_including_dev_reproduction": {
+        "bm25_seconds": 11.200519459147472,
+        "dense_and_full_seconds": 4.644274293095805
+      }
+    }
+  },
+  "wall_seconds": 33.88616012502462,
+  "process_peak_rss_bytes": 1624932352,
+  "maximum_new_answer_prompt_tokens": 2344
+}

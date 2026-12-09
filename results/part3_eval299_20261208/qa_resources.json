@@ -1,0 +1,60 @@
+{
+  "wall_seconds_last_invocation": 7410.611806667002,
+  "process_peak_rss_bytes": 448282624,
+  "execution": {
+    "bm25": {
+      "agent": {
+        "requests": 299,
+        "request_seconds": 2924.9830395970494,
+        "input_tokens": 560142,
+        "output_tokens": 56944,
+        "peak_mlx_allocated_bytes": 3024920860,
+        "peak_model_process_rss_bytes": 94765056
+      },
+      "judge": {
+        "requests": 257,
+        "request_seconds": 796.637136413774,
+        "input_tokens": 39399,
+        "output_tokens": 23580,
+        "peak_mlx_allocated_bytes": 2754380004,
+        "peak_model_process_rss_bytes": 94732288
+      }
+    },
+    "full": {
+      "agent": {
+        "requests": 299,
+        "request_seconds": 2992.5900984162,
+        "input_tokens": 577721,
+        "output_tokens": 57288,
+        "peak_mlx_allocated_bytes": 3026182184,
+        "peak_model_process_rss_bytes": 94797824
+      },
+      "judge": {
+        "requests": 211,
+        "request_seconds": 694.739854759071,
+        "input_tokens": 33638,
+        "output_tokens": 20619,
+        "peak_mlx_allocated_bytes": 2743370008,
+        "peak_model_process_rss_bytes": 94732288
+      }
+    },
+    "dense_archive": {
+      "agent": {
+        "requests": 299,
+        "request_seconds": 3120.2590567872394,
+        "input_tokens": 581239,
+        "output_tokens": 59574,
+        "peak_mlx_allocated_bytes": 3024920988,
+        "peak_model_process_rss_bytes": 69304320
+      },
+      "judge": {
+        "requests": 299,
+        "request_seconds": 971.2544332424877,
+        "input_tokens": 45617,
+        "output_tokens": 28144,
+        "peak_mlx_allocated_bytes": 2754380004,
+        "peak_model_process_rss_bytes": 69271552
+      }
+    }
+  }
+}

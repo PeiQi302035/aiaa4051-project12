@@ -41,6 +41,8 @@ The tests use the pinned GroupMemBench source and dataset and make no model call
 
 Dense retrieval uses local E5 weights fetched by [download_embedding.py](scripts/download_embedding.py). The QA runners require the model settings in [baseline.json](configs/baseline.json). GroupMemBench publishes its benchmark code under MIT and its synthetic conversation data under CC BY 4.0. [Pinned upstream source and data](https://github.com/UCSB-NLP-Chang/GroupMemBench/tree/461f00c3e8a1a4a3a2ed5814b729014502c4702f)
 
-## Check archived results
+## Experiment records
 
-The report links to immutable Git commits for the archived Finance/Technology scores, representative cases, and date audits. Use the [archived reproduction guide](https://github.com/PeiQi302035/aiaa4051-project12/blob/8d1a37f7c59c1df512421845adc465727308bd79/docs/REPRODUCTION.md) in a separate checkout of that revision to replay those summaries. The frozen Part 3 runner is available above for review. Its preparation and exact request reuse require the original run inputs, local weights and caches. Detailed Part 3 outputs are in the team's local experiment archive.
+The [results index](results/README.md) links the frozen configurations, six-type metrics, original answers and grades, and evidence reviews.
+
+The report links to immutable Git commits for the archived Finance/Technology scores, representative cases, and date audits. Use the [archived reproduction guide](https://github.com/PeiQi302035/aiaa4051-project12/blob/8d1a37f7c59c1df512421845adc465727308bd79/docs/REPRODUCTION.md) in a separate checkout of that revision to replay those summaries. The frozen Part 3 runner is available above for review. Its preparation and exact request reuse require the original run inputs, local weights and caches. The [Part 3 results](results/part3_eval299_20261208/REPORT.md) link to the saved run and its evidence review.

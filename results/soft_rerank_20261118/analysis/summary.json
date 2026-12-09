@@ -1,0 +1,494 @@
+{
+  "created_at": "2026-11-18T23:23:26.583689+08:00",
+  "questions": 128,
+  "final_eval_questions_run": 0,
+  "methods": {
+    "bm25": {
+      "correct": 41,
+      "total": 128,
+      "accuracy": 0.3203125,
+      "by_type": {
+        "abstention": [
+          10,
+          17
+        ],
+        "knowledge_update": [
+          7,
+          21
+        ],
+        "multi_hop": [
+          11,
+          26
+        ],
+        "temporal": [
+          5,
+          25
+        ],
+        "term_ambiguity": [
+          0,
+          27
+        ],
+        "user_implicit": [
+          8,
+          12
+        ]
+      },
+      "by_domain": {
+        "Finance": [
+          22,
+          65
+        ],
+        "Technology": [
+          19,
+          63
+        ]
+      },
+      "measurement_source": "frozen_20261116_baseline",
+      "retrieval_wall_seconds": 8.844568833010271,
+      "retrieval_kernel_peak_rss_bytes": 1311948800,
+      "qa_wall_seconds_observed": 1287.3268487090245,
+      "qa_wall_is_incremental_with_replay": false,
+      "qa_request_seconds_equivalent_observed": 1286.5837080847705,
+      "logical_peak_mlx_bytes_including_replay_sources": 3024920280,
+      "qa_client_peak_rss_bytes": 92127232,
+      "reused_pairs": 0,
+      "actual_new_api_calls": 0,
+      "original_baseline_api_calls": 256,
+      "input_tokens_logical": 255481,
+      "output_tokens_logical": 36149,
+      "agent_truncated": 0,
+      "judge_truncated": 0,
+      "api_failures": 0,
+      "executed_peak_mlx_bytes": null
+    },
+    "dense": {
+      "correct": 44,
+      "total": 128,
+      "accuracy": 0.34375,
+      "by_type": {
+        "abstention": [
+          9,
+          17
+        ],
+        "knowledge_update": [
+          9,
+          21
+        ],
+        "multi_hop": [
+          14,
+          26
+        ],
+        "temporal": [
+          3,
+          25
+        ],
+        "term_ambiguity": [
+          2,
+          27
+        ],
+        "user_implicit": [
+          7,
+          12
+        ]
+      },
+      "by_domain": {
+        "Finance": [
+          26,
+          65
+        ],
+        "Technology": [
+          18,
+          63
+        ]
+      },
+      "measurement_source": "frozen_20261116_baseline",
+      "retrieval_wall_seconds": 5.695948667009361,
+      "retrieval_kernel_peak_rss_bytes": 1435287552,
+      "qa_wall_seconds_observed": 1562.6175879579969,
+      "qa_wall_is_incremental_with_replay": false,
+      "qa_request_seconds_equivalent_observed": 1561.4728574573528,
+      "logical_peak_mlx_bytes_including_replay_sources": 3034390588,
+      "qa_client_peak_rss_bytes": 93306880,
+      "reused_pairs": 0,
+      "actual_new_api_calls": 0,
+      "original_baseline_api_calls": 256,
+      "input_tokens_logical": 266751,
+      "output_tokens_logical": 37194,
+      "agent_truncated": 1,
+      "judge_truncated": 0,
+      "api_failures": 0,
+      "executed_peak_mlx_bytes": null
+    },
+    "fusion": {
+      "correct": 41,
+      "total": 128,
+      "accuracy": 0.3203125,
+      "by_type": {
+        "abstention": [
+          11,
+          17
+        ],
+        "knowledge_update": [
+          8,
+          21
+        ],
+        "multi_hop": [
+          8,
+          26
+        ],
+        "temporal": [
+          6,
+          25
+        ],
+        "term_ambiguity": [
+          0,
+          27
+        ],
+        "user_implicit": [
+          8,
+          12
+        ]
+      },
+      "by_domain": {
+        "Finance": [
+          25,
+          65
+        ],
+        "Technology": [
+          16,
+          63
+        ]
+      },
+      "measurement_source": "current_cached_suite",
+      "retrieval_wall_seconds": 14.665771417086944,
+      "retrieval_kernel_peak_rss_bytes": 1425620992,
+      "qa_wall_seconds_observed": 632.6814887499204,
+      "qa_wall_is_incremental_with_replay": true,
+      "qa_request_seconds_equivalent_observed": 1461.815591429011,
+      "logical_peak_mlx_bytes_including_replay_sources": 3040518220,
+      "qa_client_peak_rss_bytes": 106020864,
+      "reused_pairs": 74,
+      "actual_new_api_calls": 108,
+      "original_baseline_api_calls": 0,
+      "input_tokens_logical": 265706,
+      "output_tokens_logical": 37316,
+      "agent_truncated": 1,
+      "judge_truncated": 0,
+      "api_failures": 0,
+      "executed_peak_mlx_bytes": 3024920164
+    },
+    "full": {
+      "correct": 41,
+      "total": 128,
+      "accuracy": 0.3203125,
+      "by_type": {
+        "abstention": [
+          11,
+          17
+        ],
+        "knowledge_update": [
+          8,
+          21
+        ],
+        "multi_hop": [
+          8,
+          26
+        ],
+        "temporal": [
+          6,
+          25
+        ],
+        "term_ambiguity": [
+          1,
+          27
+        ],
+        "user_implicit": [
+          7,
+          12
+        ]
+      },
+      "by_domain": {
+        "Finance": [
+          24,
+          65
+        ],
+        "Technology": [
+          17,
+          63
+        ]
+      },
+      "measurement_source": "current_cached_suite",
+      "retrieval_wall_seconds": 13.62674962496385,
+      "retrieval_kernel_peak_rss_bytes": 1595179008,
+      "qa_wall_seconds_observed": 1391.2492051250301,
+      "qa_wall_is_incremental_with_replay": true,
+      "qa_request_seconds_equivalent_observed": 1390.5198616761481,
+      "logical_peak_mlx_bytes_including_replay_sources": 3040518220,
+      "qa_client_peak_rss_bytes": 103907328,
+      "reused_pairs": 0,
+      "actual_new_api_calls": 256,
+      "original_baseline_api_calls": 0,
+      "input_tokens_logical": 266059,
+      "output_tokens_logical": 37114,
+      "agent_truncated": 1,
+      "judge_truncated": 0,
+      "api_failures": 0,
+      "executed_peak_mlx_bytes": 3040518220
+    },
+    "no_person": {
+      "correct": 41,
+      "total": 128,
+      "accuracy": 0.3203125,
+      "by_type": {
+        "abstention": [
+          10,
+          17
+        ],
+        "knowledge_update": [
+          8,
+          21
+        ],
+        "multi_hop": [
+          8,
+          26
+        ],
+        "temporal": [
+          7,
+          25
+        ],
+        "term_ambiguity": [
+          0,
+          27
+        ],
+        "user_implicit": [
+          8,
+          12
+        ]
+      },
+      "by_domain": {
+        "Finance": [
+          25,
+          65
+        ],
+        "Technology": [
+          16,
+          63
+        ]
+      },
+      "measurement_source": "current_cached_suite",
+      "retrieval_wall_seconds": 13.616287374985404,
+      "retrieval_kernel_peak_rss_bytes": 1597161472,
+      "qa_wall_seconds_observed": 92.16644408402499,
+      "qa_wall_is_incremental_with_replay": true,
+      "qa_request_seconds_equivalent_observed": 1433.5855798433768,
+      "logical_peak_mlx_bytes_including_replay_sources": 3040518220,
+      "qa_client_peak_rss_bytes": 106496000,
+      "reused_pairs": 120,
+      "actual_new_api_calls": 16,
+      "original_baseline_api_calls": 0,
+      "input_tokens_logical": 265946,
+      "output_tokens_logical": 36983,
+      "agent_truncated": 1,
+      "judge_truncated": 0,
+      "api_failures": 0,
+      "executed_peak_mlx_bytes": 3024920100
+    },
+    "no_group": {
+      "correct": 40,
+      "total": 128,
+      "accuracy": 0.3125,
+      "by_type": {
+        "abstention": [
+          11,
+          17
+        ],
+        "knowledge_update": [
+          8,
+          21
+        ],
+        "multi_hop": [
+          8,
+          26
+        ],
+        "temporal": [
+          5,
+          25
+        ],
+        "term_ambiguity": [
+          1,
+          27
+        ],
+        "user_implicit": [
+          7,
+          12
+        ]
+      },
+      "by_domain": {
+        "Finance": [
+          23,
+          65
+        ],
+        "Technology": [
+          17,
+          63
+        ]
+      },
+      "measurement_source": "current_cached_suite",
+      "retrieval_wall_seconds": 13.720388500019908,
+      "retrieval_kernel_peak_rss_bytes": 1594949632,
+      "qa_wall_seconds_observed": 0.6913852080469951,
+      "qa_wall_is_incremental_with_replay": true,
+      "qa_request_seconds_equivalent_observed": 1392.8137465951731,
+      "logical_peak_mlx_bytes_including_replay_sources": 3040518220,
+      "qa_client_peak_rss_bytes": 106921984,
+      "reused_pairs": 128,
+      "actual_new_api_calls": 0,
+      "original_baseline_api_calls": 0,
+      "input_tokens_logical": 266099,
+      "output_tokens_logical": 37164,
+      "agent_truncated": 1,
+      "judge_truncated": 0,
+      "api_failures": 0,
+      "executed_peak_mlx_bytes": null
+    },
+    "no_scope": {
+      "correct": 41,
+      "total": 128,
+      "accuracy": 0.3203125,
+      "by_type": {
+        "abstention": [
+          12,
+          17
+        ],
+        "knowledge_update": [
+          8,
+          21
+        ],
+        "multi_hop": [
+          8,
+          26
+        ],
+        "temporal": [
+          5,
+          25
+        ],
+        "term_ambiguity": [
+          1,
+          27
+        ],
+        "user_implicit": [
+          7,
+          12
+        ]
+      },
+      "by_domain": {
+        "Finance": [
+          25,
+          65
+        ],
+        "Technology": [
+          16,
+          63
+        ]
+      },
+      "measurement_source": "current_cached_suite",
+      "retrieval_wall_seconds": 13.60720141697675,
+      "retrieval_kernel_peak_rss_bytes": 1599799296,
+      "qa_wall_seconds_observed": 99.43413912504911,
+      "qa_wall_is_incremental_with_replay": true,
+      "qa_request_seconds_equivalent_observed": 1435.8374330119696,
+      "logical_peak_mlx_bytes_including_replay_sources": 3040518220,
+      "qa_client_peak_rss_bytes": 107659264,
+      "reused_pairs": 120,
+      "actual_new_api_calls": 16,
+      "original_baseline_api_calls": 0,
+      "input_tokens_logical": 265737,
+      "output_tokens_logical": 37560,
+      "agent_truncated": 1,
+      "judge_truncated": 0,
+      "api_failures": 0,
+      "executed_peak_mlx_bytes": 3024920164
+    }
+  },
+  "full_vs": {
+    "bm25": {
+      "both_correct": 30,
+      "full_only": 11,
+      "both_wrong": 76,
+      "other_only": 11,
+      "accuracy_difference_points": 0.0,
+      "ordered_contexts_changed": 128,
+      "message_sets_changed": 128
+    },
+    "dense": {
+      "both_correct": 29,
+      "full_only": 12,
+      "both_wrong": 72,
+      "other_only": 15,
+      "accuracy_difference_points": -2.34375,
+      "ordered_contexts_changed": 128,
+      "message_sets_changed": 128
+    },
+    "fusion": {
+      "both_correct": 37,
+      "other_only": 4,
+      "both_wrong": 83,
+      "full_only": 4,
+      "accuracy_difference_points": 0.0,
+      "ordered_contexts_changed": 54,
+      "message_sets_changed": 48
+    },
+    "no_person": {
+      "both_correct": 38,
+      "both_wrong": 84,
+      "other_only": 3,
+      "full_only": 3,
+      "accuracy_difference_points": 0.0,
+      "ordered_contexts_changed": 37,
+      "message_sets_changed": 31
+    },
+    "no_group": {
+      "both_correct": 40,
+      "both_wrong": 87,
+      "full_only": 1,
+      "accuracy_difference_points": 0.78125,
+      "ordered_contexts_changed": 2,
+      "message_sets_changed": 2
+    },
+    "no_scope": {
+      "both_correct": 39,
+      "other_only": 2,
+      "both_wrong": 85,
+      "full_only": 2,
+      "accuracy_difference_points": 0.0,
+      "ordered_contexts_changed": 25,
+      "message_sets_changed": 24
+    }
+  },
+  "phase_without_group": {
+    "both_correct": 39,
+    "without_phase_only": 2,
+    "both_wrong": 86,
+    "with_phase_only": 1,
+    "accuracy_difference_points": -0.78125,
+    "ordered_contexts_changed": 23,
+    "interpretation": "Conditional phase effect with group scoring disabled and person scoring enabled; not a full factorial interaction analysis."
+  },
+  "feature_trigger_questions_in_candidate_pool": {
+    "group": 6,
+    "phase": 60,
+    "speaker": 19,
+    "relation": 21
+  },
+  "new_unique_pair_evaluations": 198,
+  "new_chat_api_calls": 396,
+  "new_unique_answer_truncations": 1,
+  "notes": [
+    "Same-input cached replay uses the same model prompts, revision, limits, role seeds and judge reference.",
+    "Equivalent request seconds and MLX peaks include observed replay-source metrics; they are not fresh uncached per-condition measurements.",
+    "Actual per-condition QA wall time measures incremental work, not a speed ranking of methods.",
+    "Baseline resource measurements were obtained on 2026-11-16; new conditions are from the current run.",
+    "All feature values are computed before ablation weights are disabled; these are functional, not optimized-compute ablations.",
+    "Same quantized Qwen3-4B supplies answers and judge; retain raw verdicts and separately audit disagreements."
+  ]
+}
