@@ -13,6 +13,25 @@ We studied how language models retrieve evidence from multi-party conversations 
 
 The full reranker's paired intervals against both raw baselines include zero. On the matched development comparison, metadata reranking and content fusion each scored 41/128, with four gains and four losses. The report describes the six question types, evidence cases, and the limits of the automated judge.
 
+## Offline code review
+
+From the repository root, use Python 3.12. The first three commands use only the standard library. No weights, network, server or new model calls are required. Windows users can substitute `py -3.12` for `python3`.
+
+```sh
+python3 -B submission/review.py
+python3 -B submission/review.py --uid Finance/temporal/temporal_8 --message Msg_17526
+python3 -B submission/review.py --uid Finance/abstention/abstention_37 --message Msg_23136
+```
+
+The [read-only walkthrough](submission/review.py) checks saved file hashes, question IDs and ordered retrieval, then recounts four systems overall and by type. The examples show the Procurement deadline and a missed abstention. The printed answers and verdicts are archived. The walkthrough is the only extra Python file relative to the course ZIP. The model, retrieval, evaluation and test code are identical.
+
+For the two checks also included in the course ZIP, install NumPy (tested with 2.3.5) or use the environment below. Run from the project root without Python's optimization flag.
+
+```sh
+python3 -B submission/verify_evidence.py .
+python3 -B submission/check_calendar.py . --check
+```
+
 ## Code review map
 
 | What to review | Start here |
@@ -25,21 +44,39 @@ The full reranker's paired intervals against both raw baselines include zero. On
 
 ## Run the tests
 
-From the repository root, with Python 3.12 available:
+These commands require a network connection for initial setup. Use a macOS or Linux shell with Git and Python 3.12. The [dataset guide](DATASET.md) identifies the exact upstream version. The setup script creates the local data links and regenerates inventory timestamps. On an existing configured machine, start with the test command.
 
 ```sh
 bash scripts/fetch_upstream.sh
 bash scripts/setup_environment.sh python3.12
 PYTHONPATH=src .venv/bin/python -B -m unittest discover -s tests -q
+.venv/bin/python -B submission/review.py --replay
 ```
 
-The tests use the pinned GroupMemBench source and dataset and make no model calls. To try BM25 retrieval alone after setup:
+The 49 tests check the protocol, ranking, date rules and other components. The replay re-applies the submitted date function to 299 raw E5 contexts and checks 1,196 saved answer/judge request pairs and verdicts with the official parser. Both work without model weights. To run retrieval on a development question after setup:
 
 ```sh
-.venv/bin/python -B scripts/run_retrieval.py --method bm25 --domains Finance --split dev --limit 2
+.venv/bin/python -B scripts/run_retrieval.py --method bm25 --domains Finance --split dev --limit 1
 ```
 
-Dense retrieval uses local E5 weights fetched by [download_embedding.py](scripts/download_embedding.py). The QA runners require the model settings in [baseline.json](configs/baseline.json). GroupMemBench publishes its benchmark code under MIT and its synthetic conversation data under CC BY 4.0. [Pinned upstream source and data](https://github.com/UCSB-NLP-Chang/GroupMemBench/tree/461f00c3e8a1a4a3a2ed5814b729014502c4702f)
+For dense retrieval run `.venv/bin/python scripts/download_embedding.py` first and change `--method bm25` to `--method dense`. The first run builds a local domain index. Full metadata retrieval uses both lists in [prepare](scripts/run_part3_eval299.py#L114). Date insertion uses [with_annotations](scripts/prepare_final_eval299.py#L53) after ranking.
+
+The original live QA environment requires the configured local model and a separate Apple Silicon MLX environment. This optional setup uses several GB. It is unnecessary for the offline walkthrough or replay.
+
+```sh
+mkdir -p logs reports
+.venv/bin/python scripts/download_quantized.py
+python3.12 -m venv .venv-mlx
+.venv-mlx/bin/python -m pip install -r requirements.mlx.lock.txt
+.venv-mlx/bin/python scripts/manage_mlx_server.py start
+.venv-mlx/bin/python scripts/manage_mlx_server.py status
+# After the service reports ready
+.venv/bin/python scripts/run_qa.py --check-only --retrieval-dir results/retrieval_bm25_dev
+```
+
+The last command checks availability only. Fresh generation is separate from evidence verification. Frozen experiment drivers require the historical environment, hash-matched indexes, a Git checkout for Part 3 provenance and, for some pilots, intermediate development records outside this snapshot. Run any new jobs in fresh output directories. Keep the archived result directories unchanged.
+
+ GroupMemBench publishes its benchmark code under MIT and its synthetic conversation data under CC BY 4.0. [Pinned upstream source and data](https://github.com/UCSB-NLP-Chang/GroupMemBench/tree/461f00c3e8a1a4a3a2ed5814b729014502c4702f)
 
 ## Experiment records
 

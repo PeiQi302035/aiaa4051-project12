@@ -1,0 +1,23 @@
+{
+  "status": "dev_retrieval_and_evidence_review_complete",
+  "started_at": "2026-11-19T17:36:15.110253+08:00",
+  "split": "dev",
+  "question_count": 128,
+  "command": "/Users/peppa/Junior/NLP/Project/12_group_memory/.venv/bin/python scripts/run_reply_retrieval_pilot.py --config configs/reply_phase_action_date.json --run-dir results/reply_phase_action_date_20261119_173607",
+  "upstream_commit": "461f00c3e8a1a4a3a2ed5814b729014502c4702f",
+  "inputs_sha256": {
+    "results/dev128_20261116/baseline_config.json": "951a4084f225ab8fa33c9c0fe8a0118fa64e354ad4126bf246ec1eda819bb5c5",
+    "configs/reply_phase_action_date.json": "336396a5c66ba56fd9f681a2d6258e0fddacb98a66c5cd0c06d7e8ae2f121d85",
+    "data/splits/split_ids.json": "70d8baa8848a0ce1ec9e7aedd5bddf98584304be563d6044abdf187537cabd46",
+    "src/group_memory/reply_selection.py": "15b27a288b6876e5d08d11d654bae75266855f16ff2822781b2f71cf95892f14",
+    "scripts/run_reply_retrieval_pilot.py": "a366d34dc7e5f68c73d700e7027aeb5f81e9504ff8557299003ceff4dc2a9b12",
+    "src/group_memory/phase_action_dates.py": "51102b50f17ce65b20037df132962bb9774449e18ea1045da231103ba79b0988",
+    "data/raw/conversations/Finance/synthetic_domain_channels_rolevariants_Finance.json": "0dab291e46fc1c32a1c454b80d931bd75fa180bfa063280015d050c09325c0e8",
+    "data/raw/conversations/Technology/synthetic_domain_channels_rolevariants_Technology.json": "b2b5b816475a11c11c3ff80bfcfcb157c9ed5f793cd92f0a76d90253d22f9c5d"
+  },
+  "final_eval_questions_run": 0,
+  "new_chat_calls": 0,
+  "completed_at": "2026-11-19T17:38:02.688617+08:00",
+  "overview_sha256": "afbd216c649632a5625bbea5b853b535468db36c678eda4e1373cca13a28c827",
+  "comparison_sha256": "7e30af867f3d4e8f8cf643b3e396f60856568aaca1a60493739efcc3c870d049"
+}

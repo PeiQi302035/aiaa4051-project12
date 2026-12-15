@@ -1,0 +1,36 @@
+{
+  "domains": [
+    "Finance",
+    "Technology"
+  ],
+  "split": "dev",
+  "seed": 42,
+  "dev_fraction": 0.3,
+  "top_k": 10,
+  "embedding": {
+    "model_id": "intfloat/e5-small-v2",
+    "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "local_dir": "models/e5-small-v2",
+    "max_length": 512,
+    "batch_size": 32,
+    "device": "auto",
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: ",
+    "pooling": "attention_mask_mean",
+    "normalize": true
+  },
+  "qa": {
+    "base_url": "http://127.0.0.1:8012/v1",
+    "agent_model": "mlx-community/Qwen3-4B-4bit",
+    "judge_model": "mlx-community/Qwen3-4B-4bit",
+    "enable_thinking": false,
+    "agent_max_tokens": 512,
+    "judge_max_tokens": 256,
+    "status": "local_mlx_service_ready",
+    "backend": "mlx-lm",
+    "model_revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "quantization_bits": 4,
+    "quantization_group_size": 64,
+    "seed": 42
+  }
+}
